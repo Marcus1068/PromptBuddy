@@ -1,0 +1,88 @@
+//
+//  SequenceDetailView.swift
+//  PromptBuddy
+//
+
+import SwiftData
+import SwiftUI
+
+/// The middle column for a sequence: name, description and the ordered steps.
+struct SequenceDetailView: View {
+    @Environment(LibraryModel.self) private var library
+    @Bindable var sequence: PromptSequence
+
+    var body: some View {
+        @Bindable var library = library
+        let steps = sequence.orderedSteps
+
+        List(selection: $library.selectedStep) {
+            Section {
+                TextField("Name", text: $sequence.name, prompt: Text("Name des Ablaufs"))
+                    .textFieldStyle(.plain)
+                    .font(.title3.bold())
+                TextField(
+                    "Beschreibung",
+                    text: $sequence.notes,
+                    prompt: Text("Wofür ist dieser Ablauf?"),
+                    axis: .vertical
+                )
+                    .textFieldStyle(.plain)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Schritte") {
+                ForEach(steps.enumerated(), id: \.element.persistentModelID) { index, step in
+                    SequenceStepRow(step: step, number: index + 1)
+                        .tag(step)
+                        .contextMenu {
+                            if let prompt = step.prompt {
+                                Button("Kopieren", systemImage: "doc.on.doc") {
+                                    library.copy(prompt)
+                                }
+                            }
+                            Button("Aus Ablauf entfernen", systemImage: "minus.circle", role: .destructive) {
+                                library.removeStep(step)
+                            }
+                        }
+                }
+                .onMove { source, destination in
+                    library.moveSteps(in: sequence, from: source, to: destination)
+                }
+            }
+        }
+        .overlay {
+            if steps.isEmpty {
+                ContentUnavailableView {
+                    Label("Noch keine Schritte", systemImage: "list.number")
+                } description: {
+                    Text(
+                        """
+                        Füge Prompts in der Reihenfolge hinzu, in der du sie verwenden möchtest. \
+                        Die Reihenfolge lässt sich per Drag & Drop ändern.
+                        """
+                    )
+                }
+            }
+        }
+        .navigationTitle(sequence.displayName)
+        .navigationSubtitle(Text("\(steps.count) Schritte"))
+        .toolbar {
+            ToolbarItemGroup {
+                AddStepMenu(sequence: sequence)
+                Button("Ablauf starten", systemImage: "play.fill") {
+                    library.runningSequence = sequence
+                }
+                .disabled(steps.isEmpty)
+                .help("Schritt für Schritt kopieren")
+            }
+        }
+        .onDeleteCommand {
+            if let step = library.selectedStep {
+                library.removeStep(step)
+            }
+        }
+        .onChange(of: sequence.name) {
+            sequence.updatedAt = .now
+        }
+    }
+}

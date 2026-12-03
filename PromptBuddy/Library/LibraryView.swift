@@ -1,0 +1,130 @@
+//
+//  LibraryView.swift
+//  PromptBuddy
+//
+
+import SwiftData
+import SwiftUI
+import UniformTypeIdentifiers
+
+/// The main window: sidebar, list of prompts or steps, and the editor.
+struct LibraryView: View {
+    @Environment(LibraryModel.self) private var library
+    @Environment(\.scenePhase) private var scenePhase
+    @Query(sort: \PromptTag.name) private var tags: [PromptTag]
+
+    var body: some View {
+        @Bindable var library = library
+
+        NavigationSplitView {
+            SidebarView()
+                .navigationSplitViewColumnWidth(min: 190, ideal: 230)
+        } content: {
+            LibraryContentView()
+                .navigationSplitViewColumnWidth(min: 280, ideal: 340)
+        } detail: {
+            PromptDetailView()
+        }
+        .searchable(
+            text: $library.searchText,
+            tokens: $library.searchTokens,
+            suggestedTokens: .constant(suggestedTokens),
+            prompt: "Prompts durchsuchen"
+        ) { tag in
+            Label(tag.name, systemImage: "tag")
+        }
+        .fileImporter(
+            isPresented: $library.isImporterPresented,
+            allowedContentTypes: PromptImporter.importableTypes,
+            allowsMultipleSelection: true
+        ) { result in
+            switch result {
+            case .success(let urls):
+                library.importFiles(at: urls)
+            case .failure(let error):
+                library.alertMessage = error.localizedDescription
+            }
+        }
+        .fileExporter(
+            isPresented: isExporting,
+            document: library.exportRequest?.document,
+            contentType: library.exportRequest?.contentType ?? .plainText,
+            defaultFilename: library.exportRequest?.defaultFilename
+        ) { result in
+            if case .failure(let error) = result {
+                library.alertMessage = error.localizedDescription
+            }
+            library.exportRequest = nil
+        }
+        .sheet(item: $library.fillRequest) { request in
+            PlaceholderFillSheet(prompt: request.prompt)
+        }
+        .sheet(item: $library.runningSequence) { sequence in
+            SequenceRunnerSheet(sequence: sequence)
+        }
+        .confirmationDialog(
+            "Prompt löschen?",
+            isPresented: isConfirmingDeletion,
+            presenting: library.promptPendingDeletion
+        ) { prompt in
+            Button("Löschen", role: .destructive) {
+                library.delete(prompt)
+            }
+        } message: { prompt in
+            Text("„\(prompt.displayTitle)“ wird auf allen deinen Geräten gelöscht und aus allen Abläufen entfernt.")
+        }
+        .alert("PromptBuddy", isPresented: isShowingAlert, presenting: library.alertMessage) { _ in
+            Button("OK") {}
+        } message: { message in
+            Text(message)
+        }
+        .task {
+            library.mergeDuplicateTags()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                library.mergeDuplicateTags()
+            }
+        }
+    }
+
+    /// Tags suggested as search tokens while typing.
+    private var suggestedTokens: [PromptTag] {
+        let query = TagNameNormalizer.normalize(library.searchText)
+        guard !query.isEmpty else { return [] }
+        return tags.filter { tag in
+            !library.searchTokens.contains(tag) && tag.name.localizedStandardContains(query)
+        }
+    }
+
+    private var isExporting: Binding<Bool> {
+        Binding {
+            library.exportRequest != nil
+        } set: { isPresented in
+            if !isPresented { library.exportRequest = nil }
+        }
+    }
+
+    private var isConfirmingDeletion: Binding<Bool> {
+        Binding {
+            library.promptPendingDeletion != nil
+        } set: { isPresented in
+            if !isPresented { library.promptPendingDeletion = nil }
+        }
+    }
+
+    private var isShowingAlert: Binding<Bool> {
+        Binding {
+            library.alertMessage != nil
+        } set: { isPresented in
+            if !isPresented { library.alertMessage = nil }
+        }
+    }
+}
+
+#Preview {
+    let container = PreviewSampleData.makeContainer()
+    LibraryView()
+        .environment(LibraryModel(modelContext: container.mainContext))
+        .modelContainer(container)
+}

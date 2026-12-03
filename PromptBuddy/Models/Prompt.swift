@@ -1,0 +1,90 @@
+//
+//  Prompt.swift
+//  PromptBuddy
+//
+
+import Foundation
+import SwiftData
+
+/// A single prompt stored in the user's library and synced through CloudKit.
+///
+/// CloudKit requirements: every property has a default value or is optional,
+/// all relationships are optional and nothing is marked `.unique`.
+@Model
+final class Prompt {
+    var title: String = ""
+    var content: String = ""
+    var formatRawValue: String = PromptFormat.markdown.rawValue
+    var isFavorite: Bool = false
+    var useCount: Int = 0
+    var createdAt: Date = Date.now
+    var updatedAt: Date = Date.now
+    var lastUsedAt: Date?
+
+    @Relationship(deleteRule: .nullify, inverse: \PromptTag.prompts)
+    var tags: [PromptTag]? = []
+
+    /// The steps that reference this prompt. Deleting the prompt removes it from every sequence.
+    @Relationship(deleteRule: .cascade, inverse: \SequenceStep.prompt)
+    var sequenceSteps: [SequenceStep]? = []
+
+    init(title: String = "", content: String = "", format: PromptFormat = .markdown) {
+        self.title = title
+        self.content = content
+        self.formatRawValue = format.rawValue
+        self.createdAt = .now
+        self.updatedAt = .now
+    }
+}
+
+extension Prompt {
+    /// Typed access to the stored format.
+    var format: PromptFormat {
+        get { PromptFormat(rawValue: formatRawValue) ?? .markdown }
+        set { formatRawValue = newValue.rawValue }
+    }
+
+    /// The title to show in lists. Falls back to the first line of the content.
+    var displayTitle: String {
+        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmed.isEmpty { return trimmed }
+        return PromptTitleSuggester.title(for: content) ?? String(localized: "Neuer Prompt")
+    }
+
+    /// A single-line preview of the content for list rows.
+    var previewText: String {
+        let collapsed = content.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        return String(collapsed.prefix(200))
+    }
+
+    /// Tags sorted alphabetically.
+    var sortedTags: [PromptTag] {
+        (tags ?? []).sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    /// The `{{placeholder}}` names in the content, in order of appearance.
+    var placeholders: [String] {
+        PlaceholderParser.placeholders(in: content)
+    }
+
+    /// The sequences this prompt belongs to, with its 1-based step number in each.
+    var sequenceMemberships: [(sequence: PromptSequence, stepNumber: Int)] {
+        (sequenceSteps ?? []).compactMap { step in
+            guard let sequence = step.sequence,
+                  let index = sequence.orderedSteps.firstIndex(of: step) else { return nil }
+            return (sequence, index + 1)
+        }
+        .sorted { $0.sequence.name.localizedStandardCompare($1.sequence.name) == .orderedAscending }
+    }
+
+    /// Marks the prompt as edited.
+    func touch() {
+        updatedAt = .now
+    }
+
+    /// Records that the prompt was copied for use.
+    func markUsed() {
+        useCount += 1
+        lastUsedAt = .now
+    }
+}

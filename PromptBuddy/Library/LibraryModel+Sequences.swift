@@ -1,0 +1,85 @@
+//
+//  LibraryModel+Sequences.swift
+//  PromptBuddy
+//
+
+import Foundation
+import SwiftData
+
+/// Actions for ordered groups of prompts.
+extension LibraryModel {
+    @discardableResult
+    func createSequence(named name: String = String(localized: "Neuer Ablauf"), select: Bool = true) -> PromptSequence {
+        let sequence = PromptSequence(name: name)
+        modelContext.insert(sequence)
+        save()
+        if select {
+            sidebarSelection = .sequence(sequence.persistentModelID)
+        }
+        return sequence
+    }
+
+    /// Adds a prompt as the last step of a sequence.
+    @discardableResult
+    func append(_ prompt: Prompt, to sequence: PromptSequence) -> SequenceStep {
+        let nextPosition = (sequence.orderedSteps.last?.position ?? -1) + 1
+        let step = SequenceStep(position: nextPosition)
+        modelContext.insert(step)
+        step.prompt = prompt
+        step.sequence = sequence
+        sequence.updatedAt = .now
+        save()
+        return step
+    }
+
+    func moveSteps(in sequence: PromptSequence, from source: IndexSet, to destination: Int) {
+        let reordered = SequenceOrdering.reordered(sequence.orderedSteps, moving: source, to: destination)
+        for (index, step) in reordered.enumerated() {
+            step.position = index
+        }
+        sequence.updatedAt = .now
+        save()
+    }
+
+    func removeStep(_ step: SequenceStep) {
+        let sequence = step.sequence
+        if selectedStep == step { selectedStep = nil }
+        modelContext.delete(step)
+        if let sequence {
+            renumber(sequence, excluding: step)
+        }
+        save()
+    }
+
+    func delete(_ sequence: PromptSequence) {
+        if sidebarSelection == .sequence(sequence.persistentModelID) {
+            sidebarSelection = .all
+        }
+        if runningSequence == sequence { runningSequence = nil }
+        modelContext.delete(sequence)
+        save()
+    }
+
+    /// Shows a sequence in the list column and selects one of its steps.
+    func reveal(_ sequence: PromptSequence, stepNumber: Int) {
+        sidebarSelection = .sequence(sequence.persistentModelID)
+        let steps = sequence.orderedSteps
+        if steps.indices.contains(stepNumber - 1) {
+            selectedStep = steps[stepNumber - 1]
+        }
+    }
+
+    func sequence(with id: PersistentIdentifier) -> PromptSequence? {
+        var descriptor = FetchDescriptor<PromptSequence>(predicate: #Predicate { $0.persistentModelID == id })
+        descriptor.fetchLimit = 1
+        return try? modelContext.fetch(descriptor).first
+    }
+
+    /// Closes gaps in the step positions after a step was removed.
+    func renumber(_ sequence: PromptSequence, excluding removedStep: SequenceStep? = nil) {
+        let steps = sequence.orderedSteps.filter { $0 != removedStep && !$0.isDeleted }
+        for (index, step) in steps.enumerated() {
+            step.position = index
+        }
+    }
+}

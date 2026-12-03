@@ -1,0 +1,102 @@
+//
+//  SidebarView.swift
+//  PromptBuddy
+//
+
+import SwiftData
+import SwiftUI
+
+/// The left column: library sections, sequences and tags.
+struct SidebarView: View {
+    @Environment(LibraryModel.self) private var library
+    @Query private var prompts: [Prompt]
+    @Query(sort: \PromptSequence.createdAt) private var sequences: [PromptSequence]
+    @Query private var tags: [PromptTag]
+
+    @State private var tagBeingRenamed: PromptTag?
+    @State private var newTagName = ""
+
+    var body: some View {
+        @Bindable var library = library
+
+        List(selection: $library.sidebarSelection) {
+            Section("Bibliothek") {
+                Label("Alle Prompts", systemImage: "tray.full")
+                    .badge(prompts.count)
+                    .tag(SidebarItem.all)
+                Label("Favoriten", systemImage: "star")
+                    .badge(prompts.count { $0.isFavorite })
+                    .tag(SidebarItem.favorites)
+                Label("Zuletzt verwendet", systemImage: "clock")
+                    .tag(SidebarItem.recentlyUsed)
+                Label("Ohne Tags", systemImage: "tag.slash")
+                    .badge(prompts.count { ($0.tags ?? []).isEmpty })
+                    .tag(SidebarItem.untagged)
+            }
+
+            Section("Abläufe") {
+                ForEach(sequences) { sequence in
+                    SequenceSidebarRow(sequence: sequence)
+                        .tag(SidebarItem.sequence(sequence.persistentModelID))
+                        .contextMenu {
+                            Button("Ablauf starten", systemImage: "play") {
+                                library.runningSequence = sequence
+                            }
+                            .disabled((sequence.steps ?? []).isEmpty)
+                            Divider()
+                            Button("Ablauf löschen", systemImage: "trash", role: .destructive) {
+                                library.delete(sequence)
+                            }
+                        }
+                }
+            }
+
+            if !tags.isEmpty {
+                Section("Tags") {
+                    ForEach(sortedTags) { tag in
+                        TagSidebarRow(tag: tag)
+                            .tag(SidebarItem.tag(tag.persistentModelID))
+                            .contextMenu {
+                                TagContextMenu(tag: tag) {
+                                    newTagName = tag.name
+                                    tagBeingRenamed = tag
+                                }
+                            }
+                    }
+                }
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            HStack {
+                Button("Neuer Ablauf", systemImage: "plus") {
+                    library.createSequence()
+                }
+                .buttonStyle(.borderless)
+                .help("Neue Gruppe von Prompts anlegen, die nacheinander verwendet werden")
+                Spacer()
+            }
+            .padding()
+        }
+        .alert("Tag umbenennen", isPresented: isRenaming, presenting: tagBeingRenamed) { tag in
+            TextField("Name", text: $newTagName)
+            Button("Umbenennen") {
+                library.rename(tag, to: newTagName)
+            }
+            Button("Abbrechen", role: .cancel) {}
+        } message: { _ in
+            Text("Gibt es den Namen schon, werden beide Tags zusammengeführt.")
+        }
+    }
+
+    private var sortedTags: [PromptTag] {
+        tags.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    private var isRenaming: Binding<Bool> {
+        Binding {
+            tagBeingRenamed != nil
+        } set: { isPresented in
+            if !isPresented { tagBeingRenamed = nil }
+        }
+    }
+}

@@ -1,0 +1,83 @@
+//
+//  PromptEditorView.swift
+//  PromptBuddy
+//
+
+import SwiftData
+import SwiftUI
+
+/// Edits title, format, tags and text of a prompt. Changes are saved automatically.
+struct PromptEditorView: View {
+    @Environment(LibraryModel.self) private var library
+    @Bindable var prompt: Prompt
+    @State private var isPreviewing = false
+
+    var body: some View {
+        @Bindable var library = library
+
+        VStack(alignment: .leading, spacing: 0) {
+            PromptHeaderView(prompt: prompt)
+                .padding()
+
+            Divider()
+
+            if isPreviewing && prompt.format == .markdown {
+                MarkdownPreviewView(text: prompt.content)
+            } else {
+                HighlightingTextEditor(prompt: prompt)
+            }
+
+            Divider()
+
+            PromptStatusBar(prompt: prompt)
+        }
+        .toolbar {
+            ToolbarItemGroup {
+                Button("Kopieren", systemImage: "doc.on.doc") {
+                    library.copy(prompt)
+                }
+                .help("Prompt kopieren (⇧⌘C)")
+
+                Button(
+                    prompt.isFavorite ? "Aus Favoriten entfernen" : "Zu Favoriten hinzufügen",
+                    systemImage: prompt.isFavorite ? "star.fill" : "star"
+                ) {
+                    library.toggleFavorite(prompt)
+                }
+                .help("Favorit (⌘D)")
+
+                AddToSequenceMenu(prompt: prompt)
+
+                Toggle("Vorschau", systemImage: "eye", isOn: $isPreviewing)
+                    .disabled(prompt.format != .markdown)
+                    .help("Markdown-Vorschau")
+
+                Toggle("Informationen", systemImage: "info.circle", isOn: $library.showsInspector)
+                    .help("Informationen einblenden (⌥⌘I)")
+            }
+        }
+        .inspector(isPresented: $library.showsInspector) {
+            PromptInspectorView(prompt: prompt)
+                .inspectorColumnWidth(min: 220, ideal: 260, max: 360)
+        }
+        .onChange(of: prompt.title) {
+            prompt.touch()
+        }
+        .onChange(of: prompt.formatRawValue) {
+            prompt.touch()
+        }
+    }
+}
+
+#Preview {
+    let container = PreviewSampleData.makeContainer()
+    let prompts = (try? container.mainContext.fetch(FetchDescriptor<Prompt>(sortBy: [SortDescriptor(\.title)]))) ?? []
+    NavigationStack {
+        if let prompt = prompts.first {
+            PromptEditorView(prompt: prompt)
+        }
+    }
+    .environment(LibraryModel(modelContext: container.mainContext))
+    .modelContainer(container)
+    .frame(width: 700, height: 500)
+}
