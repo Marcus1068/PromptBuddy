@@ -33,7 +33,20 @@ struct PromptBuddyApp: App {
         .modelContainer(modelContainer)
         .commands {
             PromptCommands(library: library)
+            AboutCommands()
         }
+
+        Window("Über PromptBuddy", id: WindowID.about) {
+            AboutView()
+                .windowMinimizeBehavior(.disabled)
+                .themedWindow()
+                .environment(themeStore)
+        }
+        .windowStyle(.hiddenTitleBar)
+        .windowResizability(.contentSize)
+        .restorationBehavior(.disabled)
+        .defaultPosition(.center)
+        .commandsRemoved()
 
         MenuBarExtra("PromptBuddy", systemImage: "text.bubble") {
             MenuBarPromptsView()

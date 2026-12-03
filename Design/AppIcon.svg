@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFA23E"/>
+      <stop offset="0.55" stop-color="#F2496E"/>
+      <stop offset="1" stop-color="#8A3BA8"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="190" y="230" width="644" height="420" rx="70" fill="#1C1426" opacity="0.88"/>
+  <circle cx="250" cy="288" r="14" fill="#FF6B6B"/>
+  <circle cx="292" cy="288" r="14" fill="#FFC145"/>
+  <circle cx="334" cy="288" r="14" fill="#4CD97B"/>
+  <path d="M290 410 L390 470 L290 530" fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="440" y="500" width="150" height="40" rx="12" fill="#FFA23E"/>
+  <circle cx="330" cy="770" r="52" fill="#FFFFFF"/>
+  <circle cx="512" cy="770" r="52" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="694" cy="770" r="52" fill="#FFFFFF" opacity="0.7"/>
+  <rect x="382" y="760" width="78" height="20" rx="10" fill="#FFFFFF" opacity="0.85"/>
+  <rect x="564" y="760" width="78" height="20" rx="10" fill="#FFFFFF" opacity="0.7"/>
+  <text x="330" y="795" text-anchor="middle" font-family="SF Pro Rounded, SF Pro, Helvetica Neue, Arial" font-weight="800" font-size="72" fill="#F2496E">1</text>
+  <text x="512" y="795" text-anchor="middle" font-family="SF Pro Rounded, SF Pro, Helvetica Neue, Arial" font-weight="800" font-size="72" fill="#E0457A">2</text>
+  <text x="694" y="795" text-anchor="middle" font-family="SF Pro Rounded, SF Pro, Helvetica Neue, Arial" font-weight="800" font-size="72" fill="#A43F9A">3</text>
+</svg>

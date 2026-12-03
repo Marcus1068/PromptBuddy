@@ -494,6 +494,16 @@
         }
       }
     },
+    "Deine Prompts – gesammelt, geordnet und auf allen Macs griffbereit." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your prompts – collected, organized and at hand on all your Macs."
+          }
+        }
+      }
+    },
     "Dezent" : {
       "localizations" : {
         "en" : {
@@ -580,6 +590,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Settings…"
+          }
+        }
+      }
+    },
+    "Entwickelt von" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Developed by"
           }
         }
       }
@@ -690,6 +710,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favorites"
+          }
+        }
+      }
+    },
+    "Fehler melden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report a Bug"
           }
         }
       }
@@ -1084,6 +1114,16 @@
         }
       }
     },
+    "Mit SwiftUI, SwiftData und CloudKit für macOS gebaut" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Built for macOS with SwiftUI, SwiftData and CloudKit"
+          }
+        }
+      }
+    },
     "Mit iCloud synchronisiert" : {
       "localizations" : {
         "en" : {
@@ -1310,6 +1350,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aurora"
+          }
+        }
+      }
+    },
+    "Projekt auf GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project on GitHub"
           }
         }
       }
@@ -1713,6 +1763,22 @@
         }
       }
     },
+    "Version %@ (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Version %1$@ (%2$@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %1$@ (%2$@)"
+          }
+        }
+      }
+    },
     "Verwendet" : {
       "localizations" : {
         "en" : {
@@ -1889,6 +1955,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iCloud error: %@"
+          }
+        }
+      }
+    },
+    "Über PromptBuddy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About PromptBuddy"
           }
         }
       }
