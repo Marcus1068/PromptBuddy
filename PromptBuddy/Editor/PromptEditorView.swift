@@ -38,6 +38,8 @@ struct PromptEditorView: View {
                 }
                 .help("Prompt kopieren (⇧⌘C)")
 
+                PromptShareLink(prompt: prompt)
+
                 Button(
                     prompt.isFavorite ? "Aus Favoriten entfernen" : "Zu Favoriten hinzufügen",
                     systemImage: prompt.isFavorite ? "star.fill" : "star"

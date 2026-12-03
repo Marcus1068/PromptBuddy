@@ -15,6 +15,7 @@ struct PromptContextMenu: View {
         Button("Kopieren", systemImage: "doc.on.doc") {
             library.copy(prompt)
         }
+        PromptShareLink(prompt: prompt)
         Button(
             prompt.isFavorite ? "Aus Favoriten entfernen" : "Zu Favoriten hinzufügen",
             systemImage: prompt.isFavorite ? "star.slash" : "star"
