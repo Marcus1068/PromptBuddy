@@ -1,0 +1,83 @@
+//
+//  CloudSyncMonitor.swift
+//  PromptBuddy
+//
+
+import CoreData
+import Foundation
+import OSLog
+
+/// Follows the CloudKit sync events that SwiftData posts, logs them and exposes the current state for the UI.
+@MainActor
+@Observable
+final class CloudSyncMonitor {
+    enum State: Equatable {
+        /// CloudKit isn't used, for example in unsigned builds.
+        case localOnly
+        /// Sync is configured but hasn't reported anything yet.
+        case waiting
+        case syncing
+        case synced(Date)
+        case failed(String)
+    }
+
+    private(set) var state: State
+    @ObservationIgnored private var observer: (any NSObjectProtocol)?
+    @ObservationIgnored private let logger = Logger(subsystem: "de.marcus-deuss.PromptBuddy", category: "CloudSync")
+
+    init(usesCloudKit: Bool) {
+        state = usesCloudKit ? .waiting : .localOnly
+        guard usesCloudKit else { return }
+
+        observer = NotificationCenter.default.addObserver(
+            forName: NSPersistentCloudKitContainer.eventChangedNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            let key = NSPersistentCloudKitContainer.eventNotificationUserInfoKey
+            guard let event = notification.userInfo?[key] as? NSPersistentCloudKitContainer.Event else { return }
+            let update = EventUpdate(event)
+            MainActor.assumeIsolated {
+                self?.apply(update)
+            }
+        }
+    }
+
+    /// The parts of a sync event the monitor needs, copied out of the non-sendable event object.
+    private struct EventUpdate: Sendable {
+        let kind: String
+        let isFinished: Bool
+        let succeeded: Bool
+        let errorDescription: String?
+        let endDate: Date?
+
+        nonisolated init(_ event: NSPersistentCloudKitContainer.Event) {
+            kind = switch event.type {
+            case .setup: "Setup"
+            case .import: "Import"
+            case .export: "Export"
+            @unknown default: "Unknown"
+            }
+            isFinished = event.endDate != nil
+            succeeded = event.succeeded
+            errorDescription = event.error?.localizedDescription
+            endDate = event.endDate
+        }
+    }
+
+    private func apply(_ update: EventUpdate) {
+        guard update.isFinished else {
+            state = .syncing
+            return
+        }
+
+        if update.succeeded {
+            logger.notice("CloudKit \(update.kind, privacy: .public) succeeded")
+            state = .synced(update.endDate ?? .now)
+        } else {
+            let message = update.errorDescription ?? String(localized: "Unbekannter Fehler")
+            logger.error("CloudKit \(update.kind, privacy: .public) failed: \(message, privacy: .public)")
+            state = .failed(message)
+        }
+    }
+}

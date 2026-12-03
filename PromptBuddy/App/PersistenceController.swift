@@ -23,9 +23,10 @@ enum PersistenceController {
 
     /// The app's container. Uses CloudKit when the app is signed with the iCloud entitlement,
     /// and a local-only store otherwise. Unit tests get an in-memory store so real data is never touched.
-    static func makeContainer() -> ModelContainer {
+    /// - Returns: The container and whether it syncs with CloudKit.
+    static func makeContainer() -> (container: ModelContainer, usesCloudKit: Bool) {
         if isRunningTests {
-            return makeInMemoryContainer()
+            return (makeInMemoryContainer(), false)
         }
 
         if hasCloudKitEntitlement {
@@ -34,7 +35,7 @@ enum PersistenceController {
                 cloudKitDatabase: .private(cloudKitContainerIdentifier)
             )
             do {
-                return try ModelContainer(for: schema, configurations: cloudConfiguration)
+                return (try ModelContainer(for: schema, configurations: cloudConfiguration), true)
             } catch {
                 logger.error(
                     "CloudKit container failed, using local store: \(error.localizedDescription, privacy: .public)"
@@ -46,7 +47,7 @@ enum PersistenceController {
 
         let localConfiguration = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
         do {
-            return try ModelContainer(for: schema, configurations: localConfiguration)
+            return (try ModelContainer(for: schema, configurations: localConfiguration), false)
         } catch {
             fatalError("Could not create ModelContainer: \(error)")
         }

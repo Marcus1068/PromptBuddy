@@ -10,17 +10,20 @@ import SwiftUI
 struct PromptBuddyApp: App {
     private let modelContainer: ModelContainer
     @State private var library: LibraryModel
+    @State private var syncMonitor: CloudSyncMonitor
 
     init() {
-        let container = PersistenceController.makeContainer()
+        let (container, usesCloudKit) = PersistenceController.makeContainer()
         modelContainer = container
         _library = State(initialValue: LibraryModel(modelContext: container.mainContext))
+        _syncMonitor = State(initialValue: CloudSyncMonitor(usesCloudKit: usesCloudKit))
     }
 
     var body: some Scene {
         Window("PromptBuddy", id: WindowID.main) {
             LibraryView()
                 .environment(library)
+                .environment(syncMonitor)
         }
         .modelContainer(modelContainer)
         .commands {

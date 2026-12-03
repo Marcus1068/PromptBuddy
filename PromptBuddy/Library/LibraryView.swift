@@ -126,5 +126,6 @@ struct LibraryView: View {
     let container = PreviewSampleData.makeContainer()
     LibraryView()
         .environment(LibraryModel(modelContext: container.mainContext))
+        .environment(CloudSyncMonitor(usesCloudKit: false))
         .modelContainer(container)
 }
