@@ -10,6 +10,7 @@ import UniformTypeIdentifiers
 /// The main window: sidebar, list of prompts or steps, and the editor.
 struct LibraryView: View {
     @Environment(LibraryModel.self) private var library
+    @Environment(ThemeStore.self) private var themeStore
     @Environment(\.scenePhase) private var scenePhase
     @Query(sort: \PromptTag.name) private var tags: [PromptTag]
 
@@ -24,6 +25,9 @@ struct LibraryView: View {
                 .navigationSplitViewColumnWidth(min: 280, ideal: 340)
         } detail: {
             PromptDetailView()
+        }
+        .background {
+            ThemeBackground(palette: themeStore.palette, opacity: themeStore.backgroundIntensity.opacity)
         }
         .searchable(
             text: $library.searchText,
@@ -127,5 +131,7 @@ struct LibraryView: View {
     LibraryView()
         .environment(LibraryModel(modelContext: container.mainContext))
         .environment(CloudSyncMonitor(usesCloudKit: false))
+        .themedWindow()
+        .environment(ThemeStore())
         .modelContainer(container)
 }

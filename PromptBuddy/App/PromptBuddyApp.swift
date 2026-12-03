@@ -11,6 +11,7 @@ struct PromptBuddyApp: App {
     private let modelContainer: ModelContainer
     @State private var library: LibraryModel
     @State private var syncMonitor: CloudSyncMonitor
+    @State private var themeStore = ThemeStore()
 
     init() {
         let (container, usesCloudKit) = PersistenceController.makeContainer()
@@ -24,6 +25,8 @@ struct PromptBuddyApp: App {
             LibraryView()
                 .environment(library)
                 .environment(syncMonitor)
+                .themedWindow()
+                .environment(themeStore)
         }
         .modelContainer(modelContainer)
         .commands {
@@ -33,8 +36,15 @@ struct PromptBuddyApp: App {
         MenuBarExtra("PromptBuddy", systemImage: "text.bubble") {
             MenuBarPromptsView()
                 .environment(library)
+                .themedWindow()
+                .environment(themeStore)
                 .modelContainer(modelContainer)
         }
         .menuBarExtraStyle(.window)
+
+        Settings {
+            SettingsView()
+                .environment(themeStore)
+        }
     }
 }

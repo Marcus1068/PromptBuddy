@@ -15,22 +15,20 @@ struct PromptEditorView: View {
     var body: some View {
         @Bindable var library = library
 
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading) {
             PromptHeaderView(prompt: prompt)
-                .padding()
 
-            Divider()
-
-            if isPreviewing && prompt.format == .markdown {
-                MarkdownPreviewView(text: prompt.content)
-            } else {
-                HighlightingTextEditor(prompt: prompt)
+            EditorSurface {
+                if isPreviewing && prompt.format == .markdown {
+                    MarkdownPreviewView(text: prompt.content)
+                } else {
+                    HighlightingTextEditor(prompt: prompt)
+                }
             }
-
-            Divider()
 
             PromptStatusBar(prompt: prompt)
         }
+        .padding()
         .toolbar {
             ToolbarItemGroup {
                 Button("Kopieren", systemImage: "doc.on.doc") {
@@ -80,6 +78,8 @@ struct PromptEditorView: View {
         }
     }
     .environment(LibraryModel(modelContext: container.mainContext))
+    .themedWindow()
+    .environment(ThemeStore())
     .modelContainer(container)
     .frame(width: 700, height: 500)
 }

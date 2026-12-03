@@ -24,6 +24,7 @@ struct PromptStatusBar: View {
         .foregroundStyle(.secondary)
         .padding(.horizontal)
         .padding(.vertical, 6)
+        .glassEffect(in: .capsule)
     }
 
     private var wordCount: Int {

@@ -1,0 +1,26 @@
+//
+//  SidebarLabel.swift
+//  PromptBuddy
+//
+
+import SwiftUI
+
+/// A sidebar label whose icon uses the theme's tint instead of the system accent color.
+struct SidebarLabel: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+
+    init(_ title: LocalizedStringKey, systemImage: String) {
+        self.title = title
+        self.systemImage = systemImage
+    }
+
+    var body: some View {
+        Label {
+            Text(title)
+        } icon: {
+            Image(systemName: systemImage)
+                .foregroundStyle(.tint)
+        }
+    }
+}

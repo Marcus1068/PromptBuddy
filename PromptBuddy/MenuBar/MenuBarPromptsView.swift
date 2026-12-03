@@ -53,6 +53,11 @@ struct MenuBarPromptsView: View {
                     openWindow(id: WindowID.main)
                     NSApplication.shared.activate()
                 }
+                SettingsLink {
+                    Label("Einstellungen …", systemImage: "gearshape")
+                        .labelStyle(.iconOnly)
+                }
+                .help("Einstellungen")
                 Spacer()
                 Button("Beenden") {
                     NSApplication.shared.terminate(nil)

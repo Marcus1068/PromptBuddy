@@ -16,7 +16,13 @@ struct PromptDetailView: View {
                 .id(prompt.persistentModelID)
         } else {
             ContentUnavailableView {
-                Label("Kein Prompt ausgewählt", systemImage: "text.bubble")
+                Label {
+                    Text("Kein Prompt ausgewählt")
+                } icon: {
+                    Image(systemName: "text.bubble.fill")
+                        .foregroundStyle(.tint)
+                        .symbolRenderingMode(.hierarchical)
+                }
             } description: {
                 Text("Wähle einen Prompt aus oder lege mit ⌘N einen neuen an.")
             }

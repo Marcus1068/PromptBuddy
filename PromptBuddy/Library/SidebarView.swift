@@ -21,15 +21,15 @@ struct SidebarView: View {
 
         List(selection: $library.sidebarSelection) {
             Section("Bibliothek") {
-                Label("Alle Prompts", systemImage: "tray.full")
+                SidebarLabel("Alle Prompts", systemImage: "tray.full")
                     .badge(prompts.count)
                     .tag(SidebarItem.all)
-                Label("Favoriten", systemImage: "star")
+                SidebarLabel("Favoriten", systemImage: "star")
                     .badge(prompts.count { $0.isFavorite })
                     .tag(SidebarItem.favorites)
-                Label("Zuletzt verwendet", systemImage: "clock")
+                SidebarLabel("Zuletzt verwendet", systemImage: "clock")
                     .tag(SidebarItem.recentlyUsed)
-                Label("Ohne Tags", systemImage: "tag.slash")
+                SidebarLabel("Ohne Tags", systemImage: "tag.slash")
                     .badge(prompts.count { ($0.tags ?? []).isEmpty })
                     .tag(SidebarItem.untagged)
             }

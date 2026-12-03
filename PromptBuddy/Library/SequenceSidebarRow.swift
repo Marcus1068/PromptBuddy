@@ -11,7 +11,12 @@ struct SequenceSidebarRow: View {
     let sequence: PromptSequence
 
     var body: some View {
-        Label(sequence.displayName, systemImage: "list.number")
+        Label {
+            Text(sequence.displayName)
+        } icon: {
+            Image(systemName: "list.number")
+                .foregroundStyle(.tint)
+        }
             .badge(sequence.steps?.count ?? 0)
     }
 }

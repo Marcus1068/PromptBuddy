@@ -25,6 +25,7 @@ struct PromptListView: View {
                     }
             }
         }
+        .scrollContentBackground(.hidden)
         .overlay {
             if prompts.isEmpty {
                 PromptListEmptyView(isSearching: !library.searchText.isEmpty || !library.searchTokens.isEmpty)

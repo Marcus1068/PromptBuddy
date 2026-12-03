@@ -50,6 +50,7 @@ struct SequenceDetailView: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden)
         .overlay {
             if steps.isEmpty {
                 ContentUnavailableView {
