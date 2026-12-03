@@ -17,7 +17,9 @@ struct PromptContextMenu: View {
         }
         PromptShareLink(prompt: prompt)
         Button(
-            prompt.isFavorite ? "Aus Favoriten entfernen" : "Zu Favoriten hinzufügen",
+            prompt.isFavorite
+                ? String(localized: "Aus Favoriten entfernen")
+                : String(localized: "Zu Favoriten hinzufügen"),
             systemImage: prompt.isFavorite ? "star.slash" : "star"
         ) {
             library.toggleFavorite(prompt)

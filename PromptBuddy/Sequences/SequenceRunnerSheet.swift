@@ -63,7 +63,9 @@ struct SequenceRunnerSheet: View {
                 }
 
                 Button(
-                    runner.isLastStep ? "Kopieren & beenden" : "Kopieren & weiter",
+                    runner.isLastStep
+                        ? String(localized: "Kopieren & beenden")
+                        : String(localized: "Kopieren & weiter"),
                     systemImage: "arrow.forward.circle.fill"
                 ) {
                     copyCurrentStep()

@@ -55,7 +55,11 @@ struct PromptCommands: Commands {
             .keyboardShortcut("c", modifiers: [.command, .shift])
             .disabled(prompt == nil)
 
-            Button(prompt?.isFavorite == true ? "Aus Favoriten entfernen" : "Zu Favoriten hinzufügen") {
+            Button(
+                prompt?.isFavorite == true
+                    ? String(localized: "Aus Favoriten entfernen")
+                    : String(localized: "Zu Favoriten hinzufügen")
+            ) {
                 if let prompt { library.toggleFavorite(prompt) }
             }
             .keyboardShortcut("d")
@@ -80,7 +84,11 @@ struct PromptCommands: Commands {
         }
 
         CommandGroup(after: .sidebar) {
-            Button(library.showsInspector ? "Informationen ausblenden" : "Informationen einblenden") {
+            Button(
+                library.showsInspector
+                    ? String(localized: "Informationen ausblenden")
+                    : String(localized: "Informationen einblenden")
+            ) {
                 library.showsInspector.toggle()
             }
             .keyboardShortcut("i", modifiers: [.command, .option])

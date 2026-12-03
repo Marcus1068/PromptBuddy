@@ -23,11 +23,13 @@ struct PromptBuddyApp: App {
     var body: some Scene {
         Window("PromptBuddy", id: WindowID.main) {
             LibraryView()
+                .windowFrameAutosave("PromptBuddy.MainWindow")
                 .environment(library)
                 .environment(syncMonitor)
                 .themedWindow()
                 .environment(themeStore)
         }
+        .defaultSize(width: 1180, height: 760)
         .modelContainer(modelContainer)
         .commands {
             PromptCommands(library: library)

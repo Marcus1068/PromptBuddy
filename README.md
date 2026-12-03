@@ -16,6 +16,7 @@ Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26.
 - **Teilen:** Über das macOS-Teilen-Menü per Mail, Nachrichten oder AirDrop. Bei Mail wird der Titel zum Betreff.
 - **Import und Export:** `.md`- und `.txt`-Dateien oder ganze Ordner importieren, auch per Drag & Drop. Export als einzelne Datei oder als Ordner.
 - **Farbthemen:** In den Einstellungen (⌘,) stehen sieben Themen zur Wahl, etwa Polarlicht, Ozean, Abendrot oder Graphit. Ein Thema färbt Akzente, den Fensterhintergrund und die Markdown-Hervorhebung. Hell, Dunkel und die Stärke des farbigen Hintergrunds lassen sich getrennt einstellen.
+- **Sprachen:** Deutsch und Englisch. Die App folgt der Systemsprache. Alle Texte stehen im String-Katalog `PromptBuddy/Localizable.xcstrings`.
 - **iCloud-Sync:** Alles liegt in der privaten CloudKit-Datenbank. Ein Symbol unten in der Seitenleiste zeigt den Sync-Status.
 
 ## Tastenkürzel

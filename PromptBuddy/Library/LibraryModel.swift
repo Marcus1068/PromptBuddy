@@ -12,7 +12,7 @@ import SwiftData
 @Observable
 final class LibraryModel {
     @ObservationIgnored let modelContext: ModelContext
-    @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored let defaults: UserDefaults
     @ObservationIgnored private let logger = Logger(subsystem: "de.marcus-deuss.PromptBuddy", category: "Library")
 
     // MARK: Navigation
@@ -24,7 +24,9 @@ final class LibraryModel {
             selectedStep = nil
         }
     }
-    var selectedPrompt: Prompt?
+    var selectedPrompt: Prompt? {
+        didSet { rememberSelectedPrompt() }
+    }
     var selectedStep: SequenceStep?
 
     // MARK: Search and sorting
@@ -135,7 +137,11 @@ final class LibraryModel {
     }
 
     func duplicate(_ prompt: Prompt) {
-        let copy = Prompt(title: "\(prompt.displayTitle) – Kopie", content: prompt.content, format: prompt.format)
+        let copy = Prompt(
+            title: String(localized: "\(prompt.displayTitle) – Kopie"),
+            content: prompt.content,
+            format: prompt.format
+        )
         copy.isFavorite = prompt.isFavorite
         modelContext.insert(copy)
         copy.tags = prompt.tags ?? []
@@ -145,6 +151,7 @@ final class LibraryModel {
     }
 
     func delete(_ prompt: Prompt) {
+        forgetRememberedPrompt(prompt)
         if selectedPrompt == prompt { selectedPrompt = nil }
         if selectedStep?.prompt == prompt { selectedStep = nil }
         let affectedSequences = (prompt.sequenceSteps ?? []).compactMap(\.sequence)

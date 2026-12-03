@@ -6,7 +6,11 @@
 import SwiftData
 import SwiftUI
 
-/// Shows a prompt's tags and lets the user add new ones. Existing tags are suggested while typing.
+/// Shows a prompt's tags and lets the user add new ones.
+///
+/// Existing tags can be picked from the suggestions while typing or from the tag menu.
+/// Picking a suggestion assigns the tag right away: its completion ends with a comma,
+/// which the text field treats like Return.
 struct TagEditorView: View {
     @Environment(LibraryModel.self) private var library
     @Query private var allTags: [PromptTag]
@@ -28,6 +32,8 @@ struct TagEditorView: View {
                 .help("Tag „\(tag.name)“ entfernen")
             }
 
+            AddExistingTagMenu(prompt: prompt, tags: availableTags)
+
             TextField("Tags hinzufügen …", text: $newTagText)
                 .textFieldStyle(.plain)
                 .frame(width: 160)
@@ -35,10 +41,11 @@ struct TagEditorView: View {
                 .textInputSuggestions {
                     ForEach(suggestions) { tag in
                         Label(tag.name, systemImage: "tag")
-                            .textInputCompletion(tag.name)
+                            .textInputCompletion("\(tag.name),")
                     }
                 }
                 .onChange(of: newTagText) { _, text in
+                    // Typed commas and picked suggestions both end a tag.
                     if text.contains(",") {
                         addTags()
                     }
@@ -46,16 +53,14 @@ struct TagEditorView: View {
         }
     }
 
-    /// Existing tags that match the input and aren't assigned yet.
+    /// Existing tags that aren't assigned yet.
+    private var availableTags: [PromptTag] {
+        TagStore.unassigned(allTags, for: prompt)
+    }
+
+    /// Up to eight existing tags that match the input.
     private var suggestions: [PromptTag] {
-        let assigned = Set((prompt.tags ?? []).map(\.persistentModelID))
-        let query = TagNameNormalizer.normalize(newTagText)
-        return allTags
-            .filter { !assigned.contains($0.persistentModelID) }
-            .filter { query.isEmpty || $0.name.localizedStandardContains(query) }
-            .sorted { $0.promptCount > $1.promptCount }
-            .prefix(8)
-            .map(\.self)
+        Array(TagStore.unassigned(allTags, for: prompt, matching: newTagText).prefix(8))
     }
 
     private func addTags() {

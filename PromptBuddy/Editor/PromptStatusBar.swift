@@ -12,8 +12,8 @@ struct PromptStatusBar: View {
 
     var body: some View {
         HStack {
-            Text("\(wordCount, format: .number) Wörter")
-            Text("\(prompt.content.count, format: .number) Zeichen")
+            Text("\(wordCount) Wörter")
+            Text("\(prompt.content.count) Zeichen")
             if !prompt.placeholders.isEmpty {
                 Label("\(prompt.placeholders.count) Platzhalter", systemImage: "curlybraces")
             }

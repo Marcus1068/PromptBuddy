@@ -34,6 +34,20 @@ struct TagStore {
         return tag
     }
 
+    /// The tags from `tags` that `prompt` doesn't have yet, filtered by `query`, most used first.
+    static func unassigned(_ tags: [PromptTag], for prompt: Prompt, matching query: String = "") -> [PromptTag] {
+        let assigned = Set((prompt.tags ?? []).map(\.persistentModelID))
+        let query = TagNameNormalizer.normalize(query)
+        return tags
+            .filter { !assigned.contains($0.persistentModelID) }
+            .filter { query.isEmpty || $0.name.localizedStandardContains(query) }
+            .sorted {
+                $0.promptCount != $1.promptCount
+                    ? $0.promptCount > $1.promptCount
+                    : $0.name.localizedStandardCompare($1.name) == .orderedAscending
+            }
+    }
+
     /// Adds a tag to a prompt unless the prompt already has it.
     func add(_ tag: PromptTag, to prompt: Prompt) {
         var tags = prompt.tags ?? []

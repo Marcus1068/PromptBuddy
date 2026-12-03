@@ -54,6 +54,12 @@ struct PromptListView: View {
         .dropDestination(for: URL.self) { urls, _ in
             library.importFiles(at: urls)
         }
+        .onChange(of: prompts.map(\.persistentModelID), initial: true) {
+            library.restoreSelection(from: prompts)
+        }
+        .onChange(of: library.sidebarSelection) {
+            library.restoreSelection(from: prompts)
+        }
     }
 
     private var title: String {

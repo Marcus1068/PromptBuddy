@@ -39,7 +39,9 @@ struct PromptEditorView: View {
                 PromptShareLink(prompt: prompt)
 
                 Button(
-                    prompt.isFavorite ? "Aus Favoriten entfernen" : "Zu Favoriten hinzufügen",
+                    prompt.isFavorite
+                        ? String(localized: "Aus Favoriten entfernen")
+                        : String(localized: "Zu Favoriten hinzufügen"),
                     systemImage: prompt.isFavorite ? "star.fill" : "star"
                 ) {
                     library.toggleFavorite(prompt)
