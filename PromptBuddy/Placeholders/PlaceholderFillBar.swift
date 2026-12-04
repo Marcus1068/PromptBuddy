@@ -21,7 +21,8 @@ struct PlaceholderFillBar: View {
     let onShared: (String?) -> Void
 
     var body: some View {
-        // One row where there's room, status above the buttons on iPhone.
+        // One row where there's room, status above the buttons on iPhone, buttons stacked where even that is
+        // too narrow.
         ViewThatFits(in: .horizontal) {
             HStack {
                 PlaceholderFillStatus(status: status, isWarning: isWarning, hasShared: hasShared)
@@ -35,6 +36,8 @@ struct PlaceholderFillBar: View {
                     onCopy: onCopy,
                     onShared: onShared
                 )
+                // Titles stay on one line; when they don't fit, the next layout takes over.
+                .fixedSize()
             }
             VStack(alignment: .leading) {
                 PlaceholderFillStatus(status: status, isWarning: isWarning, hasShared: hasShared)
@@ -49,7 +52,26 @@ struct PlaceholderFillBar: View {
                         onCopy: onCopy,
                         onShared: onShared
                     )
+                    .fixedSize()
                 }
+            }
+            // Buttons on top of each other when even one row of buttons is too wide, such as on the outer screen
+            // of an iPhone Duo with large text. ViewThatFits takes the last choice when none fits, so without
+            // this one the button titles would wrap.
+            VStack(alignment: .leading) {
+                PlaceholderFillStatus(status: status, isWarning: isWarning, hasShared: hasShared)
+                VStack {
+                    PlaceholderFillButtons(
+                        hasShared: hasShared,
+                        prefersSharing: prefersSharing,
+                        shareText: shareText,
+                        shareSubject: shareSubject,
+                        onCancel: onCancel,
+                        onCopy: onCopy,
+                        onShared: onShared
+                    )
+                }
+                .frame(maxWidth: .infinity)
             }
         }
         .padding()

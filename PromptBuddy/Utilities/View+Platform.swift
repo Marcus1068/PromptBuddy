@@ -64,6 +64,17 @@ extension View {
         #endif
     }
 
+    /// Only the icon of a label on iPhone and iPad. There a narrow column, such as the list beside the editor on an
+    /// unfolded iPhone Duo or in Split View, moves wide toolbar buttons into the overflow menu, and a `PasteButton`
+    /// can't be shown in a menu, so it would vanish. The Mac keeps its label.
+    func iOSIconOnlyLabel() -> some View {
+        #if os(iOS)
+        labelStyle(.iconOnly)
+        #else
+        self
+        #endif
+    }
+
     /// Turns off auto-correction and auto-capitalization on iPhone and iPad, for values such as paths and names
     /// that must stay exactly as typed.
     func iOSLiteralTextInput() -> some View {

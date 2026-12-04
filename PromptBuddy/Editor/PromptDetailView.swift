@@ -24,7 +24,11 @@ struct PromptDetailView: View {
                         .symbolRenderingMode(.hierarchical)
                 }
             } description: {
+                #if os(iOS)
+                Text("Wähle einen Prompt aus oder lege mit dem Stift-Symbol einen neuen an.")
+                #else
                 Text("Wähle einen Prompt aus oder lege mit ⌘N einen neuen an.")
+                #endif
             }
         }
     }

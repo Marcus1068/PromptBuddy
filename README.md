@@ -25,6 +25,7 @@ Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26 u
 Die iOS-App hat dieselben Funktionen und denselben Datenbestand wie die Mac-App. Sie nutzt denselben iCloud-Container, sodass Prompts, Tags und Abläufe zwischen allen Geräten synchronisiert werden. Unterschiede zur Mac-App:
 
 - Das iPad zeigt drei Spalten wie der Mac, das iPhone navigiert von der Seitenleiste über die Liste zum Editor.
+- Auf dem faltbaren iPhone Duo wechselt die App beim Auf- und Zuklappen ohne Neustart zwischen einer Spalte und Liste plus Editor. Auswahl, Eingaben und offene Fenster bleiben dabei erhalten.
 - Einstellungen und *Über PromptBuddy* stehen im Menü *Mehr* unten in der Seitenleiste. Mit Tastatur am iPad gehen auch ⌘, und die Menübefehle.
 - Löschen geht per Wischgeste in der Liste und in Abläufen.
 - Teilen nutzt das iOS-Teilen-Menü. Im Ausfüll-Fenster stehen Liste und Vorschau auf dem iPhone untereinander, zuletzt benutzte Werte gibt es über das Uhr-Symbol.

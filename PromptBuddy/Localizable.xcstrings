@@ -1770,6 +1770,16 @@
         }
       }
     },
+    "Prompt kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Prompt"
+          }
+        }
+      }
+    },
     "Prompt kopieren (⇧⌘C)" : {
       "localizations" : {
         "en" : {
@@ -1796,6 +1806,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Share the prompt via Mail, Messages or AirDrop"
+          }
+        }
+      }
+    },
+    "Prompt-ID" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompt ID"
           }
         }
       }
@@ -2281,6 +2301,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What is this sequence for?"
+          }
+        }
+      }
+    },
+    "Wähle einen Prompt aus oder lege mit dem Stift-Symbol einen neuen an." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a prompt or create a new one with the pencil button."
           }
         }
       }

@@ -30,6 +30,9 @@ struct LibraryView: View {
         .background {
             ThemeBackground(palette: themeStore.palette, opacity: themeStore.backgroundIntensity.opacity)
         }
+        .background {
+            WidgetSnapshotUpdater()
+        }
         .searchable(
             text: $library.searchText,
             tokens: $library.searchTokens,

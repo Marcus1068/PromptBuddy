@@ -47,6 +47,7 @@ struct PromptListView: View {
                         library.createPrompt(fromPastedText: strings.joined(separator: "\n"))
                     }
                 }
+                .iOSIconOnlyLabel()
                 .help("Neuen Prompt aus der Zwischenablage anlegen")
                 Button("Neuer Prompt", systemImage: "square.and.pencil") {
                     library.createPrompt()
