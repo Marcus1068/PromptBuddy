@@ -74,6 +74,9 @@ struct SidebarView: View {
                 .buttonStyle(.borderless)
                 .help("Neue Gruppe von Prompts anlegen, die nacheinander verwendet werden")
                 Spacer()
+                #if os(iOS)
+                SidebarAppMenu()
+                #endif
                 SyncStatusView()
             }
             .padding()

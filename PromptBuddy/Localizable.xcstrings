@@ -800,12 +800,12 @@
         }
       }
     },
-    "Deine Prompts – gesammelt, geordnet und auf allen Macs griffbereit." : {
+    "Deine Prompts – gesammelt, geordnet und auf allen Geräten griffbereit." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your prompts – collected, organized and at hand on all your Macs."
+            "value" : "Your prompts – collected, organized and at hand on all your devices."
           }
         }
       }
@@ -1420,6 +1420,16 @@
         }
       }
     },
+    "Letzte Werte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent Values"
+          }
+        }
+      }
+    },
     "Löschen" : {
       "localizations" : {
         "en" : {
@@ -1460,12 +1470,32 @@
         }
       }
     },
+    "Mehr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More"
+          }
+        }
+      }
+    },
     "Mint" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mint"
+          }
+        }
+      }
+    },
+    "Mit SwiftUI, SwiftData und CloudKit für iPad und iPhone gebaut" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Built with SwiftUI, SwiftData and CloudKit for iPad and iPhone"
           }
         }
       }
@@ -2065,6 +2095,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deep blue and lagoon"
+          }
+        }
+      }
+    },
+    "Tippe auf das Stift-Symbol, um einen neuen Prompt anzulegen, oder füge Text mit „Einsetzen“ aus der Zwischenablage ein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the pencil icon to create a new prompt, or add text from the clipboard with “Paste”."
           }
         }
       }

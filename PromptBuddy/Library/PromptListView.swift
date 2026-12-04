@@ -11,6 +11,9 @@ struct PromptListView: View {
     @Environment(LibraryModel.self) private var library
     @Query private var allPrompts: [Prompt]
     @Query private var tags: [PromptTag]
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
 
     var body: some View {
         @Bindable var library = library
@@ -22,6 +25,9 @@ struct PromptListView: View {
                     .tag(prompt)
                     .contextMenu {
                         PromptContextMenu(prompt: prompt)
+                    }
+                    .iOSSwipeToDelete {
+                        library.promptPendingDeletion = prompt
                     }
             }
         }
@@ -48,18 +54,28 @@ struct PromptListView: View {
                 .help("Neuer Prompt (⌘N)")
             }
         }
-        .onDeleteCommand {
+        .macDeleteCommand {
             library.promptPendingDeletion = library.selectedPrompt
         }
         .dropDestination(for: URL.self) { urls, _ in
             library.importFiles(at: urls)
         }
         .onChange(of: prompts.map(\.persistentModelID), initial: true) {
-            library.restoreSelection(from: prompts)
+            if restoresSelection { library.restoreSelection(from: prompts) }
         }
         .onChange(of: library.sidebarSelection) {
-            library.restoreSelection(from: prompts)
+            if restoresSelection { library.restoreSelection(from: prompts) }
         }
+    }
+
+    /// Whether the last selected prompt comes back by itself. Not on iPhone: there a selection opens the editor,
+    /// so going back to the sidebar or a synced change would push it again.
+    private var restoresSelection: Bool {
+        #if os(iOS)
+        horizontalSizeClass != .compact
+        #else
+        true
+        #endif
     }
 
     private var title: String {

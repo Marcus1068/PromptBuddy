@@ -14,19 +14,19 @@ struct PromptCommands: Commands {
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
             Button("Neuer Prompt") {
-                openWindow(id: WindowID.main)
+                showMainWindow()
                 library.createPrompt()
             }
             .keyboardShortcut("n")
 
             Button("Neuer Prompt aus Zwischenablage") {
-                openWindow(id: WindowID.main)
+                showMainWindow()
                 library.createPromptFromClipboard()
             }
             .keyboardShortcut("v", modifiers: [.command, .shift])
 
             Button("Neuer Ablauf") {
-                openWindow(id: WindowID.main)
+                showMainWindow()
                 library.createSequence()
             }
             .keyboardShortcut("n", modifiers: [.command, .shift])
@@ -34,13 +34,13 @@ struct PromptCommands: Commands {
             Divider()
 
             Button("Importieren …") {
-                openWindow(id: WindowID.main)
+                showMainWindow()
                 library.isImporterPresented = true
             }
             .keyboardShortcut("i", modifiers: [.command, .shift])
 
             Button("Alle Prompts exportieren …") {
-                openWindow(id: WindowID.main)
+                showMainWindow()
                 library.exportAllPrompts()
             }
             .keyboardShortcut("e", modifiers: [.command, .shift])
@@ -48,13 +48,13 @@ struct PromptCommands: Commands {
             Divider()
 
             Button("Backup erstellen …") {
-                openWindow(id: WindowID.main)
+                showMainWindow()
                 library.createBackup()
             }
             .keyboardShortcut("b", modifiers: [.command, .option])
 
             Button("Backup wiederherstellen …") {
-                openWindow(id: WindowID.main)
+                showMainWindow()
                 library.isBackupRestorePresented = true
             }
         }
@@ -106,5 +106,12 @@ struct PromptCommands: Commands {
             }
             .keyboardShortcut("i", modifiers: [.command, .option])
         }
+    }
+
+    /// Brings the library window to the front on the Mac. iPhone and iPad always show it.
+    private func showMainWindow() {
+        #if os(macOS)
+        openWindow(id: WindowID.main)
+        #endif
     }
 }

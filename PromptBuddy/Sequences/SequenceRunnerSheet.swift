@@ -78,7 +78,7 @@ struct SequenceRunnerSheet: View {
                 .keyboardShortcut(.defaultAction)
             }
         }
-        .frame(minWidth: 760, minHeight: 500)
+        .macMinimumSize(width: 760, height: 500)
         .onAppear {
             runner.values = library.rememberedPlaceholderValues(for: runner.allPlaceholders)
         }

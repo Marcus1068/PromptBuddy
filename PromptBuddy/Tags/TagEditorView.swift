@@ -38,10 +38,10 @@ struct TagEditorView: View {
                 .textFieldStyle(.plain)
                 .frame(width: 160)
                 .onSubmit(addTags)
-                .textInputSuggestions {
+                .macTextInputSuggestions {
                     ForEach(suggestions) { tag in
                         Label(tag.name, systemImage: "tag")
-                            .textInputCompletion("\(tag.name),")
+                            .macTextInputCompletion("\(tag.name),")
                     }
                 }
                 .onChange(of: newTagText) { _, text in

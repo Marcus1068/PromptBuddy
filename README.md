@@ -1,8 +1,8 @@
 # PromptBuddy
 
-Eine native macOS-App zum Sammeln, Ordnen und schnellen Wiederverwenden von Prompts. Prompts werden per Copy & Paste angelegt, mit Tags sortiert, zu Abläufen gruppiert und über iCloud zwischen allen eigenen Macs synchronisiert.
+Eine native App für Mac, iPad und iPhone zum Sammeln, Ordnen und schnellen Wiederverwenden von Prompts. Prompts werden per Copy & Paste angelegt, mit Tags sortiert, zu Abläufen gruppiert und über iCloud zwischen allen eigenen Geräten synchronisiert.
 
-Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26.
+Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26 und iOS 26.
 
 ## Funktionen
 
@@ -19,6 +19,17 @@ Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26.
 - **Farbthemen:** In den Einstellungen (⌘,) stehen sieben Themen zur Wahl, etwa Polarlicht, Ozean, Abendrot oder Graphit. Ein Thema färbt Akzente, den Fensterhintergrund und die Markdown-Hervorhebung. Hell, Dunkel und die Stärke des farbigen Hintergrunds lassen sich getrennt einstellen.
 - **Sprachen:** Deutsch und Englisch. Die App folgt der Systemsprache. Alle Texte stehen im String-Katalog `PromptBuddy/Localizable.xcstrings`.
 - **iCloud-Sync:** Alles liegt in der privaten CloudKit-Datenbank. Ein Symbol unten in der Seitenleiste zeigt den Sync-Status.
+
+## iPad und iPhone
+
+Die iOS-App hat dieselben Funktionen und denselben Datenbestand wie die Mac-App. Sie nutzt denselben iCloud-Container, sodass Prompts, Tags und Abläufe zwischen allen Geräten synchronisiert werden. Unterschiede zur Mac-App:
+
+- Das iPad zeigt drei Spalten wie der Mac, das iPhone navigiert von der Seitenleiste über die Liste zum Editor.
+- Einstellungen und *Über PromptBuddy* stehen im Menü *Mehr* unten in der Seitenleiste. Mit Tastatur am iPad gehen auch ⌘, und die Menübefehle.
+- Löschen geht per Wischgeste in der Liste und in Abläufen.
+- Teilen nutzt das iOS-Teilen-Menü. Im Ausfüll-Fenster stehen Liste und Vorschau auf dem iPhone untereinander, zuletzt benutzte Werte gibt es über das Uhr-Symbol.
+- Bei Platzhaltern wie `<path>` übernimmt die Dateiauswahl den Dateinamen, weil iOS keine festen Pfade kennt.
+- Menüleisten-Fenster und Fenster-Positionen gibt es nur auf dem Mac.
 
 ## Tastenkürzel
 
@@ -69,19 +80,19 @@ Bestehende Einträge werden nie verändert oder gelöscht.
 
 ## Voraussetzungen
 
-- macOS 26 oder neuer
+- macOS 26 oder neuer, iOS/iPadOS 26 oder neuer
 - Xcode 27 oder neuer
 - Für iCloud-Sync: ein kostenpflichtiger Apple-Developer-Account
 
 ## Einrichtung
 
 1. Repository klonen und `PromptBuddy.xcodeproj` in Xcode öffnen.
-2. Unter *Target PromptBuddy → Signing & Capabilities* das eigene Team wählen.
+2. Unter *Signing & Capabilities* bei beiden Targets (*PromptBuddy* für den Mac, *PromptBuddyiOS* für iPad und iPhone) das eigene Team wählen.
 3. Wer das Projekt unter einem anderen Account baut, braucht eine eigene Bundle-ID und einen eigenen iCloud-Container:
-   - Bundle-ID im Target ändern
-   - im Abschnitt *iCloud* einen neuen Container anlegen
+   - Bundle-ID in beiden Targets ändern, auf denselben Wert (Universal Purchase: eine App-Store-App für alle Plattformen)
+   - im Abschnitt *iCloud* einen neuen Container anlegen und in beiden Targets auswählen
    - den Namen in `PromptBuddy/App/PersistenceController.swift` (`cloudKitContainerIdentifier`) eintragen
-4. Mit ⌘R starten.
+4. Schema *PromptBuddy* oder *PromptBuddyiOS* wählen und mit ⌘R starten. iCloud-Sync zwischen Geräten lässt sich nur auf echten Geräten mit demselben Apple-Account prüfen, nicht im Simulator.
 
 Ohne Team-Signierung läuft die App trotzdem, speichert dann aber nur lokal. Das iCloud-Symbol in der Seitenleiste zeigt das an.
 
@@ -89,7 +100,7 @@ Vor einer Verteilung per TestFlight oder App Store muss das CloudKit-Schema einm
 
 ## Projektstruktur
 
-Der Code ist nach Funktionen gegliedert:
+Der Ordner `PromptBuddy` enthält den gemeinsamen Code beider Apps, nach Funktionen gegliedert. Was nur auf dem Mac gebraucht wird (Menüleiste, Einstellungsfenster, Fenster-Positionen, macOS-Teilen-Menü), ist im Projekt vom iOS-Target ausgenommen. Kleine Unterschiede regeln die Helfer in `Utilities/View+Platform.swift`. Der Ordner `PromptBuddyiOS` enthält App-Einstieg, Einstellungs- und Info-Fenster, Zwischenablage und Teilen für iPad und iPhone.
 
 | Ordner | Inhalt |
 |---|---|
@@ -106,7 +117,7 @@ Der Code ist nach Funktionen gegliedert:
 | `MenuBar` | Menüleisten-Fenster |
 | `ImportExport` | Lesen und Schreiben von Prompt-Dateien |
 | `Backup` | Backup als ZIP-Datei erstellen und wiederherstellen |
-| `Utilities` | Zwischenablage, Layout-Helfer, Vorschaudaten |
+| `Utilities` | Zwischenablage, Layout- und Plattform-Helfer, Vorschaudaten |
 
 ## Tests
 

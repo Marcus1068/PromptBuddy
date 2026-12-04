@@ -12,48 +12,46 @@ struct PlaceholderFillBar: View {
     let hasShared: Bool
     /// Makes "Share" the highlighted button when the dialog was opened for sharing.
     let prefersSharing: Bool
-    let sharingPresenter: SharingPickerPresenter
+    /// The filled-in text and title to share.
+    let shareText: String
+    let shareSubject: String
     let onCancel: () -> Void
     let onCopy: () -> Void
-    let onShare: () -> Void
+    /// Called after sharing, with the service name where the platform reports it (Mac only).
+    let onShared: (String?) -> Void
 
     var body: some View {
-        HStack {
-            if !status.isEmpty {
-                Label(status, systemImage: hasShared ? "checkmark.circle.fill" : "exclamationmark.circle")
-                    .foregroundStyle(statusColor)
-                    .font(.callout)
+        // One row where there's room, status above the buttons on iPhone.
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                PlaceholderFillStatus(status: status, isWarning: isWarning, hasShared: hasShared)
+                Spacer()
+                PlaceholderFillButtons(
+                    hasShared: hasShared,
+                    prefersSharing: prefersSharing,
+                    shareText: shareText,
+                    shareSubject: shareSubject,
+                    onCancel: onCancel,
+                    onCopy: onCopy,
+                    onShared: onShared
+                )
             }
-            Spacer()
-
-            Button(
-                hasShared ? String(localized: "Fertig") : String(localized: "Abbrechen"),
-                role: .cancel,
-                action: onCancel
-            )
-                .keyboardShortcut(.cancelAction)
-
-            FillActionButton(title: "Kopieren", systemImage: "doc.on.doc", isPrimary: !prefersSharing, action: onCopy)
-                .keyboardShortcut(.return, modifiers: .command)
-                .help("Ausgefüllten Prompt kopieren (⌘↩)")
-
-            FillActionButton(
-                title: "Teilen …",
-                systemImage: "square.and.arrow.up",
-                isPrimary: prefersSharing,
-                action: onShare
-            )
-                .keyboardShortcut(.return, modifiers: [.command, .shift])
-                .help("Ausgefüllten Prompt per Mail, Nachrichten oder AirDrop teilen (⇧⌘↩)")
-                .background {
-                    SharingPickerAnchor(presenter: sharingPresenter)
+            VStack(alignment: .leading) {
+                PlaceholderFillStatus(status: status, isWarning: isWarning, hasShared: hasShared)
+                HStack {
+                    Spacer()
+                    PlaceholderFillButtons(
+                        hasShared: hasShared,
+                        prefersSharing: prefersSharing,
+                        shareText: shareText,
+                        shareSubject: shareSubject,
+                        onCancel: onCancel,
+                        onCopy: onCopy,
+                        onShared: onShared
+                    )
                 }
+            }
         }
         .padding()
-    }
-
-    private var statusColor: Color {
-        if hasShared { return .green }
-        return isWarning ? .orange : .secondary
     }
 }

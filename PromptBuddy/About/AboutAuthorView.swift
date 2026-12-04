@@ -16,9 +16,15 @@ struct AboutAuthorView: View {
             Text(AppInfo.author)
                 .font(.title3)
                 .bold()
+            #if os(iOS)
+            Text("Mit SwiftUI, SwiftData und CloudKit für iPad und iPhone gebaut")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            #else
             Text("Mit SwiftUI, SwiftData und CloudKit für macOS gebaut")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+            #endif
         }
         .padding()
         .frame(maxWidth: .infinity)

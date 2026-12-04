@@ -61,6 +61,7 @@ enum PersistenceController {
     /// Whether the running binary is signed with the iCloud container entitlement.
     /// Without it CloudKit terminates the process, for example in unsigned builds.
     static var hasCloudKitEntitlement: Bool {
+        #if os(macOS)
         guard let task = SecTaskCreateFromSelf(nil) else { return false }
         let value = SecTaskCopyValueForEntitlement(
             task,
@@ -69,6 +70,10 @@ enum PersistenceController {
         )
         guard let identifiers = value as? [String] else { return false }
         return identifiers.contains(cloudKitContainerIdentifier)
+        #else
+        // iOS apps are always signed, and the iOS target has the same iCloud container entitlement.
+        return true
+        #endif
     }
 
     /// An in-memory container without CloudKit, for tests and previews.

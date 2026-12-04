@@ -1,0 +1,107 @@
+//
+//  View+Platform.swift
+//  PromptBuddy
+//
+
+import SwiftUI
+
+/// Modifiers that only apply on one platform. They keep `#if` out of modifier chains,
+/// which Xcode Previews can't compile.
+extension View {
+    /// A minimum size for sheets and windows on the Mac. iPhone and iPad size sheets themselves.
+    func macMinimumSize(width: CGFloat, height: CGFloat) -> some View {
+        #if os(macOS)
+        frame(minWidth: width, minHeight: height)
+        #else
+        self
+        #endif
+    }
+
+    /// A fixed width on the Mac; on iPhone and iPad at most this width, so it fits narrow screens.
+    func macFixedWidth(_ width: CGFloat) -> some View {
+        #if os(macOS)
+        frame(width: width)
+        #else
+        frame(maxWidth: width)
+        #endif
+    }
+
+    /// The Delete key action of a list on the Mac.
+    func macDeleteCommand(perform action: @escaping () -> Void) -> some View {
+        #if os(macOS)
+        onDeleteCommand(perform: action)
+        #else
+        self
+        #endif
+    }
+
+    /// Text field suggestions on the Mac. iOS doesn't offer them.
+    func macTextInputSuggestions<Suggestions: View>(
+        @ViewBuilder _ suggestions: () -> Suggestions
+    ) -> some View {
+        #if os(macOS)
+        textInputSuggestions(suggestions)
+        #else
+        self
+        #endif
+    }
+
+    /// The text a Mac text field suggestion fills in. iOS doesn't offer suggestions.
+    func macTextInputCompletion(_ completion: String) -> some View {
+        #if os(macOS)
+        textInputCompletion(completion)
+        #else
+        self
+        #endif
+    }
+
+    /// A background that is only drawn on the Mac.
+    func macBackground<Background: View>(@ViewBuilder _ background: () -> Background) -> some View {
+        #if os(macOS)
+        self.background(background())
+        #else
+        self
+        #endif
+    }
+
+    /// Turns off auto-correction and auto-capitalization on iPhone and iPad, for values such as paths and names
+    /// that must stay exactly as typed.
+    func iOSLiteralTextInput() -> some View {
+        #if os(iOS)
+        autocorrectionDisabled()
+            .textInputAutocapitalization(.never)
+        #else
+        self
+        #endif
+    }
+
+    /// Ways to hide the on-screen keyboard of a long text on iPhone and iPad: a "Done" button above the keyboard
+    /// and swiping down in the text. The Mac has no on-screen keyboard.
+    func iOSKeyboardDismissal(perform dismiss: @escaping () -> Void) -> some View {
+        #if os(iOS)
+        scrollDismissesKeyboard(.interactively)
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Fertig", action: dismiss)
+                }
+            }
+        #else
+        self
+        #endif
+    }
+
+    /// A swipe action to delete a list row on iPhone and iPad.
+    /// The button only asks for confirmation, so it has no destructive role: with that role iOS removes the row
+    /// right away and it stays hidden when the deletion is cancelled.
+    func iOSSwipeToDelete(perform action: @escaping () -> Void) -> some View {
+        #if os(iOS)
+        swipeActions {
+            Button("Löschen …", systemImage: "trash", action: action)
+                .tint(.red)
+        }
+        #else
+        self
+        #endif
+    }
+}

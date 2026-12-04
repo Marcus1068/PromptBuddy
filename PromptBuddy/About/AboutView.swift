@@ -3,7 +3,6 @@
 //  PromptBuddy
 //
 
-import AppKit
 import SwiftUI
 
 /// The About window: app icon, version, author and links to the project on GitHub.
@@ -13,8 +12,7 @@ struct AboutView: View {
 
     var body: some View {
         VStack {
-            Image(nsImage: NSApplication.shared.applicationIconImage)
-                .resizable()
+            AppIconImage()
                 .frame(width: 128, height: 128)
                 .shadow(color: .black.opacity(0.2), radius: 12, y: 6)
                 .accessibilityHidden(true)
@@ -29,7 +27,7 @@ struct AboutView: View {
                 .monospacedDigit()
                 .textSelection(.enabled)
 
-            Text("Deine Prompts – gesammelt, geordnet und auf allen Macs griffbereit.")
+            Text("Deine Prompts – gesammelt, geordnet und auf allen Geräten griffbereit.")
                 .font(.body)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
@@ -38,16 +36,14 @@ struct AboutView: View {
 
             AboutAuthorView()
 
-            HStack {
-                Link(destination: AppInfo.projectURL) {
-                    Label("Projekt auf GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
+            // Side by side where there's room, stacked on narrow iPhone screens.
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    AboutLinkButtons()
                 }
-                .help(AppInfo.projectURL.absoluteString)
-
-                Link(destination: AppInfo.issuesURL) {
-                    Label("Fehler melden", systemImage: "ladybug")
+                VStack {
+                    AboutLinkButtons()
                 }
-                .help(AppInfo.issuesURL.absoluteString)
             }
             .buttonStyle(.glass)
             .padding(.vertical)
@@ -58,8 +54,9 @@ struct AboutView: View {
         }
         .padding()
         .padding()
-        .frame(width: 400)
-        .background {
+        .macFixedWidth(400)
+        // On iPhone and iPad the sheet draws the background, so it fills the whole sheet.
+        .macBackground {
             ThemeBackground(palette: themeStore.palette, opacity: BackgroundIntensity.vivid.opacity)
         }
     }

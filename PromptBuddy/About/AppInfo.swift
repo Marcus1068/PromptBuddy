@@ -18,8 +18,11 @@ nonisolated struct AppInfo: Sendable {
     static let issuesURL = URL(string: "https://github.com/Marcus1068/PromptBuddy/issues")!
 
     /// Reads name, version and build number from an Info.plist dictionary.
+    /// The display name wins over the bundle name, so the iOS target shows "PromptBuddy", not its target name.
     init(infoDictionary: [String: Any]) {
-        name = infoDictionary["CFBundleName"] as? String ?? "PromptBuddy"
+        name = infoDictionary["CFBundleDisplayName"] as? String
+            ?? infoDictionary["CFBundleName"] as? String
+            ?? "PromptBuddy"
         version = infoDictionary["CFBundleShortVersionString"] as? String ?? "1.0"
         build = infoDictionary["CFBundleVersion"] as? String ?? "1"
     }

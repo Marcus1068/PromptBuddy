@@ -48,6 +48,11 @@ struct SequenceDetailView: View {
                 .onMove { source, destination in
                     library.moveSteps(in: sequence, from: source, to: destination)
                 }
+                .iOSOnDelete { offsets in
+                    for step in offsets.map({ steps[$0] }) {
+                        library.removeStep(step)
+                    }
+                }
             }
         }
         .scrollContentBackground(.hidden)
@@ -77,7 +82,7 @@ struct SequenceDetailView: View {
                 .help("Schritt für Schritt kopieren")
             }
         }
-        .onDeleteCommand {
+        .macDeleteCommand {
             if let step = library.selectedStep {
                 library.removeStep(step)
             }

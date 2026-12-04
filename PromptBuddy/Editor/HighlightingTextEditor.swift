@@ -15,6 +15,7 @@ struct HighlightingTextEditor: View {
     @Bindable var prompt: Prompt
     @State private var text: AttributedString
     @State private var selection = AttributedTextSelection()
+    @FocusState private var isFocused: Bool
 
     init(prompt: Prompt) {
         self.prompt = prompt
@@ -25,6 +26,8 @@ struct HighlightingTextEditor: View {
         TextEditor(text: $text, selection: $selection)
             .font(MarkdownHighlighter.baseFont(for: prompt.format, style: themeStore.highlightStyle))
             .scrollContentBackground(.hidden)
+            .focused($isFocused)
+            .iOSKeyboardDismissal { isFocused = false }
             .padding(.horizontal)
             .task {
                 // The initial text was highlighted before the environment was available.

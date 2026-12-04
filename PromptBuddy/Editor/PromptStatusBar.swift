@@ -22,6 +22,7 @@ struct PromptStatusBar: View {
         }
         .font(.caption)
         .foregroundStyle(.secondary)
+        .lineLimit(1)
         .padding(.horizontal)
         .padding(.vertical, 6)
         .glassEffect(in: .capsule)

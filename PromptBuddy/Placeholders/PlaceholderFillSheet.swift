@@ -13,7 +13,6 @@ struct PlaceholderFillSheet: View {
     let prompt: Prompt
     let action: PlaceholderFillAction
     @State private var model: PlaceholderFillModel
-    @State private var sharingPresenter = SharingPickerPresenter()
     @State private var sharedVia: String?
 
     init(prompt: Prompt, action: PlaceholderFillAction) {
@@ -24,34 +23,17 @@ struct PlaceholderFillSheet: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 0) {
-                Form {
-                    Section {
-                        PlaceholderFormView(names: model.names, values: $model.values)
-                    } header: {
-                        Text("Platzhalter")
-                    } footer: {
-                        Text("\(model.filledCount) von \(model.names.count) ausgefüllt")
-                            .foregroundStyle(.secondary)
-                    }
-                    Section {
-                        Toggle("Werte für nächstes Mal merken", isOn: $model.remembersValues)
-                    }
+            // Side by side where there's room (Mac, iPad), stacked on iPhone.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 0) {
+                    PlaceholderFillForm(model: model, showsPreview: false)
+                        .frame(width: 340)
+                    Divider()
+                    PlaceholderFillPreview(model: model)
                 }
-                .formStyle(.grouped)
-                .frame(width: 340)
+                .frame(minWidth: 640)
 
-                Divider()
-
-                ScrollView {
-                    VStack(alignment: .leading) {
-                        Text("Vorschau")
-                            .font(.headline)
-                            .foregroundStyle(.secondary)
-                        PlaceholderPreviewText(segments: model.segments, values: model.values)
-                    }
-                    .padding()
-                }
+                PlaceholderFillForm(model: model, showsPreview: true)
             }
 
             Divider()
@@ -61,13 +43,14 @@ struct PlaceholderFillSheet: View {
                 isWarning: sharedVia == nil && (!model.isComplete || !model.namesWithInvalidURL.isEmpty),
                 hasShared: sharedVia != nil,
                 prefersSharing: action == .share,
-                sharingPresenter: sharingPresenter,
+                shareText: model.filledText,
+                shareSubject: prompt.displayTitle,
                 onCancel: { dismiss() },
                 onCopy: copy,
-                onShare: share
+                onShared: recordShare
             )
         }
-        .frame(minWidth: 760, minHeight: 440)
+        .macMinimumSize(width: 760, height: 440)
         .navigationTitle(prompt.displayTitle)
         .onAppear {
             model.values = library.rememberedPlaceholderValues(for: model.names)
@@ -93,11 +76,9 @@ struct PlaceholderFillSheet: View {
         dismiss()
     }
 
-    private func share() {
-        sharingPresenter.present(text: model.filledText, subject: prompt.displayTitle) { serviceName in
-            library.recordUse(of: prompt, values: model.values, remember: model.remembersValues)
-            sharedVia = serviceName
-        }
+    private func recordShare(via serviceName: String?) {
+        library.recordUse(of: prompt, values: model.values, remember: model.remembersValues)
+        sharedVia = serviceName
     }
 }
 
