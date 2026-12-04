@@ -34,7 +34,11 @@ struct MenuBarPromptsView: View {
                     Button {
                         copy(prompt)
                     } label: {
-                        MenuBarPromptRow(prompt: prompt, isCopied: copiedPrompt == prompt)
+                        MenuBarPromptRow(
+                            prompt: prompt,
+                            isCopied: copiedPrompt == prompt,
+                            searchText: searchText
+                        )
                     }
                     .buttonStyle(.plain)
                 }

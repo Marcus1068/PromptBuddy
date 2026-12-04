@@ -7,16 +7,18 @@ import SwiftData
 import SwiftUI
 
 /// A prompt in the menu bar list. Shows a checkmark right after copying.
+/// Matches of the search are marked like with a highlighter pen.
 struct MenuBarPromptRow: View {
     let prompt: Prompt
     let isCopied: Bool
+    var searchText = ""
 
     var body: some View {
         HStack {
             VStack(alignment: .leading) {
-                Text(prompt.displayTitle)
+                Text(SearchHighlighter.highlighted(prompt.displayTitle, query: searchText))
                     .lineLimit(1)
-                Text(prompt.previewText)
+                Text(SearchHighlighter.highlighted(prompt.previewText(around: searchText), query: searchText))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
