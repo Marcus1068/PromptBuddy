@@ -897,6 +897,17 @@
         }
       }
     },
+    "Der Prompt wurde nicht gefunden." : {
+      "comment" : "Alert when a link or widget opens a prompt that no longer exists.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The prompt was not found."
+          }
+        }
+      }
+    },
     "Der Prompt wurde nicht gefunden. Vielleicht wurde er gelöscht." : {
       "localizations" : {
         "en" : {
@@ -2024,6 +2035,17 @@
         }
       }
     },
+    "Prompt ausfüllen" : {
+      "comment" : "Title of the action that opens the fill-in sheet from a widget.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill In Prompt"
+          }
+        }
+      }
+    },
     "Prompt kopieren" : {
       "localizations" : {
         "en" : {
@@ -2153,6 +2175,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search Prompts"
+          }
+        }
+      }
+    },
+    "Quelle" : {
+      "comment" : "Widget setting: where the listed prompts come from.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source"
           }
         }
       }

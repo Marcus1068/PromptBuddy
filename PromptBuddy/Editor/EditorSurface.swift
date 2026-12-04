@@ -24,7 +24,7 @@ struct EditorSurface<Content: View>: View {
 
 #Preview {
     EditorSurface {
-        Text("Hallo")
+        Text(verbatim: "Hallo")
     }
     .padding()
     .frame(width: 400, height: 300)
