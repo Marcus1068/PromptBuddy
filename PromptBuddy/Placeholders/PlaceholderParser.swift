@@ -8,9 +8,9 @@ import Foundation
 /// Finds and fills placeholders in prompt text: `{{Name}}` and, optionally, `<Name>`.
 ///
 /// Prompts often contain angle brackets that are *not* placeholders, so `<Name>` only counts when
-/// - the name starts with a letter and contains only letters, digits, spaces, `-`, `_` and `.` (at most
-///   40 characters, not ending in `.`), so file names like `<datei.zip>` count, while tags with attributes,
-///   self-closing tags, URLs, mail addresses and arrows don't,
+/// - the name starts with a letter or digit and contains only letters, digits, spaces, `-`, `_` and `.` (at most
+///   40 characters, not ending in `.`), so file names like `<datei.zip>` and versions like `<0.12.0>` count,
+///   while tags with attributes, self-closing tags, URLs, mail addresses and arrows don't,
 /// - there is no closing tag `</Name>` anywhere in the text, so XML sections like `<instructions>…</instructions>`
 ///   stay untouched,
 /// - the name isn't a common HTML tag such as `<br>` or `<details>`,
@@ -117,10 +117,10 @@ nonisolated enum PlaceholderParser {
 
     // MARK: - Rules for <Name>
 
-    /// Letters, digits, spaces, `-`, `_` and `.`; starts with a letter, has no whitespace at either end
-    /// and doesn't end in `.`, so a file name such as `datei.zip` counts.
+    /// Letters, digits, spaces, `-`, `_` and `.`; starts with a letter or digit, has no whitespace at either end
+    /// and doesn't end in `.`, so a file name such as `datei.zip` or a version such as `0.12.0` counts.
     static func isAngleBracketName(_ name: String) -> Bool {
-        guard let first = name.first, first.isLetter,
+        guard let first = name.first, first.isLetter || first.isNumber,
               let last = name.last, !last.isWhitespace, last != "." else { return false }
         return name.allSatisfy { $0.isLetter || $0.isNumber || " -_.".contains($0) }
     }

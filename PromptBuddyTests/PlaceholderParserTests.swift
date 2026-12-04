@@ -51,6 +51,13 @@ struct PlaceholderParserTests {
         #expect(filled == "Unzip game.zip into <Projekt.Ordner v2>.")
     }
 
+    @Test func numbersAndVersionsArePlaceholders() {
+        let text = "Upgrade from <0.11.0> to <0.12.0> for <11> and <11>."
+        #expect(names(text) == ["0.11.0", "0.12.0", "11"])
+        let filled = PlaceholderParser.fill(text, with: ["11": "NBA Jam"])
+        #expect(filled == "Upgrade from <0.11.0> to <0.12.0> for NBA Jam and NBA Jam.")
+    }
+
     @Test func bothSyntaxesShareOneValue() {
         let text = "<path> und {{path}}"
         #expect(names(text) == ["path"])
@@ -79,7 +86,7 @@ struct PlaceholderParserTests {
         "Tags with attributes <a href=\"x\"> and self-closing <img/> or <br />",
         "Links <https://example.com> and mail <me@example.com>",
         "Math a < b > c and arrows <- -> <=> and <3",
-        "Numbers <42> and < spaced > and <trailing >",
+        "Spaced < spaced > and <trailing > and <-1>",
         "Dots at the end <etc.> or start <.hidden> and paths <C:\\Project\\Game>",
         "Inline code `<path>` stays literal",
         "```\nlet x = <path>\n```"
