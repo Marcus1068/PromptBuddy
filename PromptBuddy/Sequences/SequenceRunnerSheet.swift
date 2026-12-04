@@ -7,9 +7,15 @@ import SwiftData
 import SwiftUI
 
 /// Goes through a sequence step by step: fill in placeholders, copy, next.
+///
+/// The Mac and a wide iPad list the steps beside the current one. On iPhone a split view would collapse and hide its
+/// toolbar, so the sheet shows only the current step there, with a menu to jump to another step.
 struct SequenceRunnerSheet: View {
     @Environment(LibraryModel.self) private var library
     @Environment(\.dismiss) private var dismiss
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
     let sequence: PromptSequence
     @State private var runner: SequenceRunner
     private let prompts: [Prompt?]
@@ -29,59 +35,59 @@ struct SequenceRunnerSheet: View {
     }
 
     var body: some View {
-        NavigationSplitView {
-            List(selection: stepSelection) {
-                ForEach(runner.steps) { step in
-                    Label {
-                        Text(step.title)
-                            .lineLimit(2)
-                    } icon: {
-                        StepNumberIcon(number: step.id + 1, isDone: runner.copiedIndices.contains(step.id))
+        Group {
+            if isCompact {
+                NavigationStack {
+                    SequenceRunnerStepView(runner: runner)
+                        .navigationTitle(sequence.displayName)
+                        .toolbarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ToolbarItem(placement: .primaryAction) {
+                                SequenceRunnerStepMenu(runner: runner)
+                            }
+                            SequenceRunnerToolbar(runner: runner, isCompact: true, copy: copyCurrentStep) {
+                                dismiss()
+                            }
+                        }
+                }
+            } else {
+                NavigationSplitView {
+                    List(selection: stepSelection) {
+                        ForEach(runner.steps) { step in
+                            Label {
+                                Text(step.title)
+                                    .lineLimit(2)
+                            } icon: {
+                                StepNumberIcon(number: step.id + 1, isDone: runner.copiedIndices.contains(step.id))
+                            }
+                            .tag(step.id)
+                        }
                     }
-                    .tag(step.id)
+                    .navigationSplitViewColumnWidth(min: 200, ideal: 240)
+                } detail: {
+                    SequenceRunnerStepView(runner: runner)
                 }
-            }
-            .navigationSplitViewColumnWidth(min: 200, ideal: 240)
-        } detail: {
-            SequenceRunnerStepView(runner: runner)
-        }
-        .navigationTitle(sequence.displayName)
-        .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button("Fertig") {
-                    dismiss()
-                }
-            }
-            ToolbarItemGroup(placement: .primaryAction) {
-                Button("Zurück", systemImage: "chevron.backward") {
-                    runner.goBack()
-                }
-                .disabled(!runner.canGoBack)
-
-                Button("Kopieren", systemImage: "doc.on.doc") {
-                    copyCurrentStep()
-                }
-
-                Button(
-                    runner.isLastStep
-                        ? String(localized: "Kopieren & beenden")
-                        : String(localized: "Kopieren & weiter"),
-                    systemImage: "arrow.forward.circle.fill"
-                ) {
-                    copyCurrentStep()
-                    if runner.isLastStep {
+                .navigationTitle(sequence.displayName)
+                .toolbar {
+                    SequenceRunnerToolbar(runner: runner, isCompact: false, copy: copyCurrentStep) {
                         dismiss()
-                    } else {
-                        runner.advance()
                     }
                 }
-                .keyboardShortcut(.defaultAction)
             }
         }
         .macMinimumSize(width: 760, height: 500)
         .onAppear {
             runner.values = library.rememberedPlaceholderValues(for: runner.allPlaceholders)
         }
+    }
+
+    /// Whether the sheet is too narrow for the step list, as on iPhone.
+    private var isCompact: Bool {
+        #if os(iOS)
+        horizontalSizeClass == .compact
+        #else
+        false
+        #endif
     }
 
     private var stepSelection: Binding<Int?> {

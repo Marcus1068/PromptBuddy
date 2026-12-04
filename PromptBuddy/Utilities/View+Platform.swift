@@ -96,6 +96,20 @@ extension View {
         #endif
     }
 
+    /// Makes the Return key of a multi-line text field on iPhone and iPad act like submitting: the typed line break is
+    /// removed and `action` runs. Line breaks in pasted text stay. On the Mac, Return already submits.
+    func iOSReturnSubmits(_ text: Binding<String>, perform action: @escaping () -> Void) -> some View {
+        #if os(iOS)
+        onChange(of: text.wrappedValue) { old, new in
+            guard let withoutReturn = TypedReturn.removing(from: new, previous: old) else { return }
+            text.wrappedValue = withoutReturn
+            action()
+        }
+        #else
+        self
+        #endif
+    }
+
     /// Ways to hide the on-screen keyboard of a long text on iPhone and iPad: a "Done" button above the keyboard
     /// and swiping down in the text. The Mac has no on-screen keyboard.
     func iOSKeyboardDismissal(perform dismiss: @escaping () -> Void) -> some View {

@@ -12,6 +12,12 @@ struct PlaceholderInputRow: View {
     let name: String
     let suggestions: [String]
     @Binding var value: String
+    /// The focused placeholder of the form, so Return can move on to the next field.
+    var focus: FocusState<String?>.Binding
+    /// Whether this is the last field, whose Return key hides the keyboard instead.
+    var isLast: Bool
+    /// Runs when Return is pressed in the field.
+    var onReturn: () -> Void
     @State private var isChoosingFile = false
     @State private var isDropTargeted = false
 
@@ -22,6 +28,9 @@ struct PlaceholderInputRow: View {
             TextField(name, text: $value, prompt: examplePrompt, axis: .vertical)
                 .lineLimit(1...4)
                 .iOSLiteralTextInput()
+                .focused(focus, equals: name)
+                .submitLabel(isLast ? .done : .next)
+                .iOSReturnSubmits($value, perform: onReturn)
                 .macTextInputSuggestions {
                     ForEach(matchingSuggestions, id: \.self) { suggestion in
                         Text(suggestion)

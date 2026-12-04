@@ -10,14 +10,19 @@ struct PlaceholderFormView: View {
     @Environment(LibraryModel.self) private var library
     let names: [String]
     @Binding var values: [String: String]
+    @FocusState private var focusedName: String?
 
     var body: some View {
         ForEach(names, id: \.self) { name in
             PlaceholderField(
                 name: name,
                 suggestions: library.placeholderHistory(for: name),
-                value: binding(for: name)
-            )
+                value: binding(for: name),
+                focus: $focusedName,
+                isLast: name == names.last
+            ) {
+                focusedName = PlaceholderFocus.name(after: name, in: names)
+            }
         }
     }
 

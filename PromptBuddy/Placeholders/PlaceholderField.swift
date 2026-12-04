@@ -14,16 +14,33 @@ struct PlaceholderField: View {
     let name: String
     let suggestions: [String]
     @Binding var value: String
+    /// The focused placeholder of the form, so Return can move on to the next field.
+    var focus: FocusState<String?>.Binding
+    /// Whether this is the last field, whose Return key hides the keyboard instead.
+    var isLast: Bool
+    /// Runs when Return is pressed in the field.
+    var onReturn: () -> Void
 
     var body: some View {
         #if os(iOS)
         LabeledContent {
-            PlaceholderInputRow(name: name, suggestions: suggestions, value: $value)
+            inputRow
         } label: {
             Text(name)
         }
         #else
-        PlaceholderInputRow(name: name, suggestions: suggestions, value: $value)
+        inputRow
         #endif
+    }
+
+    private var inputRow: PlaceholderInputRow {
+        PlaceholderInputRow(
+            name: name,
+            suggestions: suggestions,
+            value: $value,
+            focus: focus,
+            isLast: isLast,
+            onReturn: onReturn
+        )
     }
 }

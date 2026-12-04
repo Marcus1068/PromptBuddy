@@ -2263,6 +2263,16 @@
         }
       }
     },
+    "Schritt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step"
+          }
+        }
+      }
+    },
     "Schritt %lld" : {
       "localizations" : {
         "en" : {
