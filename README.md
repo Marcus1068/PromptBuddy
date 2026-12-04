@@ -1,164 +1,166 @@
 # PromptBuddy
 
-PromptBuddy ist eine native App für Mac, iPad und iPhone, mit der du Prompts für KI-Assistenten sammelst, ordnest und mit einem Klick wiederverwendest. Prompts legst du per Copy & Paste an, sortierst sie mit Tags, fasst sie zu Abläufen zusammen und füllst Platzhalter wie `{{Sprache}}` oder `<Projektordner>` vor dem Kopieren aus. Alles wird über iCloud zwischen deinen Geräten synchronisiert.
+**English** | [Deutsch](README.de.md)
 
-Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26 und iOS 26, ohne Fremdbibliotheken.
+PromptBuddy is a native app for Mac, iPad and iPhone that collects your prompts for AI assistants, keeps them organized and lets you reuse them with a single click. Paste prompts in, sort them with tags, group them into sequences and fill in placeholders like `{{Language}}` or `<ProjectFolder>` before copying. Everything syncs between your devices through iCloud.
 
-## Auf einen Blick
+Built with SwiftUI, SwiftData and CloudKit in the Liquid Glass design of macOS 26 and iOS 26, without third-party libraries.
 
-- **Sammeln:** Prompts aus der Zwischenablage, aus Dateien, per Drag & Drop, aus Kurzbefehlen oder über das Teilen-Menü anlegen.
-- **Ordnen:** Favoriten, farbige Tags, Abläufe und eine Suche mit gelb markierten Fundstellen.
-- **Wiederverwenden:** Kopieren aus der App, aus der Mac-Menüleiste, aus Widgets, aus dem Kontrollzentrum, mit Siri oder aus Spotlight.
-- **Ausfüllen:** Platzhalter werden vor dem Kopieren abgefragt, mit Live-Vorschau und zuletzt benutzten Werten.
-- **Überall:** Mac, iPad und iPhone mit demselben Datenbestand über iCloud, auf Deutsch und Englisch.
+## At a Glance
 
-## Erste Schritte
+- **Collect:** Create prompts from the clipboard, from files, by drag and drop, from Shortcuts or through the share sheet.
+- **Organize:** Favorites, colored tags, sequences and a search that marks matches in yellow.
+- **Reuse:** Copy from the app, the Mac menu bar, widgets, Control Center, Siri or Spotlight.
+- **Fill in:** Placeholders are asked for before copying, with a live preview and recently used values.
+- **Everywhere:** Mac, iPad and iPhone share the same library through iCloud, in English and German.
 
-1. Beim ersten Start legt PromptBuddy fünf Beispiel-Prompts an, etwa „Korrekturlesen“, „Code-Review“ und „Artikel zusammenfassen“, mit passenden Tags. Ist auf einem anderen Gerät schon eine Bibliothek in iCloud, wartet die App kurz auf den Sync und fügt keine doppelten Beispiele hinzu.
-2. Einen Prompt in die Zwischenablage kopieren und mit ⇧⌘V (oder dem Einfügen-Knopf über der Liste) als neuen Prompt anlegen. Titel und Format (Markdown oder Text) schlägt die App aus dem Text selbst vor.
-3. Mit ⇧⌘C oder dem Kopieren-Knopf im Editor wieder in die Zwischenablage holen. Hat der Prompt Platzhalter, fragt die App vorher nach den Werten.
+## Getting Started
 
-## Funktionen
+1. On first launch, PromptBuddy adds five sample prompts, such as “Proofread”, “Code Review” and “Summarize Article”, with matching tags. If a library already exists in iCloud on another device, the app waits briefly for the sync and doesn't add duplicate samples.
+2. Copy a prompt to the clipboard and press ⇧⌘V (or the paste button above the list) to save it as a new prompt. The app suggests the title and format (Markdown or plain text) from the text itself.
+3. Press ⇧⌘C or the copy button in the editor to put it back on the clipboard. If the prompt has placeholders, the app asks for their values first.
 
-### Bibliothek und Editor
+## Features
 
-- **Drei Spalten:** links die Seitenleiste mit *Alle Prompts*, *Favoriten*, *Zuletzt verwendet*, *Ohne Tags*, den Abläufen und den Tags, in der Mitte die Prompt-Liste, rechts der Editor.
-- **Listenzeilen** zeigen Titel, eine Vorschau des Textes ohne Markdown-Zeichen, bis zu drei Tags und das Änderungsdatum.
-- **Markdown und Text:** Jeder Prompt ist entweder Markdown oder reiner Text. Markdown wird beim Tippen eingefärbt (Überschriften, Hervorhebungen, Code, Listen, Zitate, Links, Platzhalter). Die Vorschau zeigt den Prompt formatiert.
-- **Titelvorschlag:** Bleibt der Titel leer, nimmt die App die erste Zeile des Textes ohne Markdown-Zeichen.
-- **Statusleiste** unter dem Editor mit Wörtern, Zeichen und Änderungsdatum.
-- **Informationen** (⌥⌘I): Erstellt, Geändert, wie oft und wann zuletzt verwendet, welche Platzhalter der Prompt hat und in welchen Abläufen er an welcher Stelle steht. Auf dem Mac und iPad als Spalte neben dem Editor, auf dem iPhone als Blatt.
-- **Auswahl merken:** Der zuletzt gewählte Prompt ist nach einem Neustart und beim Wechsel in der Seitenleiste wieder ausgewählt.
+### Library and Editor
 
-### Suchen, Filtern, Sortieren
+- **Three columns:** the sidebar on the left with *All Prompts*, *Favorites*, *Recently Used*, *Untagged*, the sequences and the tags; the prompt list in the middle; the editor on the right.
+- **List rows** show the title, a preview of the text without Markdown characters, up to three tags and the date of the last change.
+- **Markdown and plain text:** Each prompt is either Markdown or plain text. Markdown is highlighted as you type (headings, emphasis, code, lists, quotes, links, placeholders). The preview shows the prompt formatted.
+- **Suggested title:** If the title is left empty, the app uses the first line of the text without Markdown characters.
+- **Status bar** below the editor with words, characters and the date of the last change.
+- **Info** (⌥⌘I): created, modified, how often and when last used, which placeholders the prompt has, and in which sequences it appears at which step. A column next to the editor on Mac and iPad, a sheet on iPhone.
+- **Remembered selection:** The last selected prompt is selected again after a relaunch and when switching sections in the sidebar.
 
-- Die Suche durchsucht Titel, Text und Tags. Groß- und Kleinschreibung und Akzente spielen keine Rolle, „uber“ findet also „Über“.
-- **Fundstellen werden gelb markiert** wie mit einem Textmarker: in der Liste, im Editor, in der Markdown-Vorschau und in der Menüleisten-Suche. Liegt ein Treffer weit hinten im Text, beginnt die Vorschauzeile der Liste kurz davor.
-- Tags lassen sich im Suchfeld als Filter kombinieren.
-- Sortiert wird nach Änderungsdatum, Erstelldatum, Titel, letzter Verwendung oder Häufigkeit, jeweils auf- oder absteigend.
+### Search, Filter, Sort
+
+- Search looks through titles, text and tags. Case and accents don't matter, so “uber” finds “Über”.
+- **Matches are marked in yellow** like with a highlighter: in the list, the editor, the Markdown preview and the menu bar search. If a match is far into the text, the list's preview line starts shortly before it.
+- Tags can be combined as filters in the search field.
+- Sort by date modified, date created, title, last use or frequency, ascending or descending.
 
 ### Tags
 
-- Stichworte im Editor eingeben, mehrere mit Komma getrennt. Bestehende Tags werden vorgeschlagen.
-- Tags lassen sich umbenennen, einfärben und löschen (Rechtsklick in der Seitenleiste, auf iPhone und iPad gedrückt halten). Die Farbe erscheint in Liste, Seitenleiste und Menüs.
-- Doppelte Tags, etwa „swift“ und „Swift“ von zwei Geräten, werden automatisch zusammengeführt. Ein Umbenennen auf einen vorhandenen Namen führt beide Tags zusammen.
+- Type tags in the editor, several separated by commas. Existing tags are suggested.
+- Tags can be renamed, colored and deleted (right-click in the sidebar, or touch and hold on iPhone and iPad). The color shows in the list, the sidebar and menus.
+- Duplicate tags, such as “swift” and “Swift” from two devices, are merged automatically. Renaming a tag to an existing name merges both tags.
 
-### Abläufe
+### Sequences
 
-- Prompts, die nacheinander gebraucht werden, bilden einen Ablauf, etwa „Recherche → Gliederung → Text → Korrektur“. Ein Prompt kann in mehreren Abläufen vorkommen.
-- Schritte per Drag & Drop ordnen. Prompts aus der Liste auf einen Ablauf in der Seitenleiste ziehen hängt sie hinten an.
-- Abläufe haben einen Namen und eine Beschreibung. Umbenennen geht über das Namensfeld oder das Kontextmenü.
-- Der **Ablauf-Modus** geht Schritt für Schritt durch: Platzhalter ausfüllen, „Kopieren & weiter“. Werte, die du einmal eingibst, gelten für alle Schritte des Ablaufs.
+- Prompts used one after another form a sequence, for example “Research → Outline → Draft → Proofread”. A prompt can be part of several sequences.
+- Reorder steps by drag and drop. Dragging prompts from the list onto a sequence in the sidebar appends them.
+- Sequences have a name and a description. Rename them in the name field or from the context menu.
+- **Running a sequence** (*Start Sequence*) goes through it step by step: fill in placeholders, then *Copy & Continue*. Values you enter once apply to all steps of the sequence.
 
-### Platzhalter
+### Placeholders
 
-- `{{Name}}` oder `<Name>` im Text wird vor dem Kopieren und Teilen in einem eigenen Fenster abgefragt, mit Live-Vorschau des fertigen Textes. Derselbe Name an mehreren Stellen wird nur einmal abgefragt.
-- **Passende Eingabefelder:** Namen wie `<Pfad>`, `<Ordner>` oder `<datei.zip>` bekommen eine Dateiauswahl und nehmen Dateien aus dem Finder per Drag & Drop an. `<URL>` oder `<Link>` wird auf eine gültige Adresse geprüft. Namen wie `<Anzahl>` oder `<Jahr>` bekommen auf iPhone und iPad eine Tastatur mit Ziffern.
-- Zuletzt eingegebene Werte werden vorgeschlagen.
-- **Was als `<Name>` zählt:** Der Name beginnt mit einem Buchstaben oder einer Ziffer und enthält nur Buchstaben, Ziffern, Leerzeichen, `-`, `_` und `.` (höchstens 40 Zeichen, kein Punkt am Ende). So werden `<Projektordner>`, `<datei.zip>`, `<11>` und `<0.12.0>` erkannt.
-- **Was unverändert bleibt:** XML-Abschnitte wie `<rules>…</rules>`, HTML-Tags wie `<br>` oder `<details>`, Generics wie `Array<String>`, Links und Mail-Adressen in spitzen Klammern, Pfade wie `<C:\Projekt>`, Pfeile wie `<-` und alles in Markdown-Code.
-- Die Erkennung von `<Name>` lässt sich in den Einstellungen unter *Editor* abschalten. Dann zählt nur noch `{{Name}}`.
+- `{{Name}}` or `<Name>` in the text is asked for in its own window before copying and sharing, with a live preview of the finished text. The same name in several places is asked for only once.
+- **Matching input fields:** Names like `<Path>`, `<Folder>` or `<file.zip>` get a file picker and accept files dropped from Finder. `<URL>` or `<Link>` is checked for a valid address. Names like `<Count>` or `<Year>` get a keyboard with digits on iPhone and iPad. English and German names are recognized.
+- Recently entered values are suggested.
+- **What counts as `<Name>`:** The name starts with a letter or digit and contains only letters, digits, spaces, `-`, `_` and `.` (at most 40 characters, no period at the end). So `<ProjectFolder>`, `<file.zip>`, `<11>` and `<0.12.0>` are recognized.
+- **What stays as written:** XML sections like `<rules>…</rules>`, HTML tags like `<br>` or `<details>`, generics like `Array<String>`, links and email addresses in angle brackets, paths like `<C:\Project>`, arrows like `<-` and anything in Markdown code.
+- Recognizing `<Name>` can be turned off in Settings under *Editor*. Then only `{{Name}}` counts.
 
-### Drag & Drop
+### Drag and Drop
 
-- Einen Prompt auf *Favoriten*, einen Tag oder einen Ablauf in der Seitenleiste ziehen, um ihn zu markieren, zu taggen oder anzuhängen.
-- Einen Prompt in eine andere App ziehen fügt seinen Text ein.
-- `.md`- und `.txt`-Dateien oder Ordner auf die Liste ziehen importiert sie.
+- Drag a prompt onto *Favorites*, a tag or a sequence in the sidebar to mark it as a favorite, tag it or append it.
+- Drag a prompt into another app to insert its text.
+- Drop `.md` and `.txt` files or folders onto the list to import them.
 
-### Kurzbefehle, Siri und Spotlight
+### Shortcuts, Siri and Spotlight
 
-PromptBuddy bringt Aktionen für die Kurzbefehle-App mit, die ohne Einrichtung auch mit Siri und in Spotlight funktionieren:
+PromptBuddy comes with actions for the Shortcuts app that also work with Siri and in Spotlight without any setup:
 
-| Aktion | Was sie tut |
+| Action | What it does |
 |---|---|
-| Prompt kopieren | Kopiert einen Prompt. Ohne Platzhalter im Hintergrund, mit Platzhaltern öffnet sich das Ausfüll-Fenster. |
-| Prompt öffnen | Zeigt einen Prompt in der App. |
-| Neuer Prompt aus Text | Speichert Text als neuen Prompt, etwa Text, der aus einer anderen App an einen Kurzbefehl geteilt wurde. |
-| Prompt-Text holen | Gibt den Text an die nächste Aktion weiter. Platzhalter bleiben stehen, damit der Kurzbefehl sie selbst ersetzen kann. |
-| Prompts suchen | Findet Prompts nach Titel, Text oder Tags. |
+| Copy Prompt | Copies a prompt. Without placeholders in the background; with placeholders, the fill-in window opens. |
+| Open Prompt | Shows a prompt in the app. |
+| New Prompt from Text | Saves text as a new prompt, such as text shared to a shortcut from another app. |
+| Get Prompt Text | Passes the text on to the next action. Placeholders stay in place, so the shortcut can replace them itself. |
+| Search Prompts | Finds prompts by title, text or tags. |
 
-Siri versteht zum Beispiel „Kopiere Code-Review mit PromptBuddy“ oder „Neuer Prompt in PromptBuddy“. Alle Prompts stehen in der Spotlight-Suche; ein Treffer öffnet den Prompt in der App.
+Siri understands, for example, “Copy Code Review with PromptBuddy” or “New prompt in PromptBuddy”. All prompts appear in Spotlight search; a result opens the prompt in the app.
 
-### Widgets und Steuerelemente
+### Widgets and Controls
 
-- **Widget „Prompts“** (klein, mittel, groß): zeigt Favoriten, zuletzt verwendete Prompts oder die Prompts eines Tags. Ein Tipp kopiert den Prompt, auch wenn die App nicht läuft.
-- **Widget „Ein Prompt“**: ein bestimmter Prompt als großer Kopier-Knopf, auf iPhone und iPad auch auf dem Sperrbildschirm.
-- **Steuerelement „Prompt kopieren“** für Kontrollzentrum, Sperrbildschirm, Aktionstaste und die Mac-Menüleiste. Es bestätigt das Kopieren kurz mit einem Häkchen.
-- **Steuerelement „Neuer Prompt“** öffnet die App mit einem leeren Prompt.
-- Prompts mit Platzhaltern öffnen aus Widgets und Steuerelementen die App mit dem Ausfüll-Fenster, weil ein Widget keine Eingaben abfragen kann.
+- **“Prompts” widget** (small, medium, large): shows favorites, recently used prompts or the prompts of a tag. A tap copies the prompt, even when the app isn't running.
+- **“Single Prompt” widget:** one prompt as a large copy button, on iPhone and iPad also on the Lock Screen.
+- **“Copy Prompt” control** for Control Center, the Lock Screen, the Action button and the Mac menu bar. It briefly confirms the copy with a checkmark.
+- **“New Prompt” control** opens the app with an empty prompt.
+- Prompts with placeholders open the app with the fill-in window from widgets and controls, because a widget can't ask for input.
 
-### Mac-Menüleiste
+### Mac Menu Bar
 
-- Über das Symbol in der Menüleiste Prompts suchen und mit einem Klick kopieren, ohne das Hauptfenster zu öffnen. Favoriten und zuletzt benutzte stehen oben, Fundstellen der Suche sind gelb markiert. Prompts mit Platzhaltern werden direkt im Menüleisten-Fenster ausgefüllt.
-- **Als Menüleisten-App:** Unter *Einstellungen → Allgemein* lassen sich das Menüleisten-Symbol und das Dock-Symbol getrennt ein- und ausschalten. Ohne Dock-Symbol startet PromptBuddy nur in der Menüleiste. Solange eines seiner Fenster offen ist, erscheint das Dock-Symbol trotzdem, damit Menüs und Tastenkürzel funktionieren. Beide Symbole gleichzeitig ausblenden geht nicht.
-- **Bei der Anmeldung starten** lässt sich im selben Tab einschalten. Wartet macOS noch auf deine Erlaubnis, führt ein Knopf direkt zu den Anmeldeobjekten in den Systemeinstellungen.
+- Search prompts from the menu bar icon and copy them with one click, without opening the main window. Favorites and recently used prompts are at the top, search matches are marked in yellow. Prompts with placeholders are filled in right in the menu bar window.
+- **As a menu bar app:** Under *Settings → General*, the menu bar icon and the Dock icon can be turned on and off separately. Without the Dock icon, PromptBuddy runs in the menu bar only. While one of its windows is open, the Dock icon still appears, so menus and keyboard shortcuts work. Both icons can't be hidden at the same time.
+- **Launch at Login** can be turned on in the same tab. If macOS is still waiting for your approval, a button leads straight to Login Items in System Settings.
 
-### Teilen, Import und Export
+### Sharing, Import and Export
 
-- **Teilen** über das Teilen-Menü per Mail, Nachrichten oder AirDrop, mit ausgefüllten Platzhaltern. Bei Mail wird der Titel zum Betreff.
-- **Import** von `.md`- und `.txt`-Dateien oder ganzen Ordnern (⇧⌘I), auch per Drag & Drop.
-- **Export** eines Prompts als Datei oder aller Prompts als Ordner (⇧⌘E). Das Dateiformat ist unten beschrieben.
+- **Share** through the share menu by Mail, Messages or AirDrop, with placeholders filled in. In Mail, the title becomes the subject.
+- **Import** `.md` and `.txt` files or whole folders (⇧⌘I), also by drag and drop.
+- **Export** a prompt as a file or all prompts as a folder (⇧⌘E). The file format is described below.
 
 ### Backup
 
-*Ablage → Backup erstellen …* (⌥⌘B) sichert alle Prompts mit Tags, Favoriten und Abläufen samt Reihenfolge als ZIP-Datei an einem frei wählbaren Ort. *Backup wiederherstellen …* spielt sie wieder ein. Was schon vorhanden ist, wird erkannt und übersprungen. Danach meldet die App, wie viel importiert wurde.
+*File → Create Backup…* (⌥⌘B) saves all prompts with tags, favorites and sequences, including their order, as a ZIP file to a location of your choice. *Restore Backup…* brings them back. Anything that already exists is recognized and skipped. Afterwards the app reports how much was imported.
 
-### Drucken (Mac)
+### Printing (Mac)
 
-*Ablage → Prompt drucken …* (⌘P) druckt den Prompt im Editor. Ist links ein Ablauf gewählt, heißt der Befehl *Ablauf drucken …* und druckt den ganzen Ablauf mit allen Schritten. Beides gibt es auch im Kontextmenü von Prompt und Ablauf.
+*File → Print Prompt…* (⌘P) prints the prompt in the editor. When a sequence is selected in the sidebar, the command reads *Print Sequence…* and prints the whole sequence with all its steps. Both are also in the context menus of prompts and sequences.
 
-- Es erscheint das Druckfenster von macOS mit **Seitenvorschau**. Dort lassen sich Drucker, Kopien, Seitenbereich, Papierformat, Ausrichtung und Skalierung wählen, oder der Ausdruck wird über das Menü *PDF* als PDF gesichert. Der Dateiname ist der Titel.
-- **Markdown wird gesetzt**, nicht roh gedruckt: Überschriften, fett, kursiv, Listen mit Aufzählungspunkten, Zitate, Trennlinien und Code in Festbreitenschrift auf grauem Grund. Bei Links steht die Adresse in Klammern dahinter. Reiner Text wird unverändert gedruckt.
-- Ein Ablauf beginnt mit Name und Notizen. Danach folgt jeder Schritt mit eigener Überschrift, seiner Notiz und dem Prompt.
-- Im Bereich **PromptBuddy** des Druckfensters lässt sich wählen, ob Tags, Format und Änderungsdatum mitgedruckt werden, ob Platzhalter fett auf hellem Grund hervorgehoben werden und ob jeder Schritt eines Ablaufs auf einer neuen Seite beginnt. Die Vorschau zeigt Änderungen sofort, die Wahl bleibt für das nächste Mal.
-- Gedruckt wird immer dunkel auf weiß, unabhängig von Farbthema und Dunkelmodus. Unten auf jeder Seite stehen Titel und Seitenzahl, solange „Kopf- und Fußzeilen“ im Druckfenster eingeschaltet ist.
-- *Ablage → Seite einrichten …* (⇧⌘P) legt Papierformat und Ausrichtung fest.
+- The standard macOS Print panel opens with a **page preview**. Choose the printer, copies, page range, paper size, orientation and scaling there, or save the printout as PDF from the *PDF* menu. The file name is the title.
+- **Markdown is typeset**, not printed raw: headings, bold, italic, bulleted lists, quotes, rules and code in a monospaced font on a gray background. Links print their address in parentheses. Plain text is printed as written.
+- A sequence starts with its name and notes, followed by each step with its own heading, its note and the prompt.
+- In the **PromptBuddy** section of the Print panel, choose whether tags, format and date modified are printed, whether placeholders are highlighted in bold on a light background, and whether each step of a sequence starts on a new page. The preview updates right away, and your choice is kept for next time.
+- Printouts are always dark on white, regardless of theme and Dark Mode. The bottom of each page shows the title and page number, as long as headers and footers are turned on in the Print panel.
+- *File → Page Setup…* (⇧⌘P) sets the paper size and orientation.
 
-### Darstellung
+### Appearance
 
-- **Farbthemen:** Sieben Themen stehen zur Wahl: System, Polarlicht, Ozean, Abendrot, Wald, Lavendel und Graphit. Ein Thema färbt Akzente, Fensterhintergrund, Listenzeilen und die Markdown-Hervorhebung.
-- Hell, Dunkel oder wie das System, und die Stärke des farbigen Hintergrunds lassen sich getrennt einstellen.
-- **Editor:** Markdown-Hervorhebung ein- und ausschalten, Festbreitenschrift für Markdown, Erkennung von `<Name>`-Platzhaltern.
+- **Themes:** Seven themes to choose from: System, Aurora, Ocean, Sunset, Forest, Lavender and Graphite. A theme colors the accents, window background, list rows and Markdown highlighting.
+- Light, Dark or matching the system, and the strength of the colored background, can be set separately.
+- **Editor:** Turn Markdown highlighting on and off, use a monospaced font for Markdown, recognize `<Name>` placeholders.
 
-### Sprachen und iCloud
+### Languages and iCloud
 
-- Deutsch und Englisch. Die App folgt der Systemsprache. Alle Texte stehen in den String-Katalogen `PromptBuddy/Localizable.xcstrings` und `PromptBuddyWidgets/Localizable.xcstrings`.
-- Alles liegt in der privaten CloudKit-Datenbank. Ein Symbol unten in der Seitenleiste zeigt den Sync-Status; ein Klick darauf erklärt ihn.
+- English and German. The app follows the system language. All text lives in the string catalogs `PromptBuddy/Localizable.xcstrings` and `PromptBuddyWidgets/Localizable.xcstrings`.
+- Everything is stored in your private CloudKit database. An icon at the bottom of the sidebar shows the sync status; clicking it explains the status.
 
-## iPad und iPhone
+## iPad and iPhone
 
-Die iOS-App hat dieselben Funktionen und denselben Datenbestand wie die Mac-App. Unterschiede:
+The iOS app has the same features and the same library as the Mac app. Differences:
 
-- Das iPad zeigt drei Spalten wie der Mac, das iPhone navigiert von der Seitenleiste über die Liste zum Editor.
-- Auf dem faltbaren iPhone Duo wechselt die App beim Auf- und Zuklappen ohne Neustart zwischen einer Spalte und Liste plus Editor. Auswahl, Eingaben und offene Fenster bleiben dabei erhalten.
-- Einstellungen und *Über PromptBuddy* stehen im Menü *Mehr* unten in der Seitenleiste. Mit Tastatur am iPad gehen auch ⌘, und die Menübefehle.
-- Löschen geht per Wischgeste in der Liste und in Abläufen, jeweils mit Rückfrage.
-- Die Tastatur lässt sich mit „Fertig“ über der Tastatur oder durch Wischen nach unten ausblenden.
-- Teilen nutzt das iOS-Teilen-Menü. Im Ausfüll-Fenster stehen Liste und Vorschau auf dem iPhone untereinander, zuletzt benutzte Werte gibt es über das Uhr-Symbol.
-- Bei Platzhaltern wie `<Pfad>` übernimmt die Dateiauswahl den Dateinamen, weil iOS keine festen Pfade kennt.
-- Menüleiste, Anmeldestart, Drucken und Fenster-Positionen gibt es nur auf dem Mac.
+- iPad shows three columns like the Mac; iPhone navigates from the sidebar through the list to the editor.
+- On the foldable iPhone Duo, the app switches between one column and list plus editor when folding and unfolding, without relaunching. Selection, input and open windows are kept.
+- Settings and *About PromptBuddy* are in the *More* menu at the bottom of the sidebar. With a keyboard on iPad, ⌘, and the menu commands work as well.
+- Delete with a swipe in the list and in sequences, each with a confirmation.
+- Hide the keyboard with *Done* above the keyboard or by swiping down.
+- Sharing uses the iOS share sheet. In the fill-in window on iPhone, the list and the preview are stacked; recently used values are behind the clock icon.
+- For placeholders like `<Path>`, the file picker inserts the file name, because iOS has no fixed paths.
+- The menu bar, launch at login, printing and window positions are Mac only.
 
-## Tastenkürzel
+## Keyboard Shortcuts
 
-| Kürzel | Aktion |
+| Shortcut | Action |
 |---|---|
-| ⌘N | Neuer Prompt |
-| ⇧⌘V | Neuer Prompt aus der Zwischenablage |
-| ⇧⌘N | Neuer Ablauf |
-| ⇧⌘C | Prompt kopieren |
-| ⌘D | Favorit an/aus |
-| ⇧⌘I | Importieren |
-| ⇧⌘E | Alle Prompts exportieren |
-| ⌥⌘B | Backup erstellen |
-| ⌘P | Prompt oder Ablauf drucken (Mac) |
-| ⇧⌘P | Seite einrichten (Mac) |
-| ⌥⌘I | Informationen ein-/ausblenden |
-| ⌘, | Einstellungen |
-| ⌫ | Ausgewählten Prompt oder Schritt löschen |
+| ⌘N | New prompt |
+| ⇧⌘V | New prompt from clipboard |
+| ⇧⌘N | New sequence |
+| ⇧⌘C | Copy prompt |
+| ⌘D | Toggle favorite |
+| ⇧⌘I | Import |
+| ⇧⌘E | Export all prompts |
+| ⌥⌘B | Create backup |
+| ⌘P | Print prompt or sequence (Mac) |
+| ⇧⌘P | Page setup (Mac) |
+| ⌥⌘I | Show or hide info |
+| ⌘, | Settings |
+| ⌫ | Delete selected prompt or step |
 
-## Dateiformat
+## File Format
 
-Exportierte Prompts sind normale Markdown- oder Textdateien mit einem optionalen Kopfbereich, damit Tags und Favoriten beim erneuten Import erhalten bleiben:
+Exported prompts are regular Markdown or text files with an optional header, so tags and favorites are kept when importing them again:
 
 ```markdown
 ---
@@ -167,107 +169,107 @@ format: markdown
 favorite: true
 tags: [Swift, Review]
 ---
-Prüfe den folgenden {{Sprache}}-Code auf Fehler und Lesbarkeit.
+Review the following {{Language}} code for bugs and readability.
 ```
 
-Dateien ohne Kopfbereich werden ebenfalls importiert. Der Dateiname wird dann zum Titel, die Endung bestimmt das Format.
+Files without a header are imported as well. The file name then becomes the title, and the extension sets the format.
 
 ### Backup
 
-Ein Backup ist eine ZIP-Datei mit zwei Teilen:
+A backup is a ZIP file with two parts:
 
-- `backup.json` enthält alles für die Wiederherstellung: Prompts mit Tags, Favorit, Nutzungszähler und Datumsangaben, Tag-Farben und Abläufe mit ihren Schritten in der richtigen Reihenfolge.
-- `Prompts/` enthält jeden Prompt zusätzlich als lesbare Datei im oben beschriebenen Format.
+- `backup.json` holds everything needed to restore: prompts with tags, favorite flag, use count and dates, tag colors, and sequences with their steps in the right order.
+- `Prompts/` additionally holds every prompt as a readable file in the format described above.
 
-Beim Wiederherstellen gelten diese Regeln für doppelte Einträge:
+When restoring, these rules apply to duplicates:
 
-- Ein Prompt mit gleichem Titel und Text wird übersprungen.
-- Tags werden über ihren Namen zugeordnet, ohne Rücksicht auf Groß- und Kleinschreibung.
-- Ein Ablauf mit gleichem Namen und denselben Prompts in derselben Reihenfolge wird übersprungen.
+- A prompt with the same title and text is skipped.
+- Tags are matched by name, ignoring case.
+- A sequence with the same name and the same prompts in the same order is skipped.
 
-Bestehende Einträge werden nie verändert oder gelöscht.
+Existing entries are never changed or deleted.
 
-### Links in die App
+### Links into the App
 
-Widgets öffnen Prompts über eigene Links, die auch aus anderen Apps funktionieren:
+Widgets open prompts through their own links, which also work from other apps:
 
-- `promptbuddy://prompt/<ID>` zeigt einen Prompt.
-- `promptbuddy://fill/<ID>` zeigt einen Prompt und kopiert ihn; hat er Platzhalter, fragt die App vorher nach den Werten.
+- `promptbuddy://prompt/<ID>` shows a prompt.
+- `promptbuddy://fill/<ID>` shows a prompt and copies it; if it has placeholders, the app asks for their values first.
 
-Die ID ist die geräteübergreifende Kennung des Prompts, die auch Kurzbefehle verwenden.
+The ID is the prompt's identifier that is the same on every device, which Shortcuts uses as well.
 
-## Voraussetzungen
+## Requirements
 
-- macOS 26 oder neuer, iOS/iPadOS 26 oder neuer
-- Xcode 27 oder neuer
-- Für iCloud-Sync: ein kostenpflichtiger Apple-Developer-Account
+- macOS 26 or later, iOS/iPadOS 26 or later
+- Xcode 27 or later
+- For iCloud sync: a paid Apple Developer account
 
-## Einrichtung
+## Setup
 
-1. Repository klonen und `PromptBuddy.xcodeproj` in Xcode öffnen.
-2. Unter *Signing & Capabilities* bei allen Targets das eigene Team wählen: *PromptBuddy* (Mac), *PromptBuddyiOS* (iPad und iPhone) und die beiden Widget-Erweiterungen.
-3. Wer das Projekt unter einem anderen Account baut, braucht eigene Kennungen:
-   - Bundle-ID in den App-Targets ändern, auf denselben Wert (Universal Purchase: eine App-Store-App für alle Plattformen), und die Widget-Erweiterungen entsprechend
-   - im Abschnitt *iCloud* einen neuen Container anlegen und in beiden App-Targets auswählen
-   - den Namen in `PromptBuddy/App/PersistenceController.swift` (`cloudKitContainerIdentifier`) eintragen
-   - eine eigene App Group für App und Widgets anlegen und in `Shared/AppGroup.swift` eintragen
-4. Schema *PromptBuddy* oder *PromptBuddyiOS* wählen und mit ⌘R starten. iCloud-Sync zwischen Geräten lässt sich nur auf echten Geräten mit demselben Apple-Account prüfen, nicht im Simulator.
+1. Clone the repository and open `PromptBuddy.xcodeproj` in Xcode.
+2. Under *Signing & Capabilities*, choose your team for all targets: *PromptBuddy* (Mac), *PromptBuddyiOS* (iPad and iPhone) and the two widget extensions.
+3. To build the project under a different account, you need your own identifiers:
+   - change the bundle ID of the app targets to the same value (Universal Purchase: one App Store app for all platforms), and the widget extensions to match
+   - create a new container in the *iCloud* section and select it in both app targets
+   - enter its name in `PromptBuddy/App/PersistenceController.swift` (`cloudKitContainerIdentifier`)
+   - create your own App Group for the app and widgets and enter it in `Shared/AppGroup.swift`
+4. Choose the *PromptBuddy* or *PromptBuddyiOS* scheme and run with ⌘R. iCloud sync between devices can only be tested on real devices with the same Apple Account, not in the Simulator.
 
-Ohne Team-Signierung läuft die App trotzdem, speichert dann aber nur lokal. Das iCloud-Symbol in der Seitenleiste zeigt das an.
+Without team signing, the app still runs but stores data locally only. The iCloud icon in the sidebar shows this.
 
-Vor einer Verteilung per TestFlight oder App Store muss das CloudKit-Schema einmal in der [CloudKit Console](https://icloud.developer.apple.com) mit *Deploy Schema Changes* nach Production übertragen werden.
+Before distributing through TestFlight or the App Store, deploy the CloudKit schema to Production once in the [CloudKit Console](https://icloud.developer.apple.com) with *Deploy Schema Changes*.
 
-Den Start bei der Anmeldung prüft man am besten mit einer App in `/Applications`. Ein Build aus DerivedData meldet einen Pfad an, der sich mit jedem Build ändert.
+Launch at login is best tested with the app in `/Applications`. A build from DerivedData registers a path that changes with every build.
 
-## Projektstruktur
+## Project Structure
 
-Der Ordner `PromptBuddy` enthält den gemeinsamen Code beider Apps, nach Funktionen gegliedert. Was nur auf dem Mac gebraucht wird (Menüleiste, Drucken, Einstellungsfenster, Fenster-Positionen, macOS-Teilen-Menü), ist vom iOS-Target ausgenommen oder steht hinter `#if os(macOS)`. Kleine Unterschiede regeln die Helfer in `Utilities/View+Platform.swift`.
+The `PromptBuddy` folder holds the code shared by both apps, organized by feature. What only the Mac needs (menu bar, printing, settings window, window positions, macOS share menu) is excluded from the iOS target or wrapped in `#if os(macOS)`. Small differences are handled by the helpers in `Utilities/View+Platform.swift`.
 
-| Ordner | Inhalt |
+| Folder | Contents |
 |---|---|
-| `PromptBuddy/App` | App-Einstieg, Menübefehle, Datenspeicher und iCloud-Status |
-| `PromptBuddy/Models` | SwiftData-Modelle: `Prompt`, `PromptTag`, `PromptSequence`, `SequenceStep` |
-| `PromptBuddy/Library` | Seitenleiste, Prompt-Liste, Filtern, Sortieren, Beispiel-Prompts und der zentrale `LibraryModel` |
-| `PromptBuddy/Editor` | Editor, Kopfbereich, Vorschau, Informationen und Statusleiste |
-| `PromptBuddy/Highlighting` | Markdown-Tokenizer, Einfärbung, Vorschautext und Suchmarkierung |
-| `PromptBuddy/Tags` | Tag-Eingabe, Normalisierung und Zusammenführen |
-| `PromptBuddy/Sequences` | Abläufe und Ablauf-Modus |
-| `PromptBuddy/Placeholders` | Erkennen und Ausfüllen von `{{Platzhaltern}}` und `<Platzhaltern>`, Ausfüll-Fenster und Teilen |
-| `PromptBuddy/DragAndDrop` | Ziehen von Prompts auf Favoriten, Tags, Abläufe und in andere Apps |
-| `PromptBuddy/Intents` | Kurzbefehle, Siri und Spotlight |
-| `PromptBuddy/Widgets` | Aktualisieren der Daten, die Widgets lesen |
-| `PromptBuddy/MenuBar` | Menüleisten-Fenster, Menüleisten-App und Start bei der Anmeldung (nur Mac) |
-| `PromptBuddy/ImportExport` | Lesen und Schreiben von Prompt-Dateien |
-| `PromptBuddy/Backup` | Backup als ZIP-Datei erstellen und wiederherstellen |
-| `PromptBuddy/Printing` | Drucken von Prompts und Abläufen: Satz des Textes, Seitenumbruch, Druckoptionen (Ausgabe nur Mac) |
-| `PromptBuddy/Theme` | Farbthemen, Fensterhintergrund und gespeicherte Darstellungseinstellungen |
-| `PromptBuddy/Settings` | Einstellungsfenster: Allgemein, Darstellung, Editor |
-| `PromptBuddy/About` | Fenster *Über PromptBuddy* |
-| `PromptBuddy/Utilities` | Zwischenablage, Layout- und Plattform-Helfer, Vorschaudaten |
-| `PromptBuddyiOS` | App-Einstieg, Einstellungs- und Info-Blatt, Zwischenablage und Teilen für iPad und iPhone |
-| `PromptBuddyWidgets` | Widgets und Steuerelemente, gemeinsam für Mac und iOS |
-| `Shared` | Code, den App und Widgets teilen: App Group, Widget-Daten, Links und Widget-Aktionen |
+| `PromptBuddy/App` | App entry point, menu commands, data store and iCloud status |
+| `PromptBuddy/Models` | SwiftData models: `Prompt`, `PromptTag`, `PromptSequence`, `SequenceStep` |
+| `PromptBuddy/Library` | Sidebar, prompt list, filtering, sorting, sample prompts and the central `LibraryModel` |
+| `PromptBuddy/Editor` | Editor, header, preview, info and status bar |
+| `PromptBuddy/Highlighting` | Markdown tokenizer, highlighting, preview text and search marking |
+| `PromptBuddy/Tags` | Tag input, normalization and merging |
+| `PromptBuddy/Sequences` | Sequences and running them step by step |
+| `PromptBuddy/Placeholders` | Finding and filling in `{{placeholders}}` and `<placeholders>`, fill-in window and sharing |
+| `PromptBuddy/DragAndDrop` | Dragging prompts onto favorites, tags, sequences and into other apps |
+| `PromptBuddy/Intents` | Shortcuts, Siri and Spotlight |
+| `PromptBuddy/Widgets` | Updating the data that widgets read |
+| `PromptBuddy/MenuBar` | Menu bar window, menu bar app and launch at login (Mac only) |
+| `PromptBuddy/ImportExport` | Reading and writing prompt files |
+| `PromptBuddy/Backup` | Creating and restoring backups as ZIP files |
+| `PromptBuddy/Printing` | Printing prompts and sequences: typesetting, page breaks, print options (output Mac only) |
+| `PromptBuddy/Theme` | Themes, window background and stored appearance settings |
+| `PromptBuddy/Settings` | Settings window: General, Appearance, Editor |
+| `PromptBuddy/About` | *About PromptBuddy* window |
+| `PromptBuddy/Utilities` | Clipboard, layout and platform helpers, preview data |
+| `PromptBuddyiOS` | App entry point, settings and info sheet, clipboard and sharing for iPad and iPhone |
+| `PromptBuddyWidgets` | Widgets and controls, shared by Mac and iOS |
+| `Shared` | Code shared by the app and widgets: App Group, widget data, links and widget actions |
 
 ## Tests
 
-Die Kernlogik ist mit Swift Testing abgedeckt: Platzhalter, Markdown-Tokenizer und Vorschautext, Suchmarkierung, Farbthemen, Tags, Filtern und Sortieren, Dateiformat, Abläufe, Drag & Drop, Druck-Layout und Seitenumbruch, Kurzbefehle, Links, Widgets, Menüleisten-Einstellungen sowie Backup und ZIP-Archiv. Ausführen in Xcode mit ⌘U oder im Terminal:
+The core logic is covered with Swift Testing: placeholders, Markdown tokenizer and preview text, search marking, themes, tags, filtering and sorting, file format, sequences, drag and drop, print layout and pagination, Shortcuts, links, widgets, menu bar settings, and backup and ZIP archive. Run them in Xcode with ⌘U or in Terminal:
 
 ```bash
 xcodebuild test -project PromptBuddy.xcodeproj -scheme PromptBuddy -destination 'platform=macOS' -only-testing:PromptBuddyTests
 ```
 
-Die Tests verwenden einen Speicher nur im Arbeitsspeicher und berühren weder echte Daten noch die echten Anmeldeobjekte.
+The tests use an in-memory store and touch neither real data nor the real login items.
 
-Der Code wird mit [SwiftLint](https://github.com/realm/SwiftLint) geprüft:
+The code is checked with [SwiftLint](https://github.com/realm/SwiftLint):
 
 ```bash
 swiftlint
 ```
 
-## Lizenz
+## License
 
 Copyright © 2026 Marcus Deuß
 
-PromptBuddy ist freie Software: Sie können sie unter den Bedingungen der [GNU General Public License](https://www.gnu.org/licenses/gpl-3.0.html), wie von der Free Software Foundation veröffentlicht, weitergeben und/oder verändern, entweder gemäß Version 3 der Lizenz oder (nach Ihrer Wahl) jeder späteren Version (`SPDX-License-Identifier: GPL-3.0-or-later`).
+PromptBuddy is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](https://www.gnu.org/licenses/gpl-3.0.html) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version (`SPDX-License-Identifier: GPL-3.0-or-later`).
 
-PromptBuddy wird in der Hoffnung verbreitet, dass es nützlich ist, aber **ohne jede Gewährleistung** – sogar ohne die implizite Gewährleistung der Marktfähigkeit oder der Eignung für einen bestimmten Zweck. Einzelheiten stehen in der GNU General Public License. Jede Quelldatei trägt einen entsprechenden Lizenzhinweis; den vollständigen Lizenztext enthält die Datei [LICENSE](LICENSE).
+PromptBuddy is distributed in the hope that it will be useful, but **without any warranty**; without even the implied warranty of merchantability or fitness for a particular purpose. See the GNU General Public License for more details. Every source file carries a matching license notice; the full license text is in [LICENSE](LICENSE).
