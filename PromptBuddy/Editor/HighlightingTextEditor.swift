@@ -6,12 +6,13 @@
 import SwiftData
 import SwiftUI
 
-/// A text editor with Markdown and placeholder highlighting.
+/// A text editor with Markdown and placeholder highlighting. Matches of the current search are marked as well.
 ///
 /// The prompt stores plain text. The editor works on an `AttributedString`
 /// copy and only changes its attributes, so typing and the selection aren't disturbed.
 struct HighlightingTextEditor: View {
     @Environment(ThemeStore.self) private var themeStore
+    @Environment(LibraryModel.self) private var library
     @Bindable var prompt: Prompt
     @State private var text: AttributedString
     @State private var selection = AttributedTextSelection()
@@ -42,14 +43,15 @@ struct HighlightingTextEditor: View {
             .onChange(of: prompt.format) {
                 rehighlight()
             }
+            .onChange(of: library.searchText) {
+                rehighlight()
+            }
             .onChange(of: prompt.content) { _, newContent in
                 // Changes that didn't come from this editor, for example via CloudKit.
                 if newContent != String(text.characters) {
-                    text = MarkdownHighlighter.highlighted(
-                        newContent,
-                        format: prompt.format,
-                        style: themeStore.highlightStyle
-                    )
+                    var highlighted = AttributedString(newContent)
+                    highlight(&highlighted)
+                    text = highlighted
                     selection = AttributedTextSelection()
                 }
             }
@@ -66,14 +68,18 @@ struct HighlightingTextEditor: View {
 
     /// Re-applies the highlighting if it differs, keeping the selection in sync.
     private func rehighlight() {
-        let format = prompt.format
-        let style = themeStore.highlightStyle
         var highlighted = text
-        MarkdownHighlighter.apply(to: &highlighted, format: format, style: style)
+        highlight(&highlighted)
         guard highlighted != text else { return }
 
         text.transform(updating: &selection) { text in
-            MarkdownHighlighter.apply(to: &text, format: format, style: style)
+            highlight(&text)
         }
+    }
+
+    /// The Markdown highlighting, then the search matches on top, so a match inside a placeholder is still yellow.
+    private func highlight(_ text: inout AttributedString) {
+        MarkdownHighlighter.apply(to: &text, format: prompt.format, style: themeStore.highlightStyle)
+        SearchHighlighter.apply(to: &text, query: library.searchText)
     }
 }

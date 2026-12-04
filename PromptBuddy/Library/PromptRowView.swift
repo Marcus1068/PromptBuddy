@@ -6,14 +6,16 @@
 import SwiftData
 import SwiftUI
 
-/// A prompt in the list: title, preview, tags and date.
+/// A prompt in the list: title, preview, tags and date. Matches of the search are marked.
 struct PromptRowView: View {
     let prompt: Prompt
+    /// The current search text, whose matches get a yellow background.
+    var searchText = ""
 
     var body: some View {
         VStack(alignment: .leading) {
             HStack(alignment: .firstTextBaseline) {
-                Text(prompt.displayTitle)
+                Text(SearchHighlighter.highlighted(prompt.displayTitle, query: searchText))
                     .font(.headline)
                     .lineLimit(1)
                 Spacer()
@@ -25,8 +27,9 @@ struct PromptRowView: View {
                 }
             }
 
-            if !prompt.previewText.isEmpty {
-                Text(prompt.previewText)
+            let preview = prompt.previewText(around: searchText)
+            if !preview.isEmpty {
+                Text(SearchHighlighter.highlighted(preview, query: searchText))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
@@ -34,7 +37,7 @@ struct PromptRowView: View {
 
             HStack(alignment: .firstTextBaseline) {
                 ForEach(prompt.sortedTags.prefix(3)) { tag in
-                    Text("#\(tag.name)")
+                    Text(SearchHighlighter.highlighted("#" + tag.name, query: searchText))
                         .foregroundStyle(tag.color.color)
                         .lineLimit(1)
                 }

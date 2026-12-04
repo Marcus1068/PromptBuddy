@@ -21,7 +21,7 @@ struct PromptListView: View {
 
         List(selection: $library.selectedPrompt) {
             ForEach(prompts) { prompt in
-                PromptRowView(prompt: prompt)
+                PromptRowView(prompt: prompt, searchText: library.searchText)
                     .promptDraggable(prompt)
                     .tag(prompt)
                     .listRowBackground(ThemedRowBackground(isSelected: library.selectedPrompt == prompt))

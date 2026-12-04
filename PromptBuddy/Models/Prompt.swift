@@ -57,9 +57,21 @@ extension Prompt {
 
     /// A single-line preview of the content for list rows. Markdown formatting is left out.
     var previewText: String {
-        let text = format == .markdown ? MarkdownPlainText.preview(of: content) : content
-        let collapsed = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
-        return String(collapsed.prefix(200))
+        String(plainPreview().prefix(200))
+    }
+
+    /// Like `previewText`, but during a search it starts shortly before the first match of `query`,
+    /// so a match far into the content shows up in the row.
+    func previewText(around query: String) -> String {
+        guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return previewText }
+        let excerpt = SearchMatch.excerpt(of: plainPreview(limit: .max), around: query)
+        return String(excerpt.prefix(200))
+    }
+
+    /// The content as plain text on one line, without Markdown formatting.
+    private func plainPreview(limit: Int = 400) -> String {
+        let text = format == .markdown ? MarkdownPlainText.preview(of: content, limit: limit) : content
+        return text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
     /// Tags sorted alphabetically.
