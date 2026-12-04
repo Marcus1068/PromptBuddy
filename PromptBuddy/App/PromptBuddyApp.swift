@@ -21,6 +21,7 @@ struct PromptBuddyApp: App {
         library.assignMissingIdentifiers()
         // Shortcuts, Siri and Spotlight can launch the app without any window; register before anything else.
         AppDependencyManager.shared.add(dependency: library)
+        PromptLinkRouter.handler = { link in library.open(link) }
         _library = State(initialValue: library)
         _syncMonitor = State(initialValue: CloudSyncMonitor(usesCloudKit: usesCloudKit))
     }

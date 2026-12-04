@@ -5,34 +5,44 @@
 
 import Foundation
 
-/// Chooses the prompts the widgets show: favorites first, by title, then the most recently used ones.
+/// Builds the snapshot the widgets read. It holds the prompts the widgets can show or offer in their settings:
+/// favorites by title first, then the most recently used ones, then the rest by title.
 enum WidgetSnapshotBuilder {
-    /// The most prompts a snapshot holds. A large widget shows eight.
-    static let limit = 12
+    /// The most prompts a snapshot holds, so it stays small for the widget extensions.
+    static let limit = 500
 
     static func snapshot(from prompts: [Prompt]) -> WidgetSnapshot {
         let favorites = prompts
             .filter(\.isFavorite)
-            .sorted { $0.displayTitle.localizedStandardCompare($1.displayTitle) == .orderedAscending }
+            .sorted(by: titleOrder)
         let recent = prompts
             .filter { !$0.isFavorite && $0.lastUsedAt != nil }
             .sorted { ($0.lastUsedAt ?? .distantPast) > ($1.lastUsedAt ?? .distantPast) }
+        let others = prompts
+            .filter { !$0.isFavorite && $0.lastUsedAt == nil }
+            .sorted(by: titleOrder)
 
-        let items = (favorites + recent)
-            .prefix(limit)
+        let items = (favorites + recent + others)
             .compactMap(item(for:))
+            .prefix(limit)
         return WidgetSnapshot(items: Array(items))
     }
 
+    private static func titleOrder(_ lhs: Prompt, _ rhs: Prompt) -> Bool {
+        lhs.displayTitle.localizedStandardCompare(rhs.displayTitle) == .orderedAscending
+    }
+
+    /// The widget item of a prompt; `nil` for a prompt that has no `uuid` yet.
     private static func item(for prompt: Prompt) -> WidgetPromptItem? {
-        guard let id = PromptReference.string(for: prompt) else { return nil }
+        guard let uuid = prompt.uuid else { return nil }
         return WidgetPromptItem(
-            id: id,
+            id: uuid.uuidString,
             title: prompt.displayTitle,
             content: prompt.content,
             hasPlaceholders: !prompt.placeholders.isEmpty,
             isFavorite: prompt.isFavorite,
-            lastUsedAt: prompt.lastUsedAt
+            lastUsedAt: prompt.lastUsedAt,
+            tags: prompt.sortedTags.map(\.name)
         )
     }
 }

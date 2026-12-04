@@ -89,11 +89,16 @@ struct LibraryView: View {
         }
         .task {
             library.mergeDuplicateTags()
+            library.applyWidgetUsage()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 library.mergeDuplicateTags()
+                library.applyWidgetUsage()
             }
+        }
+        .onOpenURL { url in
+            library.handle(url)
         }
     }
 

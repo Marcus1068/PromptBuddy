@@ -10,6 +10,7 @@ import WidgetKit
 @main
 struct PromptBuddyWidgetsBundle: WidgetBundle {
     var body: some Widget {
-        FavoritesWidget()
+        PromptListWidget()
+        SinglePromptWidget()
     }
 }

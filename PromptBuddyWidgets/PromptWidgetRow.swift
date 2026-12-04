@@ -3,19 +3,19 @@
 //  PromptBuddyWidgets
 //
 
-import AppIntents
 import SwiftUI
 import WidgetKit
 
-/// One prompt in a widget. A tap copies it; a checkmark confirms the copy.
+/// One prompt in a list widget. A tap copies it, with a checkmark to confirm; a prompt with placeholders opens
+/// the app to fill them in.
 struct PromptWidgetRow: View {
     let item: WidgetPromptItem
     let isCopied: Bool
 
     var body: some View {
-        Button(intent: CopyPromptIntent(promptID: item.id)) {
+        PromptWidgetAction(item: item) {
             HStack {
-                Image(systemName: isCopied ? "checkmark.circle.fill" : (item.isFavorite ? "star.fill" : "clock"))
+                Image(systemName: isCopied ? "checkmark.circle.fill" : (item.isFavorite ? "star.fill" : "text.bubble"))
                     .foregroundStyle(isCopied ? AnyShapeStyle(.green) : AnyShapeStyle(.tint))
                     .contentTransition(.symbolEffect(.replace))
                 Text(item.title)
@@ -29,7 +29,11 @@ struct PromptWidgetRow: View {
             }
             .font(.subheadline)
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel(isCopied ? "\(item.title), kopiert" : "\(item.title) kopieren")
+        .accessibilityLabel(accessibilityLabel)
+    }
+
+    private var accessibilityLabel: String {
+        if isCopied { return "\(item.title), kopiert" }
+        return item.hasPlaceholders ? "\(item.title) ausfüllen" : "\(item.title) kopieren"
     }
 }

@@ -32,6 +32,8 @@ struct CopyPromptIntent: AppIntent {
         await PasteboardWriter.copy(item.content)
         Self.logger.info("Copied prompt from widget in \(ProcessInfo.processInfo.processName, privacy: .public).")
         CopyConfirmation.record(promptID)
+        // Widgets can't change the library, so the app counts the copy when it next becomes active.
+        WidgetUsageLog.shared?.record(promptID: promptID)
         WidgetCenter.shared.reloadAllTimelines()
         return .result()
     }

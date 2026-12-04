@@ -1,27 +1,22 @@
 //
-//  FavoritesWidgetView.swift
+//  PromptListWidgetView.swift
 //  PromptBuddyWidgets
 //
 
 import SwiftUI
 import WidgetKit
 
-/// The list of prompts in the favorites widget. Its length depends on the widget size.
-struct FavoritesWidgetView: View {
+/// The list of prompts in the prompts widget. Its length depends on the widget size.
+struct PromptListWidgetView: View {
     @Environment(\.widgetFamily) private var family
-    let entry: FavoritesEntry
+    let entry: PromptListEntry
 
     var body: some View {
         VStack(alignment: .leading) {
-            Label("PromptBuddy", systemImage: "text.bubble")
-                .font(.caption)
-                .bold()
-                .foregroundStyle(.tint)
+            PromptListWidgetHeader(source: entry.source, tagName: entry.tagName)
 
             if entry.items.isEmpty {
-                Text("Markiere Prompts als Favorit, damit sie hier erscheinen.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                PromptListEmptyText(source: entry.source, hasTag: entry.tagName != nil)
                 Spacer(minLength: 0)
             } else {
                 ForEach(entry.items.prefix(maximumCount)) { item in
@@ -43,7 +38,7 @@ struct FavoritesWidgetView: View {
 }
 
 #Preview(as: .systemMedium) {
-    FavoritesWidget()
+    PromptListWidget()
 } timeline: {
-    FavoritesEntry.preview
+    PromptListEntry.preview
 }
