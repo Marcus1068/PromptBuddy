@@ -25,10 +25,13 @@ struct PlaceholderFillButtons: View {
 
         FillActionButton(title: "Kopieren", systemImage: "doc.on.doc", isPrimary: !prefersSharing, action: onCopy)
             .keyboardShortcut(.return, modifiers: .command)
-            .help("Ausgefüllten Prompt kopieren (⌘↩)")
+            .platformHelp(mac: "Ausgefüllten Prompt kopieren (⌘↩)", iOS: "Ausgefüllten Prompt kopieren")
 
         FillShareButton(isPrimary: prefersSharing, text: shareText, subject: shareSubject, onShared: onShared)
             .keyboardShortcut(.return, modifiers: [.command, .shift])
-            .help("Ausgefüllten Prompt per Mail, Nachrichten oder AirDrop teilen (⇧⌘↩)")
+            .platformHelp(
+                mac: "Ausgefüllten Prompt per Mail, Nachrichten oder AirDrop teilen (⇧⌘↩)",
+                iOS: "Ausgefüllten Prompt per Mail, Nachrichten oder AirDrop teilen"
+            )
     }
 }

@@ -34,7 +34,7 @@ struct PromptEditorView: View {
                 Button("Kopieren", systemImage: "doc.on.doc") {
                     library.copy(prompt)
                 }
-                .help("Prompt kopieren (⇧⌘C)")
+                .platformHelp(mac: "Prompt kopieren (⇧⌘C)", iOS: "Prompt kopieren")
 
                 PromptShareLink(prompt: prompt)
 
@@ -46,7 +46,7 @@ struct PromptEditorView: View {
                 ) {
                     library.toggleFavorite(prompt)
                 }
-                .help("Favorit (⌘D)")
+                .platformHelp(mac: "Favorit (⌘D)", iOS: "Favorit")
 
                 AddToSequenceMenu(prompt: prompt)
 
@@ -55,7 +55,7 @@ struct PromptEditorView: View {
                     .help("Markdown-Vorschau")
 
                 Toggle("Informationen", systemImage: "info.circle", isOn: $library.showsInspector)
-                    .help("Informationen einblenden (⌥⌘I)")
+                    .platformHelp(mac: "Informationen einblenden (⌥⌘I)", iOS: "Informationen einblenden")
             }
         }
         .inspector(isPresented: $library.showsInspector) {

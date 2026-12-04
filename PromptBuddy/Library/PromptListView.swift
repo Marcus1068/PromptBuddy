@@ -52,7 +52,7 @@ struct PromptListView: View {
                 Button("Neuer Prompt", systemImage: "square.and.pencil") {
                     library.createPrompt()
                 }
-                .help("Neuer Prompt (⌘N)")
+                .platformHelp(mac: "Neuer Prompt (⌘N)", iOS: "Neuer Prompt")
             }
         }
         .macDeleteCommand {

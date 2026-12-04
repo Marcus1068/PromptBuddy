@@ -570,12 +570,32 @@
         }
       }
     },
+    "Ausgefüllten Prompt kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy filled-in prompt"
+          }
+        }
+      }
+    },
     "Ausgefüllten Prompt kopieren (⌘↩)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copy the filled-in prompt (⌘↩)"
+          }
+        }
+      }
+    },
+    "Ausgefüllten Prompt per Mail, Nachrichten oder AirDrop teilen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share filled-in prompt via Mail, Messages or AirDrop"
           }
         }
       }
@@ -776,6 +796,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The theme colors accents, the window background and Markdown highlighting."
+          }
+        }
+      }
+    },
+    "Datei oder Ordner wählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a file or folder"
           }
         }
       }

@@ -41,7 +41,10 @@ struct PlaceholderInputRow: View {
                 }
                 .labelStyle(.iconOnly)
                 .buttonStyle(.borderless)
-                .help("Datei oder Ordner wählen – oder aus dem Finder hierher ziehen")
+                .platformHelp(
+                    mac: "Datei oder Ordner wählen – oder aus dem Finder hierher ziehen",
+                    iOS: "Datei oder Ordner wählen"
+                )
             }
 
             if kind == .url, !PlaceholderKind.isValidURL(value) {

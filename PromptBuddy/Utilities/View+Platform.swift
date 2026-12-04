@@ -26,6 +26,16 @@ extension View {
         #endif
     }
 
+    /// A help text that differs by platform: on the Mac it can name keyboard shortcuts and Finder, which iPhone and
+    /// iPad don't have. iOS shows help as a tooltip and VoiceOver reads it as a hint, so it gets the plain text.
+    func platformHelp(mac: LocalizedStringKey, iOS: LocalizedStringKey) -> some View {
+        #if os(macOS)
+        help(mac)
+        #else
+        help(iOS)
+        #endif
+    }
+
     /// The Delete key action of a list on the Mac.
     func macDeleteCommand(perform action: @escaping () -> Void) -> some View {
         #if os(macOS)
