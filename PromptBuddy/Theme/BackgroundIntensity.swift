@@ -23,8 +23,8 @@ nonisolated enum BackgroundIntensity: String, CaseIterable, Identifiable, Sendab
     var opacity: Double {
         switch self {
         case .off: 0
-        case .subtle: 0.12
-        case .vivid: 0.26
+        case .subtle: 0.22
+        case .vivid: 0.38
         }
     }
 }

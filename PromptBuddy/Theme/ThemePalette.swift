@@ -11,6 +11,8 @@ nonisolated struct ThemePalette: Equatable, Sendable {
     var accent: Color
     /// Three colors blended into the window background.
     var background: [Color]
+    /// How strongly the background colors show, relative to the chosen intensity. Lower for quiet themes.
+    var backgroundStrength: Double = 1
 
     var heading: Color
     var listMarker: Color

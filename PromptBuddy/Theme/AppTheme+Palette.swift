@@ -13,6 +13,7 @@ extension AppTheme {
             ThemePalette(
                 accent: .accentColor,
                 background: [.accentColor, .gray, .accentColor],
+                backgroundStrength: 0.5,
                 heading: .blue, listMarker: .orange, inlineCode: .pink, codeBlock: .teal,
                 blockquote: .green, link: .indigo, placeholder: .purple
             )

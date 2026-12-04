@@ -46,6 +46,7 @@ struct EditorSettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .themedBackground()
     }
 }
 

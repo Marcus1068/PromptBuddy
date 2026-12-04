@@ -30,6 +30,7 @@ struct PromptDetailView: View {
                 Text("Wähle einen Prompt aus oder lege mit ⌘N einen neuen an.")
                 #endif
             }
+            .themedBackground()
         }
     }
 }

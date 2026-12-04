@@ -10,25 +10,25 @@ import UniformTypeIdentifiers
 /// The main window: sidebar, list of prompts or steps, and the editor.
 struct LibraryView: View {
     @Environment(LibraryModel.self) private var library
-    @Environment(ThemeStore.self) private var themeStore
     @Environment(\.scenePhase) private var scenePhase
     @Query(sort: \PromptTag.name) private var tags: [PromptTag]
 
     var body: some View {
         @Bindable var library = library
 
+        // Each column draws the theme gradient. The detail column leaves it to the editor, whose inspector would
+        // cover it.
         NavigationSplitView {
             SidebarView()
                 .navigationSplitViewColumnWidth(min: 190, ideal: 230)
+                .themedColumnBackground()
         } content: {
             LibraryContentView()
                 .navigationSplitViewColumnWidth(min: 280, ideal: 340)
+                .themedColumnBackground()
         } detail: {
             PromptDetailView()
                 .backupPanels()
-        }
-        .background {
-            ThemeBackground(palette: themeStore.palette, opacity: themeStore.backgroundIntensity.opacity)
         }
         .background {
             WidgetSnapshotUpdater()

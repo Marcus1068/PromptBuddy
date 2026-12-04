@@ -50,6 +50,7 @@ struct PlaceholderFillSheet: View {
                 onShared: recordShare
             )
         }
+        .themedBackground()
         .macMinimumSize(width: 760, height: 440)
         .navigationTitle(prompt.displayTitle)
         .onAppear {

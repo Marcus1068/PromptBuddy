@@ -23,6 +23,8 @@ struct PromptListView: View {
             ForEach(prompts) { prompt in
                 PromptRowView(prompt: prompt)
                     .tag(prompt)
+                    .listRowBackground(ThemedRowBackground(isSelected: library.selectedPrompt == prompt))
+                    .listRowSeparator(.hidden)
                     .contextMenu {
                         PromptContextMenu(prompt: prompt)
                     }

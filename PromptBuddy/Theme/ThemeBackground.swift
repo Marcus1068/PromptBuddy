@@ -9,6 +9,7 @@ import SwiftUI
 struct ThemeBackground: View {
     let palette: ThemePalette
     let opacity: Double
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         ZStack {
@@ -31,13 +32,19 @@ struct ThemeBackground: View {
         .accessibilityHidden(true)
     }
 
+    /// Colors fade more on a dark background, so they get a little more strength there.
+    private var effectiveOpacity: Double {
+        let darkModeBoost = colorScheme == .dark ? 1.3 : 1
+        return min(1, opacity * palette.backgroundStrength * darkModeBoost)
+    }
+
     /// Spreads the three theme colors over the nine mesh points, fading towards the bottom right.
     private var meshColors: [Color] {
         let colors = palette.background + Array(repeating: Color.gray, count: max(0, 3 - palette.background.count))
         let (first, second, third) = (colors[0], colors[1], colors[2])
         let pattern = [first, second, third, second, first, third, third, second, first]
         let fades = [1.0, 0.8, 0.9, 0.7, 0.45, 0.6, 0.55, 0.35, 0.25]
-        return zip(pattern, fades).map { color, fade in color.opacity(opacity * fade) }
+        return zip(pattern, fades).map { color, fade in color.opacity(effectiveOpacity * fade) }
     }
 }
 

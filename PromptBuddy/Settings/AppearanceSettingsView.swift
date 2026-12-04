@@ -45,6 +45,7 @@ struct AppearanceSettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .themedBackground()
     }
 }
 

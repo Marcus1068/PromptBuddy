@@ -29,6 +29,8 @@ struct PromptEditorView: View {
             PromptStatusBar(prompt: prompt)
         }
         .padding()
+        // Inside the inspector, which brings its own opaque background and would hide the window's gradient.
+        .themedBackground()
         .toolbar {
             ToolbarItemGroup {
                 Button("Kopieren", systemImage: "doc.on.doc") {

@@ -66,6 +66,7 @@ struct SidebarView: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden)
         .safeAreaInset(edge: .bottom) {
             HStack {
                 Button("Neuer Ablauf", systemImage: "plus") {
