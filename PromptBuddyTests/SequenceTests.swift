@@ -42,6 +42,18 @@ struct SequenceTests {
         return sequence
     }
 
+    @Test func renamingTrimsTheName() {
+        let sequence = makeSequence(with: [])
+        library.rename(sequence, to: "  Morgenroutine \n")
+        #expect(sequence.name == "Morgenroutine")
+    }
+
+    @Test func renamingToAnEmptyNameKeepsTheOldOne() {
+        let sequence = makeSequence(with: [])
+        library.rename(sequence, to: "   ")
+        #expect(sequence.name == "Test")
+    }
+
     private func titles(of sequence: PromptSequence) -> [String] {
         sequence.orderedSteps.compactMap { $0.prompt?.title }
     }

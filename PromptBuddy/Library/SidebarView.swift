@@ -16,6 +16,8 @@ struct SidebarView: View {
     @State private var tagBeingRenamed: PromptTag?
     @State private var newTagName = ""
     @State private var sequencePendingDeletion: PromptSequence?
+    @State private var sequenceBeingRenamed: PromptSequence?
+    @State private var newSequenceName = ""
 
     var body: some View {
         @Bindable var library = library
@@ -52,6 +54,10 @@ struct SidebarView: View {
                                 library.runningSequence = sequence
                             }
                             .disabled((sequence.steps ?? []).isEmpty)
+                            Button("Umbenennen …", systemImage: "pencil") {
+                                newSequenceName = sequence.name
+                                sequenceBeingRenamed = sequence
+                            }
                             Divider()
                             Button("Ablauf löschen …", systemImage: "trash", role: .destructive) {
                                 sequencePendingDeletion = sequence
@@ -104,6 +110,13 @@ struct SidebarView: View {
             let name = sequence.displayName
             Text("„\(name)“ wird auf allen deinen Geräten gelöscht. Die Prompts darin bleiben erhalten.")
         }
+        .alert("Ablauf umbenennen", isPresented: isRenamingSequence, presenting: sequenceBeingRenamed) { sequence in
+            TextField("Name", text: $newSequenceName)
+            Button("Umbenennen") {
+                library.rename(sequence, to: newSequenceName)
+            }
+            Button("Abbrechen", role: .cancel) {}
+        }
         .alert("Tag umbenennen", isPresented: isRenaming, presenting: tagBeingRenamed) { tag in
             TextField("Name", text: $newTagName)
             Button("Umbenennen") {
@@ -124,6 +137,14 @@ struct SidebarView: View {
             sequencePendingDeletion != nil
         } set: { isPresented in
             if !isPresented { sequencePendingDeletion = nil }
+        }
+    }
+
+    private var isRenamingSequence: Binding<Bool> {
+        Binding {
+            sequenceBeingRenamed != nil
+        } set: { isPresented in
+            if !isPresented { sequenceBeingRenamed = nil }
         }
     }
 

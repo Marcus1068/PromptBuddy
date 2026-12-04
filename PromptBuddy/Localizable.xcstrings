@@ -561,6 +561,16 @@
         }
       }
     },
+    "Ablauf umbenennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename Sequence"
+          }
+        }
+      }
+    },
     "Abläufe" : {
       "localizations" : {
         "en" : {

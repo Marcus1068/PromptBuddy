@@ -51,6 +51,15 @@ extension LibraryModel {
         save()
     }
 
+    /// Gives a sequence a new name. An empty name is ignored, so a sequence can't lose its name by accident.
+    func rename(_ sequence: PromptSequence, to name: String) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, trimmed != sequence.name else { return }
+        sequence.name = trimmed
+        sequence.updatedAt = .now
+        save()
+    }
+
     func delete(_ sequence: PromptSequence) {
         if sidebarSelection == .sequence(sequence.persistentModelID) {
             sidebarSelection = .all
