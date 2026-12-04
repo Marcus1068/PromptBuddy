@@ -27,6 +27,7 @@ struct SidebarView: View {
                 SidebarLabel("Favoriten", systemImage: "star")
                     .badge(prompts.count { $0.isFavorite })
                     .tag(SidebarItem.favorites)
+                    .promptDropTarget(.favorites)
                 SidebarLabel("Zuletzt verwendet", systemImage: "clock")
                     .tag(SidebarItem.recentlyUsed)
                 SidebarLabel("Ohne Tags", systemImage: "tag.slash")
@@ -38,6 +39,7 @@ struct SidebarView: View {
                 ForEach(sequences) { sequence in
                     SequenceSidebarRow(sequence: sequence)
                         .tag(SidebarItem.sequence(sequence.persistentModelID))
+                        .promptDropTarget(.sequence(sequence))
                         .contextMenu {
                             Button("Ablauf starten", systemImage: "play") {
                                 library.runningSequence = sequence
@@ -56,6 +58,7 @@ struct SidebarView: View {
                     ForEach(sortedTags) { tag in
                         TagSidebarRow(tag: tag)
                             .tag(SidebarItem.tag(tag.persistentModelID))
+                            .promptDropTarget(.tag(tag))
                             .contextMenu {
                                 TagContextMenu(tag: tag) {
                                     newTagName = tag.name

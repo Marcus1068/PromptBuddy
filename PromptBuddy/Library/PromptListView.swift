@@ -22,6 +22,7 @@ struct PromptListView: View {
         List(selection: $library.selectedPrompt) {
             ForEach(prompts) { prompt in
                 PromptRowView(prompt: prompt)
+                    .promptDraggable(prompt)
                     .tag(prompt)
                     .listRowBackground(ThemedRowBackground(isSelected: library.selectedPrompt == prompt))
                     .listRowSeparator(.hidden)
