@@ -35,6 +35,7 @@ struct AppearanceSettingsView: View {
                     }
                 }
                 .pickerStyle(.segmented)
+                .iOSTitleAbove("Erscheinungsbild")
 
                 Picker("Farbiger Hintergrund", selection: $themeStore.backgroundIntensity) {
                     ForEach(BackgroundIntensity.allCases) { intensity in
@@ -42,6 +43,7 @@ struct AppearanceSettingsView: View {
                     }
                 }
                 .pickerStyle(.segmented)
+                .iOSTitleAbove("Farbiger Hintergrund")
             }
         }
         .formStyle(.grouped)

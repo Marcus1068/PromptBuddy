@@ -102,7 +102,8 @@ struct PlaceholderParserTests {
 
     @Test(arguments: [
         ("path", PlaceholderKind.path), ("ISO path", .path), ("Projekt-Ordner", .path), ("Dateipfad", .path),
-        ("file_name", .path), ("URL", .url), ("website link", .url), ("Name", .text), ("Version", .text)
+        ("file_name", .path), ("URL", .url), ("website link", .url), ("Anzahl", .number), ("Seitenzahl", .number),
+        ("number of items", .number), ("Name", .text), ("Version", .text)
     ])
     func guessesKindFromName(name: String, kind: PlaceholderKind) {
         #expect(PlaceholderKind(name: name) == kind)

@@ -11,14 +11,19 @@ nonisolated enum PlaceholderKind: Equatable, Sendable {
     case path
     /// A web address: the field checks the input.
     case url
+    /// A number, such as an amount: iPhone and iPad show a keyboard with digits.
+    case number
     case text
 
     private static let pathWords: Set<String> = [
         "path", "pfad", "file", "datei", "folder", "ordner", "directory", "dir", "verzeichnis"
     ]
     private static let urlWords: Set<String> = ["url", "link", "website", "webseite", "homepage", "uri"]
+    private static let numberWords: Set<String> = [
+        "anzahl", "zahl", "nummer", "number", "count", "menge", "amount", "jahr", "year"
+    ]
 
-    /// Looks at the words of the name, so "ISO path", "Projekt-Ordner" and "file_name" are recognized.
+    /// Looks at the words of the name, so "ISO path", "Projekt-Ordner", "file_name" and "Seitenzahl" are recognized.
     init(name: String) {
         let words = name.lowercased()
             .split { !$0.isLetter && !$0.isNumber }
@@ -29,6 +34,9 @@ nonisolated enum PlaceholderKind: Equatable, Sendable {
         } else if words.contains(where: Self.pathWords.contains)
                     || Self.pathWords.contains(where: { $0.count > 3 && compound.hasSuffix($0) }) {
             self = .path
+        } else if words.contains(where: Self.numberWords.contains)
+                    || Self.numberWords.contains(where: { $0.count > 3 && compound.hasSuffix($0) }) {
+            self = .number
         } else {
             self = .text
         }

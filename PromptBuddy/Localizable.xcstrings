@@ -474,12 +474,22 @@
         }
       }
     },
-    "Ablauf löschen" : {
+    "Ablauf löschen …" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete Sequence"
+            "value" : "Delete Sequence…"
+          }
+        }
+      }
+    },
+    "Ablauf löschen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Sequence?"
           }
         }
       }
@@ -1905,6 +1915,16 @@
         }
       }
     },
+    "Noch keine Abläufe. Mit „Neuer Ablauf“ legst du Prompts fest, die du nacheinander kopierst." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sequences yet. Use “New Sequence” to pick prompts you copy one after another."
+          }
+        }
+      }
+    },
     "Noch keine Schritte" : {
       "localizations" : {
         "en" : {
@@ -2854,6 +2874,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@” will be deleted on all your devices and removed from all sequences."
+          }
+        }
+      }
+    },
+    "„%@“ wird auf allen deinen Geräten gelöscht. Die Prompts darin bleiben erhalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” will be deleted on all your devices. The prompts in it are kept."
           }
         }
       }

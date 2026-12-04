@@ -55,9 +55,10 @@ extension Prompt {
         return PromptTitleSuggester.title(for: content) ?? String(localized: "Neuer Prompt")
     }
 
-    /// A single-line preview of the content for list rows.
+    /// A single-line preview of the content for list rows. Markdown formatting is left out.
     var previewText: String {
-        let collapsed = content.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        let text = format == .markdown ? MarkdownPlainText.preview(of: content) : content
+        let collapsed = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         return String(collapsed.prefix(200))
     }
 

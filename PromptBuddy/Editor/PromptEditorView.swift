@@ -9,6 +9,9 @@ import SwiftUI
 /// Edits title, format, tags and text of a prompt. Changes are saved automatically.
 struct PromptEditorView: View {
     @Environment(LibraryModel.self) private var library
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
     @Bindable var prompt: Prompt
     @State private var isPreviewing = false
 
@@ -61,7 +64,7 @@ struct PromptEditorView: View {
             }
         }
         .inspector(isPresented: $library.showsInspector) {
-            PromptInspectorView(prompt: prompt)
+            PromptInspectorView(prompt: prompt, isSheet: showsInspectorAsSheet)
                 .inspectorColumnWidth(min: 220, ideal: 260, max: 360)
         }
         .onChange(of: prompt.title) {
@@ -70,6 +73,15 @@ struct PromptEditorView: View {
         .onChange(of: prompt.formatRawValue) {
             prompt.touch()
         }
+    }
+
+    /// iPhone shows the inspector as a sheet; iPad in full width and the Mac show it as a column.
+    private var showsInspectorAsSheet: Bool {
+        #if os(iOS)
+        horizontalSizeClass == .compact
+        #else
+        false
+        #endif
     }
 }
 

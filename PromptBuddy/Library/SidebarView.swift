@@ -15,6 +15,7 @@ struct SidebarView: View {
 
     @State private var tagBeingRenamed: PromptTag?
     @State private var newTagName = ""
+    @State private var sequencePendingDeletion: PromptSequence?
 
     var body: some View {
         @Bindable var library = library
@@ -36,6 +37,12 @@ struct SidebarView: View {
             }
 
             Section("Abläufe") {
+                if sequences.isEmpty {
+                    Text("Noch keine Abläufe. Mit „Neuer Ablauf“ legst du Prompts fest, die du nacheinander kopierst.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .selectionDisabled()
+                }
                 ForEach(sequences) { sequence in
                     SequenceSidebarRow(sequence: sequence)
                         .tag(SidebarItem.sequence(sequence.persistentModelID))
@@ -46,8 +53,8 @@ struct SidebarView: View {
                             }
                             .disabled((sequence.steps ?? []).isEmpty)
                             Divider()
-                            Button("Ablauf löschen", systemImage: "trash", role: .destructive) {
-                                library.delete(sequence)
+                            Button("Ablauf löschen …", systemImage: "trash", role: .destructive) {
+                                sequencePendingDeletion = sequence
                             }
                         }
                 }
@@ -85,6 +92,18 @@ struct SidebarView: View {
             }
             .padding()
         }
+        .confirmationDialog(
+            "Ablauf löschen?",
+            isPresented: isConfirmingSequenceDeletion,
+            presenting: sequencePendingDeletion
+        ) { sequence in
+            Button("Löschen", role: .destructive) {
+                library.delete(sequence)
+            }
+        } message: { sequence in
+            let name = sequence.displayName
+            Text("„\(name)“ wird auf allen deinen Geräten gelöscht. Die Prompts darin bleiben erhalten.")
+        }
         .alert("Tag umbenennen", isPresented: isRenaming, presenting: tagBeingRenamed) { tag in
             TextField("Name", text: $newTagName)
             Button("Umbenennen") {
@@ -98,6 +117,14 @@ struct SidebarView: View {
 
     private var sortedTags: [PromptTag] {
         tags.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    private var isConfirmingSequenceDeletion: Binding<Bool> {
+        Binding {
+            sequencePendingDeletion != nil
+        } set: { isPresented in
+            if !isPresented { sequencePendingDeletion = nil }
+        }
     }
 
     private var isRenaming: Binding<Bool> {

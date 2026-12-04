@@ -20,8 +20,7 @@ struct TagContextMenu: View {
                 Label {
                     Text(color.displayName)
                 } icon: {
-                    Image(systemName: "circle.fill")
-                        .foregroundStyle(color.color)
+                    colorDot(color)
                 }
                 .tag(color)
             }
@@ -32,6 +31,21 @@ struct TagContextMenu: View {
         Button("Tag löschen", systemImage: "trash", role: .destructive) {
             library.delete(tag)
         }
+    }
+
+    /// A dot in the tag color. iOS draws symbols in menus in the accent color, so the dot is drawn as an image
+    /// that keeps its own color there.
+    private func colorDot(_ color: TagColor) -> some View {
+        #if os(iOS)
+        let size = CGSize(width: 16, height: 16)
+        return Image(size: size, label: Text(color.displayName)) { context in
+            context.fill(Path(ellipseIn: CGRect(origin: .zero, size: size)), with: .color(color.color))
+        }
+        .renderingMode(.original)
+        #else
+        Image(systemName: "circle.fill")
+            .foregroundStyle(color.color)
+        #endif
     }
 
     private var colorBinding: Binding<TagColor> {

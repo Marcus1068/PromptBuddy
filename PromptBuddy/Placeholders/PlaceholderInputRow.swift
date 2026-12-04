@@ -28,6 +28,7 @@ struct PlaceholderInputRow: View {
             TextField(name, text: $value, prompt: examplePrompt, axis: .vertical)
                 .lineLimit(1...4)
                 .iOSLiteralTextInput()
+                .iOSKeyboard(for: kind)
                 .focused(focus, equals: name)
                 .submitLabel(isLast ? .done : .next)
                 .iOSReturnSubmits($value, perform: onReturn)
@@ -92,7 +93,7 @@ struct PlaceholderInputRow: View {
         switch kind {
         case .path: Text("/Pfad/zur/Datei")
         case .url: Text("https://…")
-        case .text: nil
+        case .number, .text: nil
         }
     }
 

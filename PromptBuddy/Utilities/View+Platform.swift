@@ -96,6 +96,34 @@ extension View {
         #endif
     }
 
+    /// Shows `title` above a control on iPhone and iPad, where a segmented picker in a form hides its own label.
+    /// The Mac shows the label beside the control already.
+    func iOSTitleAbove(_ title: LocalizedStringKey) -> some View {
+        #if os(iOS)
+        VStack(alignment: .leading) {
+            Text(title)
+            labelsHidden()
+        }
+        #else
+        self
+        #endif
+    }
+
+    /// Shows the keyboard that fits a placeholder on iPhone and iPad: one for web addresses, or digits for numbers.
+    /// The digits come with punctuation, because the plain number pad has no Return key to move on to the next field.
+    func iOSKeyboard(for kind: PlaceholderKind) -> some View {
+        #if os(iOS)
+        let type: UIKeyboardType = switch kind {
+        case .url: .URL
+        case .number: .numbersAndPunctuation
+        case .path, .text: .default
+        }
+        return keyboardType(type)
+        #else
+        self
+        #endif
+    }
+
     /// Makes the Return key of a multi-line text field on iPhone and iPad act like submitting: the typed line break is
     /// removed and `action` runs. Line breaks in pasted text stay. On the Mac, Return already submits.
     func iOSReturnSubmits(_ text: Binding<String>, perform action: @escaping () -> Void) -> some View {

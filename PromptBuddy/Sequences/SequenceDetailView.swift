@@ -29,11 +29,15 @@ struct SequenceDetailView: View {
                     .textFieldStyle(.plain)
                     .foregroundStyle(.secondary)
             }
+            .listRowBackground(ThemedRowBackground())
+            .listRowSeparator(.hidden)
 
             Section("Schritte") {
                 ForEach(steps.enumerated(), id: \.element.persistentModelID) { index, step in
                     SequenceStepRow(step: step, number: index + 1)
                         .tag(step)
+                        .listRowBackground(ThemedRowBackground(isSelected: library.selectedStep == step))
+                        .listRowSeparator(.hidden)
                         .contextMenu {
                             if let prompt = step.prompt {
                                 Button("Kopieren", systemImage: "doc.on.doc") {
