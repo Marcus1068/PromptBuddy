@@ -631,6 +631,26 @@
         }
       }
     },
+    "Allgemein" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "General"
+          }
+        }
+      }
+    },
+    "Anmeldeobjekte öffnen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Login Items…"
+          }
+        }
+      }
+    },
     "Artikel zusammenfassen" : {
       "comment" : "Title of a sample prompt.",
       "localizations" : {
@@ -798,6 +818,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quit"
+          }
+        }
+      }
+    },
+    "Bei der Anmeldung starten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Launch at Login"
           }
         }
       }
@@ -995,6 +1025,16 @@
         }
       }
     },
+    "Der Start bei der Anmeldung ließ sich nicht ändern: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t change launching at login: %@"
+          }
+        }
+      }
+    },
     "Der Text ist leer." : {
       "localizations" : {
         "en" : {
@@ -1133,6 +1173,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Development"
+          }
+        }
+      }
+    },
+    "Erlaube PromptBuddy noch in den Systemeinstellungen unter „Anmeldeobjekte“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow PromptBuddy in System Settings under “Login Items”."
           }
         }
       }
@@ -1532,6 +1582,16 @@
         }
       }
     },
+    "Im Dock anzeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Dock"
+          }
+        }
+      }
+    },
     "Importieren …" : {
       "localizations" : {
         "en" : {
@@ -1588,6 +1648,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show Info (⌥⌘I)"
+          }
+        }
+      }
+    },
+    "Ist das Dock-Symbol aus, startet PromptBuddy dabei still in die Menüleiste, ohne Fenster." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With the Dock icon turned off, PromptBuddy starts quietly in the menu bar, without a window."
           }
         }
       }
@@ -1846,6 +1916,16 @@
         }
       }
     },
+    "Menüleiste und Dock" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menu Bar and Dock"
+          }
+        }
+      }
+    },
     "Mint" : {
       "localizations" : {
         "en" : {
@@ -2052,6 +2132,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saved locally only"
+          }
+        }
+      }
+    },
+    "Ohne Dock-Symbol läuft PromptBuddy als Menüleisten-App. Solange eines seiner Fenster offen ist, erscheint das Symbol trotzdem, damit Menüs und Tastenkürzel funktionieren. Beide Symbole lassen sich nicht gleichzeitig ausblenden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without the Dock icon, PromptBuddy runs as a menu bar app. While one of its windows is open, the icon still appears so menus and keyboard shortcuts work. The two icons can’t both be hidden."
           }
         }
       }
@@ -2507,6 +2597,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search Term"
+          }
+        }
+      }
+    },
+    "Symbol in der Menüleiste anzeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Menu Bar"
           }
         }
       }

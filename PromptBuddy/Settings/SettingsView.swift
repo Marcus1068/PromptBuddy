@@ -9,6 +9,9 @@ import SwiftUI
 struct SettingsView: View {
     var body: some View {
         TabView {
+            Tab("Allgemein", systemImage: "gearshape") {
+                GeneralSettingsView()
+            }
             Tab("Darstellung", systemImage: "paintpalette") {
                 AppearanceSettingsView()
             }
@@ -24,4 +27,5 @@ struct SettingsView: View {
 #Preview {
     SettingsView()
         .environment(ThemeStore())
+        .environment(MenuBarSettings(setActivationPolicy: { _ in }))
 }

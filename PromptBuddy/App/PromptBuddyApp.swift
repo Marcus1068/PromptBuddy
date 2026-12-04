@@ -9,10 +9,12 @@ import SwiftUI
 
 @main
 struct PromptBuddyApp: App {
+    @NSApplicationDelegateAdaptor(PromptBuddyAppDelegate.self) private var appDelegate
     private let modelContainer: ModelContainer
     @State private var library: LibraryModel
     @State private var syncMonitor: CloudSyncMonitor
     @State private var themeStore = ThemeStore()
+    @State private var menuBarSettings = MenuBarSettings()
 
     init() {
         let (container, usesCloudKit) = PersistenceController.makeContainer()
@@ -35,8 +37,11 @@ struct PromptBuddyApp: App {
                 .environment(syncMonitor)
                 .themedWindow()
                 .environment(themeStore)
+                .showsDockIconWhileOpen(menuBarSettings)
         }
         .defaultSize(width: 1180, height: 760)
+        // Without the Dock icon PromptBuddy starts in the menu bar only, for example at login.
+        .defaultLaunchBehavior(menuBarSettings.showsDockIcon ? .presented : .suppressed)
         .modelContainer(modelContainer)
         .commands {
             PromptCommands(library: library)
@@ -48,6 +53,7 @@ struct PromptBuddyApp: App {
                 .windowMinimizeBehavior(.disabled)
                 .themedWindow()
                 .environment(themeStore)
+                .showsDockIconWhileOpen(menuBarSettings)
         }
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentSize)
@@ -55,7 +61,7 @@ struct PromptBuddyApp: App {
         .defaultPosition(.center)
         .commandsRemoved()
 
-        MenuBarExtra("PromptBuddy", systemImage: "text.bubble") {
+        MenuBarExtra("PromptBuddy", systemImage: "text.bubble", isInserted: $menuBarSettings.showsMenuBarIcon) {
             MenuBarPromptsView()
                 .environment(library)
                 .themedWindow()
@@ -67,6 +73,8 @@ struct PromptBuddyApp: App {
         Settings {
             SettingsView()
                 .environment(themeStore)
+                .environment(menuBarSettings)
+                .showsDockIconWhileOpen(menuBarSettings)
         }
     }
 }
