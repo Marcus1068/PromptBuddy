@@ -17,7 +17,7 @@ struct CopyPromptControl: ControlWidget {
                 CopyPromptControlLabel(value: value)
             } actionLabel: { isActive in
                 if isActive {
-                    CopyPromptControlActionLabel(hasPlaceholders: value.hasPlaceholders)
+                    CopyPromptControlActionLabel(value: value)
                 }
             }
         }

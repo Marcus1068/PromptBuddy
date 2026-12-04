@@ -11,10 +11,12 @@ struct SinglePromptEntry: TimelineEntry {
     /// The chosen prompt, or `nil` if none is chosen or it no longer exists.
     let item: WidgetPromptItem?
     let isCopied: Bool
+    /// Whether the chosen prompt was deleted, so the widget asks for another one.
+    var isPromptDeleted = false
 
     /// The same entry without the checkmark.
     func clearingCheckmark(at date: Date) -> SinglePromptEntry {
-        SinglePromptEntry(date: date, item: item, isCopied: false)
+        SinglePromptEntry(date: date, item: item, isCopied: false, isPromptDeleted: isPromptDeleted)
     }
 
     static let preview = SinglePromptEntry(

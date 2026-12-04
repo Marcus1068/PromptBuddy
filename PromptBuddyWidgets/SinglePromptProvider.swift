@@ -29,8 +29,14 @@ struct SinglePromptProvider: AppIntentTimelineProvider {
 
     private func entry(for configuration: SinglePromptConfigurationIntent, now: Date) -> SinglePromptEntry {
         let id = configuration.prompt?.id
-        let item = WidgetSnapshot.load()?.items.first { $0.id == id }
-        let isCopied = item != nil && CopyConfirmation.recent(now: now)?.promptID == id
-        return SinglePromptEntry(date: now, item: item, isCopied: isCopied)
+        switch ChosenWidgetPrompt.lookUp(id, in: WidgetSnapshot.load()?.items) {
+        case .found(let item):
+            let isCopied = CopyConfirmation.recent(now: now)?.promptID == id
+            return SinglePromptEntry(date: now, item: item, isCopied: isCopied)
+        case .deleted:
+            return SinglePromptEntry(date: now, item: nil, isCopied: false, isPromptDeleted: true)
+        case .notChosen, .unknown:
+            return SinglePromptEntry(date: now, item: nil, isCopied: false)
+        }
     }
 }

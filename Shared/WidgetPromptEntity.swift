@@ -28,13 +28,30 @@ nonisolated struct WidgetPromptEntity: AppEntity {
         title = item.title
         hasPlaceholders = item.hasPlaceholders
     }
+
+    /// Stands in for a chosen prompt the snapshot doesn't have, so the widget or control keeps the choice and can
+    /// tell that the prompt was deleted, instead of the system dropping the choice as if none was made.
+    /// - Parameter isDeleted: Whether there is a snapshot without the prompt. Without a snapshot nothing is known.
+    init(missingID id: String, isDeleted: Bool) {
+        self.id = id
+        title = isDeleted
+            ? String(localized: "Gelöschter Prompt", comment: "A chosen prompt that was deleted.")
+            : String(localized: "Prompt", comment: "A prompt chosen in a widget before the app listed its prompts.")
+        hasPlaceholders = false
+    }
 }
 
 /// Finds prompts in the widget snapshot by identifier or by title.
 nonisolated struct WidgetPromptQuery: EntityStringQuery {
+    /// The chosen prompts. One the snapshot lacks gets a stand-in, so its choice survives the deletion.
     func entities(for identifiers: [String]) async throws -> [WidgetPromptEntity] {
-        let items = WidgetSnapshot.load()?.items ?? []
-        return items.filter { identifiers.contains($0.id) }.map(WidgetPromptEntity.init(item:))
+        let items = WidgetSnapshot.load()?.items
+        return identifiers.map { id in
+            if let item = items?.first(where: { $0.id == id }) {
+                return WidgetPromptEntity(item: item)
+            }
+            return WidgetPromptEntity(missingID: id, isDeleted: items != nil)
+        }
     }
 
     func entities(matching string: String) async throws -> [WidgetPromptEntity] {

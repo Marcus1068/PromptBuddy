@@ -21,7 +21,7 @@ struct SinglePromptWidgetView: View {
                 }
             }
         } else {
-            SinglePromptEmptyContent(isLockScreen: isLockScreen)
+            SinglePromptEmptyContent(isLockScreen: isLockScreen, isPromptDeleted: entry.isPromptDeleted)
         }
     }
 
@@ -39,4 +39,5 @@ struct SinglePromptWidgetView: View {
 } timeline: {
     SinglePromptEntry.preview
     SinglePromptEntry(date: .now, item: SinglePromptEntry.preview.item, isCopied: true)
+    SinglePromptEntry(date: .now, item: nil, isCopied: false, isPromptDeleted: true)
 }

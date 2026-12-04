@@ -24,6 +24,16 @@
         }
       }
     },
+    "Dieser Prompt wurde gelöscht. Halte das Widget gedrückt und wähle einen anderen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This prompt was deleted. Touch and hold the widget to choose another one."
+          }
+        }
+      }
+    },
     "Ein Prompt" : {
       "localizations" : {
         "en" : {
@@ -50,6 +60,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favorites"
+          }
+        }
+      }
+    },
+    "Gelöschter Prompt" : {
+      "comment" : "A chosen prompt that was deleted.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted Prompt"
           }
         }
       }
@@ -174,6 +195,16 @@
         }
       }
     },
+    "Nicht gefunden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Found"
+          }
+        }
+      }
+    },
     "Prompt" : {
       "localizations" : {
         "en" : {
@@ -200,6 +231,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose Prompt"
+          }
+        }
+      }
+    },
+    "Prompt gelöscht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompt Deleted"
+          }
+        }
+      }
+    },
+    "Prompt gelöscht. Anderen in den Widget-Einstellungen wählen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompt deleted. Choose another in the widget settings."
           }
         }
       }
