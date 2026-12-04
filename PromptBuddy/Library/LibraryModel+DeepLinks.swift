@@ -24,4 +24,10 @@ extension LibraryModel {
             copy(prompt)
         }
     }
+
+    /// Starts a new, empty prompt under "Alle", not in whatever tag or sequence happens to be open.
+    func startNewPrompt() {
+        sidebarSelection = .all
+        createPrompt()
+    }
 }

@@ -29,6 +29,10 @@ struct CopyPromptIntent: AppIntent {
             Self.logger.error("Prompt for widget copy not found.")
             return .result()
         }
+        if item.hasPlaceholders {
+            // Widgets and controls can't ask for placeholder values, so the app takes over with its fill-in sheet.
+            return .result(opensIntent: FillPromptIntent(promptID: promptID))
+        }
         await PasteboardWriter.copy(item.content)
         Self.logger.info("Copied prompt from widget in \(ProcessInfo.processInfo.processName, privacy: .public).")
         CopyConfirmation.record(promptID)

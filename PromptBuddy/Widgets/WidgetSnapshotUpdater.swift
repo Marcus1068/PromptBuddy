@@ -34,6 +34,7 @@ struct WidgetSnapshotUpdater: View {
         do {
             try snapshot.save()
             WidgetCenter.shared.reloadAllTimelines()
+            ControlCenter.shared.reloadAllControls()
         } catch {
             Self.logger.error("Could not save widget snapshot: \(error.localizedDescription, privacy: .public)")
         }
