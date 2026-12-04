@@ -1,6 +1,76 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "„%@“ hat Platzhalter. Öffne PromptBuddy, um sie auszufüllen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” has placeholders. Open PromptBuddy to fill them in."
+          }
+        }
+      }
+    },
+    "„%@“ ist in der Zwischenablage." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is on the clipboard."
+          }
+        }
+      }
+    },
+    "„%@“ ist keine gültige Adresse." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” isn’t a valid address."
+          }
+        }
+      }
+    },
+    "„%@“ wird auf allen deinen Geräten gelöscht und aus allen Abläufen entfernt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” will be deleted on all your devices and removed from all sequences."
+          }
+        }
+      }
+    },
+    "„%@“ wird auf allen deinen Geräten gelöscht. Die Prompts darin bleiben erhalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” will be deleted on all your devices. The prompts in it are kept."
+          }
+        }
+      }
+    },
+    "„%@“ wurde angelegt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” was created."
+          }
+        }
+      }
+    },
+    "/Pfad/zur/Datei" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/path/to/file"
+          }
+        }
+      }
+    },
     "# Code-Review\n\nDu bist ein erfahrener **{{Sprache}}**-Entwickler. Prüfe den folgenden Code auf:\n\n- Fehler und *Randfälle*\n- Lesbarkeit und Benennung\n- Performance und Sicherheit\n\n> Nenne zu jedem Punkt die Stelle im Code und einen konkreten Verbesserungsvorschlag.\n\n```\n{{Code}}\n```" : {
       "comment" : "Sample prompt. Keep the Markdown syntax and both {{placeholders}}.",
       "localizations" : {
@@ -25,16 +95,6 @@
     },
     "#%@" : {
       "shouldTranslate" : false
-    },
-    "${prompt} kopieren" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy ${prompt}"
-          }
-        }
-      }
     },
     "%@" : {
       "shouldTranslate" : false
@@ -85,6 +145,46 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Imported %lld sequences."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld doppelte Einträge übersprungen." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld doppelter Eintrag übersprungen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld doppelte Einträge übersprungen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Skipped %lld duplicate entry."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Skipped %lld duplicate entries."
                 }
               }
             }
@@ -292,6 +392,22 @@
         }
       }
     },
+    "%lld von %lld ausgefüllt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld von %2$lld ausgefüllt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld filled in"
+          }
+        }
+      }
+    },
     "%lld Wörter" : {
       "localizations" : {
         "de" : {
@@ -372,77 +488,11 @@
         }
       }
     },
-    "%lld doppelte Einträge übersprungen." : {
-      "localizations" : {
-        "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld doppelter Eintrag übersprungen."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld doppelte Einträge übersprungen."
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Skipped %lld duplicate entry."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Skipped %lld duplicate entries."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld von %lld ausgefüllt" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld von %2$lld ausgefüllt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld of %2$lld filled in"
-          }
-        }
-      }
-    },
     "%lld×" : {
       "shouldTranslate" : false
     },
     "+%lld" : {
       "shouldTranslate" : false
-    },
-    "/Pfad/zur/Datei" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "/path/to/file"
-          }
-        }
-      }
     },
     "<Name> als Platzhalter erkennen" : {
       "localizations" : {
@@ -450,6 +500,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recognize <Name> as placeholder"
+          }
+        }
+      }
+    },
+    "${prompt} kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy ${prompt}"
           }
         }
       }
@@ -1291,36 +1351,6 @@
         }
       }
     },
-    "Gelb" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yellow"
-          }
-        }
-      }
-    },
-    "Gelöschter Prompt" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deleted Prompt"
-          }
-        }
-      }
-    },
-    "Geteilt über %@." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shared via %@."
-          }
-        }
-      }
-    },
     "Geändert" : {
       "localizations" : {
         "en" : {
@@ -1337,6 +1367,37 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modified %@"
+          }
+        }
+      }
+    },
+    "Gelb" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yellow"
+          }
+        }
+      }
+    },
+    "Gelöschter Prompt" : {
+      "comment" : "A chosen prompt that was deleted.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted Prompt"
+          }
+        }
+      }
+    },
+    "Geteilt über %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shared via %@."
           }
         }
       }
@@ -1401,6 +1462,16 @@
         }
       }
     },
+    "Häufigkeit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usage Count"
+          }
+        }
+      }
+    },
     "Hell" : {
       "localizations" : {
         "en" : {
@@ -1411,12 +1482,45 @@
         }
       }
     },
-    "Häufigkeit" : {
+    "https://…" : {
+      "shouldTranslate" : false
+    },
+    "iCloud synchronisiert …" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usage Count"
+            "value" : "Syncing with iCloud…"
+          }
+        }
+      }
+    },
+    "iCloud verbindet …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecting to iCloud…"
+          }
+        }
+      }
+    },
+    "iCloud-Fehler" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Error"
+          }
+        }
+      }
+    },
+    "iCloud-Fehler: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud error: %@"
           }
         }
       }
@@ -1491,26 +1595,6 @@
         }
       }
     },
-    "Keine Prompts" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Prompts"
-          }
-        }
-      }
-    },
-    "Keine Schritte" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Steps"
-          }
-        }
-      }
-    },
     "Keine gültige Adresse" : {
       "localizations" : {
         "en" : {
@@ -1527,6 +1611,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not a valid address, for example https://example.com"
+          }
+        }
+      }
+    },
+    "Keine Prompts" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Prompts"
+          }
+        }
+      }
+    },
+    "Keine Schritte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Steps"
           }
         }
       }
@@ -1603,6 +1707,16 @@
         }
       }
     },
+    "Kräftig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vivid"
+          }
+        }
+      }
+    },
     "Kreativ" : {
       "comment" : "Tag of the sample prompt about images.",
       "localizations" : {
@@ -1610,16 +1724,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Creative"
-          }
-        }
-      }
-    },
-    "Kräftig" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vivid"
           }
         }
       }
@@ -1745,26 +1849,6 @@
         }
       }
     },
-    "Mit SwiftUI, SwiftData und CloudKit für iPad und iPhone gebaut" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Built with SwiftUI, SwiftData and CloudKit for iPad and iPhone"
-          }
-        }
-      }
-    },
-    "Mit SwiftUI, SwiftData und CloudKit für macOS gebaut" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Built for macOS with SwiftUI, SwiftData and CloudKit"
-          }
-        }
-      }
-    },
     "Mit iCloud synchronisiert" : {
       "localizations" : {
         "en" : {
@@ -1781,6 +1865,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Synced with iCloud, last %@"
+          }
+        }
+      }
+    },
+    "Mit SwiftUI, SwiftData und CloudKit für iPad und iPhone gebaut" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Built with SwiftUI, SwiftData and CloudKit for iPad and iPhone"
+          }
+        }
+      }
+    },
+    "Mit SwiftUI, SwiftData und CloudKit für macOS gebaut" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Built for macOS with SwiftUI, SwiftData and CloudKit"
           }
         }
       }
@@ -1945,16 +2049,6 @@
         }
       }
     },
-    "OK" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
-          }
-        }
-      }
-    },
     "Ohne Tags" : {
       "localizations" : {
         "en" : {
@@ -1971,6 +2065,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Untitled"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
@@ -2036,6 +2140,7 @@
       }
     },
     "Prompt" : {
+      "comment" : "A prompt chosen in a widget before the app listed its prompts.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2096,22 +2201,22 @@
         }
       }
     },
-    "Prompt per Mail, Nachrichten oder AirDrop teilen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share the prompt via Mail, Messages or AirDrop"
-          }
-        }
-      }
-    },
     "Prompt öffnen" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open Prompt"
+          }
+        }
+      }
+    },
+    "Prompt per Mail, Nachrichten oder AirDrop teilen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share the prompt via Mail, Messages or AirDrop"
           }
         }
       }
@@ -2251,6 +2356,16 @@
         }
       }
     },
+    "Schreibe {{Name}} in den Text, um beim Kopieren nach einem Wert gefragt zu werden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write {{Name}} in the text to be asked for a value when copying."
+          }
+        }
+      }
+    },
     "Schreibe einen detaillierten Prompt für einen Bildgenerator.\n\n- **Motiv:** {{Motiv}}\n- **Stil:** {{Stil}}\n- **Stimmung:** {{Stimmung}}\n\nBeschreibe Licht, Perspektive und Farben in einem Absatz, auf Englisch." : {
       "comment" : "Sample prompt. Keep the Markdown syntax and the three {{placeholders}}.",
       "localizations" : {
@@ -2258,16 +2373,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Write a detailed prompt for an image generator.\n\n- **Subject:** {{Subject}}\n- **Style:** {{Style}}\n- **Mood:** {{Mood}}\n\nDescribe light, perspective and colors in one paragraph."
-          }
-        }
-      }
-    },
-    "Schreibe {{Name}} in den Text, um beim Kopieren nach einem Wert gefragt zu werden." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Write {{Name}} in the text to be asked for a value when copying."
           }
         }
       }
@@ -2429,6 +2534,16 @@
         }
       }
     },
+    "Tag „%@“ entfernen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Tag “%@”"
+          }
+        }
+      }
+    },
     "Tag löschen" : {
       "localizations" : {
         "en" : {
@@ -2445,16 +2560,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rename Tag"
-          }
-        }
-      }
-    },
-    "Tag „%@“ entfernen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove Tag “%@”"
           }
         }
       }
@@ -2555,6 +2660,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teal, indigo and magenta"
+          }
+        }
+      }
+    },
+    "Über PromptBuddy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About PromptBuddy"
           }
         }
       }
@@ -2665,6 +2780,26 @@
         }
       }
     },
+    "Wähle einen Prompt aus oder lege mit ⌘N einen neuen an." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a prompt or create a new one with ⌘N."
+          }
+        }
+      }
+    },
+    "Wähle einen Prompt aus oder lege mit dem Stift-Symbol einen neuen an." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a prompt or create a new one with the pencil button."
+          }
+        }
+      }
+    },
     "Wald" : {
       "localizations" : {
         "en" : {
@@ -2701,26 +2836,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What is this sequence for?"
-          }
-        }
-      }
-    },
-    "Wähle einen Prompt aus oder lege mit dem Stift-Symbol einen neuen an." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select a prompt or create a new one with the pencil button."
-          }
-        }
-      }
-    },
-    "Wähle einen Prompt aus oder lege mit ⌘N einen neuen an." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select a prompt or create a new one with ⌘N."
           }
         }
       }
@@ -2781,119 +2896,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back"
-          }
-        }
-      }
-    },
-    "https://…" : {
-      "shouldTranslate" : false
-    },
-    "iCloud synchronisiert …" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Syncing with iCloud…"
-          }
-        }
-      }
-    },
-    "iCloud verbindet …" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connecting to iCloud…"
-          }
-        }
-      }
-    },
-    "iCloud-Fehler" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud Error"
-          }
-        }
-      }
-    },
-    "iCloud-Fehler: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud error: %@"
-          }
-        }
-      }
-    },
-    "Über PromptBuddy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About PromptBuddy"
-          }
-        }
-      }
-    },
-    "„%@“ hat Platzhalter. Öffne PromptBuddy, um sie auszufüllen." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” has placeholders. Open PromptBuddy to fill them in."
-          }
-        }
-      }
-    },
-    "„%@“ ist in der Zwischenablage." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” is on the clipboard."
-          }
-        }
-      }
-    },
-    "„%@“ ist keine gültige Adresse." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” isn’t a valid address."
-          }
-        }
-      }
-    },
-    "„%@“ wird auf allen deinen Geräten gelöscht und aus allen Abläufen entfernt." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” will be deleted on all your devices and removed from all sequences."
-          }
-        }
-      }
-    },
-    "„%@“ wird auf allen deinen Geräten gelöscht. Die Prompts darin bleiben erhalten." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” will be deleted on all your devices. The prompts in it are kept."
-          }
-        }
-      }
-    },
-    "„%@“ wurde angelegt." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” was created."
           }
         }
       }

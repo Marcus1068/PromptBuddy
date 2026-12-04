@@ -15,6 +15,7 @@
       }
     },
     "Code-Review" : {
+      "comment" : "Example prompt title in the widget gallery.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -45,6 +46,7 @@
       }
     },
     "Fasse zusammen." : {
+      "comment" : "Example prompt text in the widget gallery.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -86,6 +88,7 @@
       }
     },
     "Installiere <Version>." : {
+      "comment" : "Example prompt text in the widget gallery. Keep the <placeholder>.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -105,22 +108,22 @@
         }
       }
     },
-    "Kopiere Favoriten, zuletzt verwendete Prompts oder die eines Tags mit einem Tipp." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy favorites, recently used prompts or the prompts of a tag with one tap."
-          }
-        }
-      }
-    },
     "Kopiere einen bestimmten Prompt mit einem Tipp." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copy a specific prompt with one tap."
+          }
+        }
+      }
+    },
+    "Kopiere Favoriten, zuletzt verwendete Prompts oder die eines Tags mit einem Tipp." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy favorites, recently used prompts or the prompts of a tag with one tap."
           }
         }
       }
@@ -205,7 +208,18 @@
         }
       }
     },
+    "Öffnet PromptBuddy mit einem neuen Prompt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens PromptBuddy with a new prompt."
+          }
+        }
+      }
+    },
     "Prompt" : {
+      "comment" : "A prompt chosen in a widget before the app listed its prompts.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -316,6 +330,7 @@
       }
     },
     "Prüfe den Code." : {
+      "comment" : "Example prompt text in the widget gallery.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -326,6 +341,7 @@
       }
     },
     "Prüfe den folgenden Code auf Fehler, Lesbarkeit und Tests." : {
+      "comment" : "Example prompt text in the widget gallery.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -346,6 +362,7 @@
       }
     },
     "Server aufsetzen" : {
+      "comment" : "Example prompt title in the widget gallery.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -416,21 +433,12 @@
       }
     },
     "Zusammenfassen" : {
+      "comment" : "Example prompt title in the widget gallery.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Summarize"
-          }
-        }
-      }
-    },
-    "Öffnet PromptBuddy mit einem neuen Prompt." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opens PromptBuddy with a new prompt."
           }
         }
       }
