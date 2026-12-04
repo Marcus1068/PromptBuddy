@@ -44,6 +44,13 @@ struct PlaceholderParserTests {
         #expect(filled == "My ISO is at /tmp/ubuntu.iso. Use a.txt and <Projekt-Ordner> or <build_dir2>.")
     }
 
+    @Test func fileNamesWithDotsArePlaceholders() {
+        let text = "Unzip <datei.zip> into <Projekt.Ordner v2>."
+        #expect(names(text) == ["datei.zip", "Projekt.Ordner v2"])
+        let filled = PlaceholderParser.fill(text, with: ["datei.zip": "game.zip"])
+        #expect(filled == "Unzip game.zip into <Projekt.Ordner v2>.")
+    }
+
     @Test func bothSyntaxesShareOneValue() {
         let text = "<path> und {{path}}"
         #expect(names(text) == ["path"])
@@ -73,6 +80,7 @@ struct PlaceholderParserTests {
         "Links <https://example.com> and mail <me@example.com>",
         "Math a < b > c and arrows <- -> <=> and <3",
         "Numbers <42> and < spaced > and <trailing >",
+        "Dots at the end <etc.> or start <.hidden> and paths <C:\\Project\\Game>",
         "Inline code `<path>` stays literal",
         "```\nlet x = <path>\n```"
     ])
