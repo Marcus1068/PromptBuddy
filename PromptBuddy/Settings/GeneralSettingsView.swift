@@ -69,6 +69,7 @@ struct GeneralSettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .themedBackground()
         .task {
             settings.refreshLoginItemStatus()
         }
@@ -86,5 +87,6 @@ struct GeneralSettingsView: View {
 #Preview {
     GeneralSettingsView()
         .environment(MenuBarSettings(setActivationPolicy: { _ in }))
+        .environment(ThemeStore())
 }
 #endif
