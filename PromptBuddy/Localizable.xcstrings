@@ -1428,6 +1428,16 @@
         }
       }
     },
+    "GNU General Public License lesen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read the GNU General Public License"
+          }
+        }
+      }
+    },
     "Gelb" : {
       "localizations" : {
         "en" : {
@@ -2357,6 +2367,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PromptBuddy Export"
+          }
+        }
+      }
+    },
+    "PromptBuddy ist freie Software unter der GNU General Public License, Version 3 oder später, und wird ohne jede Gewährleistung bereitgestellt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PromptBuddy is free software under the GNU General Public License, version 3 or later, and comes without any warranty."
           }
         }
       }
