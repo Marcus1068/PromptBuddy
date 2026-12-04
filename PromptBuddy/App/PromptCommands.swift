@@ -75,6 +75,25 @@ struct PromptCommands: Commands {
             }
         }
 
+        #if os(macOS)
+        CommandGroup(replacing: .printItem) {
+            let sequence = library.printableSequence
+
+            Button("Seite einrichten …") {
+                PrintController.showPageSetup()
+            }
+            .keyboardShortcut("p", modifiers: [.command, .shift])
+
+            Button(sequence == nil ? String(localized: "Prompt drucken …") : String(localized: "Ablauf drucken …")) {
+                if let document = library.printableDocument {
+                    PrintController.printDocument(document)
+                }
+            }
+            .keyboardShortcut("p")
+            .disabled(sequence == nil && library.detailPrompt == nil)
+        }
+        #endif
+
         CommandMenu("Prompt") {
             let prompt = library.detailPrompt
 

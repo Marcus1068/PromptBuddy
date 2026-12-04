@@ -106,6 +106,16 @@
         }
       }
     },
+    "%@ – Seite %lld von %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ – Page %lld of %lld"
+          }
+        }
+      }
+    },
     "%lld" : {
       "shouldTranslate" : false
     },
@@ -527,6 +537,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sunset"
+          }
+        }
+      }
+    },
+    "Ablauf drucken …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print Sequence…"
           }
         }
       }
@@ -1045,6 +1065,16 @@
         }
       }
     },
+    "Details drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print Details"
+          }
+        }
+      }
+    },
     "Dezent" : {
       "localizations" : {
         "en" : {
@@ -1095,6 +1125,26 @@
         }
       }
     },
+    "Dieser Prompt wurde auf einem anderen Gerät gelöscht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This prompt was deleted on another device."
+          }
+        }
+      }
+    },
+    "Drucken …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print…"
+          }
+        }
+      }
+    },
     "Dunkel" : {
       "localizations" : {
         "en" : {
@@ -1132,6 +1182,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editor"
+          }
+        }
+      }
+    },
+    "Ein" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
           }
         }
       }
@@ -1469,6 +1529,16 @@
         }
       }
     },
+    "Geändert am %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changed %@"
+          }
+        }
+      }
+    },
     "Gibt den Text eines Prompts an die nächste Aktion weiter. Platzhalter bleiben im Text stehen." : {
       "localizations" : {
         "en" : {
@@ -1668,6 +1738,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "With the Dock icon turned off, PromptBuddy starts quietly in the menu bar, without a window."
+          }
+        }
+      }
+    },
+    "Jeden Schritt auf neuer Seite" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Each Step on a New Page"
           }
         }
       }
@@ -2226,6 +2306,26 @@
         }
       }
     },
+    "Platzhalter fett auf hellem Grund drucken, damit sie auf Papier auffallen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print placeholders in bold on a light background so they stand out on paper"
+          }
+        }
+      }
+    },
+    "Platzhalter hervorheben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highlight Placeholders"
+          }
+        }
+      }
+    },
     "Polarlicht" : {
       "localizations" : {
         "en" : {
@@ -2274,6 +2374,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fill In Prompt"
+          }
+        }
+      }
+    },
+    "Prompt drucken …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print Prompt…"
           }
         }
       }
@@ -2541,6 +2651,16 @@
         }
       }
     },
+    "Schritt %lld – %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step %lld – %@"
+          }
+        }
+      }
+    },
     "Schritt %lld, kopiert" : {
       "localizations" : {
         "en" : {
@@ -2577,6 +2697,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Steps"
+          }
+        }
+      }
+    },
+    "Seite einrichten …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page Setup…"
           }
         }
       }
@@ -2707,6 +2837,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add tags…"
+          }
+        }
+      }
+    },
+    "Tags, Format und Datum der letzten Änderung unter dem Titel drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print tags, format and date of the last change below the title"
           }
         }
       }

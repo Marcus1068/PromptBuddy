@@ -47,6 +47,11 @@ struct PromptContextMenu: View {
         Button("Exportieren …", systemImage: "square.and.arrow.up") {
             library.export([prompt])
         }
+        #if os(macOS)
+        Button("Drucken …", systemImage: "printer") {
+            PrintController.printDocument(PrintDocument(prompt: prompt))
+        }
+        #endif
         Divider()
         Button("Löschen …", systemImage: "trash", role: .destructive) {
             library.promptPendingDeletion = prompt

@@ -74,6 +74,11 @@ struct SidebarView: View {
                                 newSequenceName = sequence.name
                                 sequenceBeingRenamed = sequence
                             }
+                            #if os(macOS)
+                            Button("Ablauf drucken …", systemImage: "printer") {
+                                PrintController.printDocument(PrintDocument(sequence: sequence))
+                            }
+                            #endif
                             Divider()
                             Button("Ablauf löschen …", systemImage: "trash", role: .destructive) {
                                 sequencePendingDeletion = sequence
