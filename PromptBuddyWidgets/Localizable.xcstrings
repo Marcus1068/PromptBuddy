@@ -1,0 +1,389 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "%@" : {
+      "shouldTranslate" : false
+    },
+    "Ausfüllen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill In"
+          }
+        }
+      }
+    },
+    "Code-Review" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code Review"
+          }
+        }
+      }
+    },
+    "Ein Prompt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Single Prompt"
+          }
+        }
+      }
+    },
+    "Fasse zusammen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Summarize this."
+          }
+        }
+      }
+    },
+    "Favoriten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorites"
+          }
+        }
+      }
+    },
+    "Halte das Widget gedrückt und wähle einen Prompt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touch and hold the widget to choose a prompt."
+          }
+        }
+      }
+    },
+    "Installiere <Version>." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install <Version>."
+          }
+        }
+      }
+    },
+    "Kein Prompt hat diesen Tag." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No prompt has this tag."
+          }
+        }
+      }
+    },
+    "Kopiere Favoriten, zuletzt verwendete Prompts oder die eines Tags mit einem Tipp." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy favorites, recently used prompts or the prompts of a tag with one tap."
+          }
+        }
+      }
+    },
+    "Kopiere einen bestimmten Prompt mit einem Tipp." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy a specific prompt with one tap."
+          }
+        }
+      }
+    },
+    "Kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy"
+          }
+        }
+      }
+    },
+    "Kopiert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied"
+          }
+        }
+      }
+    },
+    "Kopiert einen gewählten Prompt in die Zwischenablage." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copies a chosen prompt to the clipboard."
+          }
+        }
+      }
+    },
+    "Kopierte Prompts erscheinen hier." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompts you copy appear here."
+          }
+        }
+      }
+    },
+    "Markiere Prompts als Favorit, damit sie hier erscheinen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark prompts as favorites to show them here."
+          }
+        }
+      }
+    },
+    "Mit Platzhaltern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With placeholders"
+          }
+        }
+      }
+    },
+    "Neuer Prompt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Prompt"
+          }
+        }
+      }
+    },
+    "Prompt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompt"
+          }
+        }
+      }
+    },
+    "Prompt ausfüllen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill In Prompt"
+          }
+        }
+      }
+    },
+    "Prompt auswählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Prompt"
+          }
+        }
+      }
+    },
+    "Prompt in den Widget-Einstellungen wählen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a prompt in the widget settings."
+          }
+        }
+      }
+    },
+    "Prompt kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Prompt"
+          }
+        }
+      }
+    },
+    "Prompt wählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Prompt"
+          }
+        }
+      }
+    },
+    "Prompt-ID" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompt ID"
+          }
+        }
+      }
+    },
+    "Prompts" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompts"
+          }
+        }
+      }
+    },
+    "Prompts auswählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Prompts"
+          }
+        }
+      }
+    },
+    "Prüfe den Code." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review the code."
+          }
+        }
+      }
+    },
+    "Prüfe den folgenden Code auf Fehler, Lesbarkeit und Tests." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review the following code for bugs, readability and tests."
+          }
+        }
+      }
+    },
+    "Quelle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source"
+          }
+        }
+      }
+    },
+    "Server aufsetzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Up Server"
+          }
+        }
+      }
+    },
+    "Tag" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag"
+          }
+        }
+      }
+    },
+    "Wähle den Prompt, den das Widget kopiert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the prompt the widget copies."
+          }
+        }
+      }
+    },
+    "Wähle den Prompt, den die Steuerung kopiert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the prompt the control copies."
+          }
+        }
+      }
+    },
+    "Wähle in den Widget-Einstellungen einen Tag." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a tag in the widget settings."
+          }
+        }
+      }
+    },
+    "Wähle, welche Prompts das Widget zeigt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose which prompts the widget shows."
+          }
+        }
+      }
+    },
+    "Zuletzt verwendet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recently Used"
+          }
+        }
+      }
+    },
+    "Zusammenfassen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Summarize"
+          }
+        }
+      }
+    },
+    "Öffnet PromptBuddy mit einem neuen Prompt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens PromptBuddy with a new prompt."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

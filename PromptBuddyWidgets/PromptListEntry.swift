@@ -25,15 +25,24 @@ struct PromptListEntry: TimelineEntry {
         tagName: nil,
         items: [
             WidgetPromptItem(
-                id: "1", title: "Code Review", content: "Prüfe den Code.",
+                id: "1",
+                title: String(localized: "Code-Review", comment: "Example prompt title in the widget gallery."),
+                content: String(localized: "Prüfe den Code.", comment: "Example prompt text in the widget gallery."),
                 hasPlaceholders: false, isFavorite: true, lastUsedAt: nil
             ),
             WidgetPromptItem(
-                id: "2", title: "Server aufsetzen", content: "Installiere <Version>.",
+                id: "2",
+                title: String(localized: "Server aufsetzen", comment: "Example prompt title in the widget gallery."),
+                content: String(
+                    localized: "Installiere <Version>.",
+                    comment: "Example prompt text in the widget gallery. Keep the <placeholder>."
+                ),
                 hasPlaceholders: true, isFavorite: true, lastUsedAt: nil
             ),
             WidgetPromptItem(
-                id: "3", title: "Zusammenfassen", content: "Fasse zusammen.",
+                id: "3",
+                title: String(localized: "Zusammenfassen", comment: "Example prompt title in the widget gallery."),
+                content: String(localized: "Fasse zusammen.", comment: "Example prompt text in the widget gallery."),
                 hasPlaceholders: false, isFavorite: true, lastUsedAt: .now
             )
         ],

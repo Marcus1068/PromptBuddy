@@ -20,8 +20,12 @@ struct SinglePromptEntry: TimelineEntry {
     static let preview = SinglePromptEntry(
         date: .now,
         item: WidgetPromptItem(
-            id: "1", title: "Code Review",
-            content: "Prüfe den folgenden Code auf Fehler, Lesbarkeit und Tests.",
+            id: "1",
+            title: String(localized: "Code-Review", comment: "Example prompt title in the widget gallery."),
+            content: String(
+                localized: "Prüfe den folgenden Code auf Fehler, Lesbarkeit und Tests.",
+                comment: "Example prompt text in the widget gallery."
+            ),
             hasPlaceholders: false, isFavorite: true, lastUsedAt: nil
         ),
         isCopied: false
