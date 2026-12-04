@@ -28,12 +28,14 @@ struct LibraryView: View {
                 .themedColumnBackground()
         } detail: {
             PromptDetailView()
-                .backupPanels()
         }
         .background {
             WidgetSnapshotUpdater()
             SpotlightIndexUpdater()
             SamplePromptInstaller()
+            // Not on a column: on iPhone only the column on screen exists, and backups start from the sidebar there.
+            Color.clear
+                .backupPanels()
         }
         .searchable(
             text: $library.searchText,
