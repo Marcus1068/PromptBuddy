@@ -65,6 +65,17 @@ extension View {
         #endif
     }
 
+    /// Rebuilds the view on the Mac whenever `value` changes. A Mac list measures a new row only once, right when
+    /// it's inserted, and keeps that height while the row grows, so a new prompt showed only its title.
+    /// Rebuilding the list measures every row again. iPhone and iPad size their rows themselves.
+    func macRebuild(when value: some Hashable) -> some View {
+        #if os(macOS)
+        id(value)
+        #else
+        self
+        #endif
+    }
+
     /// A background that is only drawn on the Mac.
     func macBackground<Background: View>(@ViewBuilder _ background: () -> Background) -> some View {
         #if os(macOS)

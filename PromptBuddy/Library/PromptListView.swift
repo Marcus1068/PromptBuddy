@@ -35,6 +35,8 @@ struct PromptListView: View {
             }
         }
         .scrollContentBackground(.hidden)
+        // A new prompt is inserted empty and gets its preview line once text is typed: both change the row height.
+        .macRebuild(when: [prompts.count, prompts.count { $0.content.isEmpty }])
         .overlay {
             if prompts.isEmpty {
                 PromptListEmptyView(isSearching: !library.searchText.isEmpty || !library.searchTokens.isEmpty)
