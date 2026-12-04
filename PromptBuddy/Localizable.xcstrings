@@ -28,6 +28,46 @@
     "%lld" : {
       "shouldTranslate" : false
     },
+    "%lld Abläufe importiert." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Ablauf importiert."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Abläufe importiert."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Imported %lld sequence."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Imported %lld sequences."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld Platzhalter" : {
       "localizations" : {
         "de" : {
@@ -188,6 +228,46 @@
         }
       }
     },
+    "%lld Tags neu angelegt." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tag neu angelegt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tags neu angelegt."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Created %lld new tag."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Created %lld new tags."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld Wörter" : {
       "localizations" : {
         "de" : {
@@ -268,11 +348,87 @@
         }
       }
     },
+    "%lld doppelte Einträge übersprungen." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld doppelter Eintrag übersprungen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld doppelte Einträge übersprungen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Skipped %lld duplicate entry."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Skipped %lld duplicate entries."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld von %lld ausgefüllt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld von %2$lld ausgefüllt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld filled in"
+          }
+        }
+      }
+    },
     "%lld×" : {
       "shouldTranslate" : false
     },
     "+%lld" : {
       "shouldTranslate" : false
+    },
+    "/Pfad/zur/Datei" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/path/to/file"
+          }
+        }
+      }
+    },
+    "<Name> als Platzhalter erkennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recognize <Name> as placeholder"
+          }
+        }
+      }
     },
     "Abbrechen" : {
       "localizations" : {
@@ -330,6 +486,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Descending"
+          }
+        }
+      }
+    },
+    "Alle Einträge aus dem Backup sind schon vorhanden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything in the backup is already in your library."
           }
         }
       }
@@ -404,12 +570,92 @@
         }
       }
     },
+    "Ausgefüllten Prompt kopieren (⌘↩)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy the filled-in prompt (⌘↩)"
+          }
+        }
+      }
+    },
+    "Ausgefüllten Prompt per Mail, Nachrichten oder AirDrop teilen (⇧⌘↩)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share the filled-in prompt via Mail, Messages or AirDrop (⇧⌘↩)"
+          }
+        }
+      }
+    },
     "Automatisch" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Automatic"
+          }
+        }
+      }
+    },
+    "Backup erstellen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Backup…"
+          }
+        }
+      }
+    },
+    "Backup mit %lld Prompts gespeichert." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Backup mit %lld Prompt gespeichert."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Backup mit %lld Prompts gespeichert."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Saved backup with %lld prompt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Saved backup with %lld prompts."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Backup wiederherstellen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Backup…"
           }
         }
       }
@@ -484,12 +730,72 @@
         }
       }
     },
+    "Das Backup ist beschädigt und kann nicht gelesen werden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The backup is damaged and can’t be read."
+          }
+        }
+      }
+    },
+    "Das Backup konnte nicht erstellt werden: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The backup couldn’t be created: %@"
+          }
+        }
+      }
+    },
+    "Das Backup konnte nicht gelesen werden: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The backup couldn’t be read: %@"
+          }
+        }
+      }
+    },
+    "Das Backup stammt von einer neueren PromptBuddy-Version. Bitte aktualisiere die App." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The backup was made with a newer version of PromptBuddy. Please update the app."
+          }
+        }
+      }
+    },
     "Das Thema färbt Akzente, Fensterhintergrund und die Markdown-Hervorhebung." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The theme colors accents, the window background and Markdown highlighting."
+          }
+        }
+      }
+    },
+    "Datei oder Ordner wählen – oder aus dem Finder hierher ziehen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a file or folder – or drag one here from Finder"
+          }
+        }
+      }
+    },
+    "Datei oder Ordner wählen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose File or Folder…"
           }
         }
       }
@@ -510,6 +816,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Subtle"
+          }
+        }
+      }
+    },
+    "Die Datei ist kein PromptBuddy-Backup." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file isn’t a PromptBuddy backup."
           }
         }
       }
@@ -814,6 +1130,16 @@
         }
       }
     },
+    "Geteilt über %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shared via %@."
+          }
+        }
+      }
+    },
     "Geändert" : {
       "localizations" : {
         "en" : {
@@ -994,6 +1320,26 @@
         }
       }
     },
+    "Keine gültige Adresse" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not a valid address"
+          }
+        }
+      }
+    },
+    "Keine gültige Adresse, zum Beispiel https://example.com" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not a valid address, for example https://example.com"
+          }
+        }
+      }
+    },
     "Kopieren" : {
       "localizations" : {
         "en" : {
@@ -1050,6 +1396,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lavender"
+          }
+        }
+      }
+    },
+    "Leere Platzhalter bleiben im Text stehen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty placeholders stay in the text."
           }
         }
       }
@@ -1170,6 +1526,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sequence Name"
+          }
+        }
+      }
+    },
+    "Neben {{Name}} gilt dann auch <Name> als Platzhalter. XML-Abschnitte mit schließendem Tag wie <rules>…</rules>, HTML-Tags und Code bleiben unverändert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In addition to {{Name}}, <Name> then counts as a placeholder too. XML sections with a closing tag like <rules>…</rules>, HTML tags and code stay unchanged."
           }
         }
       }
@@ -1406,6 +1772,16 @@
     },
     "PromptBuddy" : {
       "shouldTranslate" : false
+    },
+    "PromptBuddy Backup %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PromptBuddy Backup %@"
+          }
+        }
+      }
     },
     "PromptBuddy Export" : {
       "localizations" : {
@@ -1849,6 +2225,16 @@
         }
       }
     },
+    "Werte für nächstes Mal merken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remember values for next time"
+          }
+        }
+      }
+    },
     "Wofür ist dieser Ablauf?" : {
       "localizations" : {
         "en" : {
@@ -1919,6 +2305,9 @@
         }
       }
     },
+    "https://…" : {
+      "shouldTranslate" : false
+    },
     "iCloud synchronisiert …" : {
       "localizations" : {
         "en" : {
@@ -1965,6 +2354,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "About PromptBuddy"
+          }
+        }
+      }
+    },
+    "„%@“ ist keine gültige Adresse." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” isn’t a valid address."
           }
         }
       }

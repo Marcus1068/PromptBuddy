@@ -46,6 +46,11 @@ final class SequenceRunner {
             .filter { seen.insert($0).inserted }
     }
 
+    /// The current step split into plain text and placeholders, for the preview.
+    var currentSegments: [PlaceholderSegment] {
+        currentStep.map { PlaceholderParser.segments(of: $0.content) } ?? []
+    }
+
     /// The current step's text with placeholders filled in.
     var renderedCurrentStep: String {
         currentStep.map { PlaceholderParser.fill($0.content, with: values) } ?? ""

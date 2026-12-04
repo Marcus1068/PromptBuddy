@@ -44,6 +44,19 @@ struct PromptCommands: Commands {
                 library.exportAllPrompts()
             }
             .keyboardShortcut("e", modifiers: [.command, .shift])
+
+            Divider()
+
+            Button("Backup erstellen …") {
+                openWindow(id: WindowID.main)
+                library.createBackup()
+            }
+            .keyboardShortcut("b", modifiers: [.command, .option])
+
+            Button("Backup wiederherstellen …") {
+                openWindow(id: WindowID.main)
+                library.isBackupRestorePresented = true
+            }
         }
 
         CommandMenu("Prompt") {

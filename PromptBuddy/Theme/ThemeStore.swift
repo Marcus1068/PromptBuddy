@@ -28,6 +28,12 @@ final class ThemeStore {
     var isHighlightingEnabled: Bool {
         didSet { defaults.set(isHighlightingEnabled, forKey: Keys.isHighlightingEnabled) }
     }
+    /// Whether `<Name>` counts as a placeholder. Read by `PlaceholderSettings` everywhere else.
+    var recognizesAngleBracketPlaceholders: Bool {
+        didSet {
+            defaults.set(recognizesAngleBracketPlaceholders, forKey: PlaceholderSettings.recognizesAngleBracketsKey)
+        }
+    }
 
     @ObservationIgnored private let defaults: UserDefaults
 
@@ -39,12 +45,20 @@ final class ThemeStore {
             .flatMap(BackgroundIntensity.init(rawValue:)) ?? .subtle
         usesMonospacedFont = defaults.object(forKey: Keys.usesMonospacedFont) as? Bool ?? true
         isHighlightingEnabled = defaults.object(forKey: Keys.isHighlightingEnabled) as? Bool ?? true
+        recognizesAngleBracketPlaceholders = defaults.object(
+            forKey: PlaceholderSettings.recognizesAngleBracketsKey
+        ) as? Bool ?? true
     }
 
     var palette: ThemePalette { theme.palette }
 
     var highlightStyle: HighlightStyle {
-        HighlightStyle(palette: palette, usesMonospacedFont: usesMonospacedFont, isEnabled: isHighlightingEnabled)
+        HighlightStyle(
+            palette: palette,
+            usesMonospacedFont: usesMonospacedFont,
+            isEnabled: isHighlightingEnabled,
+            recognizesAngleBracketPlaceholders: recognizesAngleBracketPlaceholders
+        )
     }
 
     /// Restores all appearance settings to their defaults.

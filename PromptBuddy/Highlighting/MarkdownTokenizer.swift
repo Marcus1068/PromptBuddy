@@ -11,18 +11,22 @@ import Foundation
 /// matter for coloring prompt text and never fails on malformed input.
 nonisolated enum MarkdownTokenizer {
     /// All tokens in `text`. Placeholders are found in both formats, Markdown syntax only for `.markdown`.
-    static func tokens(in text: String, format: PromptFormat) -> [MarkdownToken] {
+    static func tokens(
+        in text: String,
+        format: PromptFormat,
+        recognizesAngleBrackets: Bool = true
+    ) -> [MarkdownToken] {
         var tokens: [MarkdownToken] = []
         if format == .markdown {
             tokens += markdownTokens(in: text)
         }
-        tokens += placeholderTokens(in: text)
+        tokens += placeholderTokens(in: text, recognizesAngleBrackets: recognizesAngleBrackets)
         return tokens
     }
 
-    /// Tokens for every `{{placeholder}}`.
-    static func placeholderTokens(in text: String) -> [MarkdownToken] {
-        text.matches(of: PlaceholderParser.pattern).map {
+    /// Tokens for every `{{placeholder}}` and, if enabled, `<placeholder>`.
+    static func placeholderTokens(in text: String, recognizesAngleBrackets: Bool = true) -> [MarkdownToken] {
+        PlaceholderParser.matches(in: text, recognizesAngleBrackets: recognizesAngleBrackets).map {
             MarkdownToken(kind: .placeholder, range: $0.range)
         }
     }

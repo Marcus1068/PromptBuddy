@@ -45,6 +45,8 @@ final class LibraryModel {
     var showsInspector = false
     var isImporterPresented = false
     var exportRequest: ExportRequest?
+    var backupRequest: BackupRequest?
+    var isBackupRestorePresented = false
     var fillRequest: PlaceholderFillRequest?
     var runningSequence: PromptSequence?
     var promptPendingDeletion: Prompt?
@@ -167,39 +169,6 @@ final class LibraryModel {
         save()
     }
 
-    // MARK: - Copying
-
-    /// Copies a prompt. Prompts with placeholders first ask for the values.
-    func copy(_ prompt: Prompt) {
-        if prompt.placeholders.isEmpty {
-            Clipboard.copy(prompt.content)
-            prompt.markUsed()
-            save()
-        } else {
-            fillRequest = PlaceholderFillRequest(prompt: prompt)
-        }
-    }
-
-    /// Copies a prompt with its placeholders replaced and remembers the values for next time.
-    func copy(_ prompt: Prompt, filledWith values: [String: String]) {
-        Clipboard.copy(PlaceholderParser.fill(prompt.content, with: values))
-        rememberPlaceholderValues(values)
-        prompt.markUsed()
-        save()
-    }
-
-    /// The values last entered for these placeholder names.
-    func rememberedPlaceholderValues(for names: [String]) -> [String: String] {
-        let stored = defaults.dictionary(forKey: Keys.placeholderValues) as? [String: String] ?? [:]
-        return stored.filter { names.contains($0.key) }
-    }
-
-    func rememberPlaceholderValues(_ values: [String: String]) {
-        var stored = defaults.dictionary(forKey: Keys.placeholderValues) as? [String: String] ?? [:]
-        stored.merge(values.filter { !$0.value.isEmpty }) { _, new in new }
-        defaults.set(stored, forKey: Keys.placeholderValues)
-    }
-
     // MARK: - Tags
 
     func addTag(named name: String, to prompt: Prompt) {
@@ -260,6 +229,5 @@ final class LibraryModel {
     private enum Keys {
         static let sortOrder = "library.sortOrder"
         static let sortAscending = "library.sortAscending"
-        static let placeholderValues = "placeholders.lastValues"
     }
 }

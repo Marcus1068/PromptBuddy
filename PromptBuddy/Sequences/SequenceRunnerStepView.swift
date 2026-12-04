@@ -27,9 +27,7 @@ struct SequenceRunnerStepView: View {
                 }
 
                 Section("Text") {
-                    Text(runner.renderedCurrentStep)
-                        .textSelection(.enabled)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    PlaceholderPreviewText(segments: runner.currentSegments, values: runner.values)
                 }
             }
             .formStyle(.grouped)

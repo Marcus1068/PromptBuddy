@@ -25,6 +25,7 @@ struct LibraryView: View {
                 .navigationSplitViewColumnWidth(min: 280, ideal: 340)
         } detail: {
             PromptDetailView()
+                .backupPanels()
         }
         .background {
             ThemeBackground(palette: themeStore.palette, opacity: themeStore.backgroundIntensity.opacity)
@@ -61,7 +62,7 @@ struct LibraryView: View {
             library.exportRequest = nil
         }
         .sheet(item: $library.fillRequest) { request in
-            PlaceholderFillSheet(prompt: request.prompt)
+            PlaceholderFillSheet(prompt: request.prompt, action: request.action)
         }
         .sheet(item: $library.runningSequence) { sequence in
             SequenceRunnerSheet(sequence: sequence)

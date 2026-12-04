@@ -19,6 +19,18 @@ struct EditorSettingsView: View {
             }
 
             Section {
+                Toggle("<Name> als Platzhalter erkennen", isOn: $themeStore.recognizesAngleBracketPlaceholders)
+            } header: {
+                Text("Platzhalter")
+            } footer: {
+                Text("""
+                    Neben {{Name}} gilt dann auch <Name> als Platzhalter. XML-Abschnitte mit schließendem Tag \
+                    wie <rules>…</rules>, HTML-Tags und Code bleiben unverändert.
+                    """)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
                 HighlightPreviewView(style: themeStore.highlightStyle)
             } header: {
                 Text("Vorschau")

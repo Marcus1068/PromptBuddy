@@ -5,15 +5,19 @@
 
 import SwiftUI
 
-/// Text fields for a list of placeholder names.
+/// Input fields for a list of placeholder names, with earlier values as suggestions.
 struct PlaceholderFormView: View {
+    @Environment(LibraryModel.self) private var library
     let names: [String]
     @Binding var values: [String: String]
 
     var body: some View {
         ForEach(names, id: \.self) { name in
-            TextField(name, text: binding(for: name), axis: .vertical)
-                .lineLimit(1...4)
+            PlaceholderField(
+                name: name,
+                suggestions: library.placeholderHistory(for: name),
+                value: binding(for: name)
+            )
         }
     }
 

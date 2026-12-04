@@ -24,7 +24,12 @@ enum MarkdownHighlighter {
         text[text.startIndex..<text.endIndex].setAttributes(baseAttributes(for: format, style: style))
         guard style.isEnabled else { return }
 
-        for token in MarkdownTokenizer.tokens(in: string, format: format) {
+        let tokens = MarkdownTokenizer.tokens(
+            in: string,
+            format: format,
+            recognizesAngleBrackets: style.recognizesAngleBracketPlaceholders
+        )
+        for token in tokens {
             guard let range = Range<AttributedString.Index>(token.range, in: text) else { continue }
             text[range].mergeAttributes(attributes(for: token.kind, format: format, style: style))
         }
