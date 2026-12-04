@@ -22,11 +22,15 @@ final class CloudSyncMonitor {
     }
 
     private(set) var state: State
+    /// Whether the store already holds what iCloud had at launch: the first import finished, or sync isn't used or
+    /// couldn't start. Until then an empty library may just not have synced yet.
+    private(set) var hasCompletedFirstImport: Bool
     @ObservationIgnored private var observer: (any NSObjectProtocol)?
     @ObservationIgnored private let logger = Logger(subsystem: "de.marcus-deuss.PromptBuddy", category: "CloudSync")
 
     init(usesCloudKit: Bool) {
         state = usesCloudKit ? .waiting : .localOnly
+        hasCompletedFirstImport = !usesCloudKit
         guard usesCloudKit else { return }
 
         observer = NotificationCenter.default.addObserver(
@@ -69,6 +73,10 @@ final class CloudSyncMonitor {
         guard update.isFinished else {
             state = .syncing
             return
+        }
+
+        if update.kind == "Import" || (update.kind == "Setup" && !update.succeeded) {
+            hasCompletedFirstImport = true
         }
 
         if update.succeeded {

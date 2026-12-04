@@ -1,6 +1,17 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "# Code-Review\n\nDu bist ein erfahrener **{{Sprache}}**-Entwickler. Prüfe den folgenden Code auf:\n\n- Fehler und *Randfälle*\n- Lesbarkeit und Benennung\n- Performance und Sicherheit\n\n> Nenne zu jedem Punkt die Stelle im Code und einen konkreten Verbesserungsvorschlag.\n\n```\n{{Code}}\n```" : {
+      "comment" : "Sample prompt. Keep the Markdown syntax and both {{placeholders}}.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "# Code Review\n\nYou are an experienced **{{Language}}** developer. Review the following code for:\n\n- bugs and *edge cases*\n- readability and naming\n- performance and security\n\n> For each point, name the place in the code and a concrete suggestion.\n\n```\n{{Code}}\n```"
+          }
+        }
+      }
+    },
     "# Code-Review\nPrüfe den folgenden **{{Sprache}}**-Code auf:\n- Lesbarkeit und *Benennung*\n- mögliche Fehler\n> Bleib konstruktiv und nenne Beispiele.\nBeginne mit `func main()` und lies [die Richtlinien](https://swift.org)." : {
       "comment" : "Sample Markdown prompt in the editor settings. Keep the Markdown syntax and {{placeholder}}.",
       "localizations" : {
@@ -543,6 +554,17 @@
         }
       }
     },
+    "Artikel zusammenfassen" : {
+      "comment" : "Title of a sample prompt.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Summarize Article"
+          }
+        }
+      }
+    },
     "Aufsteigend" : {
       "localizations" : {
         "en" : {
@@ -723,6 +745,17 @@
         }
       }
     },
+    "Bildidee" : {
+      "comment" : "Title of a sample prompt.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image Idea"
+          }
+        }
+      }
+    },
     "Blau" : {
       "localizations" : {
         "en" : {
@@ -739,6 +772,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CloudKit is not active. Is the app signed with a team?"
+          }
+        }
+      }
+    },
+    "Code-Review" : {
+      "comment" : "Title of a sample prompt.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code Review"
           }
         }
       }
@@ -943,6 +987,17 @@
         }
       }
     },
+    "E-Mail umformulieren" : {
+      "comment" : "Title of a sample prompt.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rewrite Email"
+          }
+        }
+      }
+    },
     "Editor" : {
       "localizations" : {
         "en" : {
@@ -979,6 +1034,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Developed by"
+          }
+        }
+      }
+    },
+    "Entwicklung" : {
+      "comment" : "Tag of the sample prompt about code.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Development"
           }
         }
       }
@@ -1169,6 +1235,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Format"
+          }
+        }
+      }
+    },
+    "Formuliere die folgende E-Mail {{Tonfall}} um. Behalte alle Fakten, Termine und Namen bei und fasse dich kürzer, wo es geht.\n\n{{E-Mail}}" : {
+      "comment" : "Sample prompt. Keep both {{placeholders}}, they may be translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rewrite the following email to sound {{Tone}}. Keep all facts, dates and names, and make it shorter where you can.\n\n{{Email}}"
           }
         }
       }
@@ -1483,6 +1560,39 @@
         }
       }
     },
+    "Korrekturlesen" : {
+      "comment" : "Title of a sample prompt.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proofread"
+          }
+        }
+      }
+    },
+    "Korrigiere Rechtschreibung, Grammatik und Zeichensetzung im folgenden Text. Ändere weder Stil noch Inhalt. Liste deine Änderungen danach kurz auf.\n\nText:" : {
+      "comment" : "Sample prompt without placeholders. The user pastes their text after it.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fix spelling, grammar and punctuation in the following text. Change neither style nor content. Then briefly list your changes.\n\nText:"
+          }
+        }
+      }
+    },
+    "Kreativ" : {
+      "comment" : "Tag of the sample prompt about images.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creative"
+          }
+        }
+      }
+    },
     "Kräftig" : {
       "localizations" : {
         "en" : {
@@ -1539,6 +1649,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recent Values"
+          }
+        }
+      }
+    },
+    "Lies den Artikel unter {{Link}} und fasse ihn in {{Anzahl}} Stichpunkten zusammen.\n\nSchließe mit:\n- der **Kernaussage** in einem Satz\n- **offenen Fragen**, die der Artikel nicht beantwortet" : {
+      "comment" : "Sample prompt. Keep the Markdown and both {{placeholders}}; {{Link}} asks for a URL.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read the article at {{Link}} and summarize it in {{Number}} bullet points.\n\nFinish with:\n- the **key message** in one sentence\n- **open questions** the article doesn't answer"
           }
         }
       }
@@ -2036,6 +2157,17 @@
         }
       }
     },
+    "Recherche" : {
+      "comment" : "Tag of the sample prompt about research.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Research"
+          }
+        }
+      }
+    },
     "Reihenfolge" : {
       "localizations" : {
         "en" : {
@@ -2066,12 +2198,34 @@
         }
       }
     },
+    "Schreibe einen detaillierten Prompt für einen Bildgenerator.\n\n- **Motiv:** {{Motiv}}\n- **Stil:** {{Stil}}\n- **Stimmung:** {{Stimmung}}\n\nBeschreibe Licht, Perspektive und Farben in einem Absatz, auf Englisch." : {
+      "comment" : "Sample prompt. Keep the Markdown syntax and the three {{placeholders}}.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write a detailed prompt for an image generator.\n\n- **Subject:** {{Subject}}\n- **Style:** {{Style}}\n- **Mood:** {{Mood}}\n\nDescribe light, perspective and colors in one paragraph."
+          }
+        }
+      }
+    },
     "Schreibe {{Name}} in den Text, um beim Kopieren nach einem Wert gefragt zu werden." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Write {{Name}} in the text to be asked for a value when copying."
+          }
+        }
+      }
+    },
+    "Schreiben" : {
+      "comment" : "Tag of the sample prompts about writing.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Writing"
           }
         }
       }

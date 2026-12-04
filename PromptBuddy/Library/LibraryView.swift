@@ -33,6 +33,7 @@ struct LibraryView: View {
         .background {
             WidgetSnapshotUpdater()
             SpotlightIndexUpdater()
+            SamplePromptInstaller()
         }
         .searchable(
             text: $library.searchText,
