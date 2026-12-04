@@ -23,7 +23,7 @@ struct PromptEditorView: View {
 
             EditorSurface {
                 if isPreviewing && prompt.format == .markdown {
-                    MarkdownPreviewView(text: prompt.content)
+                    MarkdownPreviewView(text: prompt.content, searchText: library.searchText)
                 } else {
                     HighlightingTextEditor(prompt: prompt)
                 }
