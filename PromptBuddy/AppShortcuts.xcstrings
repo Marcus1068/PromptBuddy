@@ -1,0 +1,121 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "Kopiere ${prompt} mit ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Kopiere ${prompt} mit ${applicationName}",
+              "Prompt mit ${applicationName} kopieren",
+              "Prompt aus ${applicationName} kopieren"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Copy ${prompt} with ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Neuer Prompt in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Neuer Prompt in ${applicationName}",
+              "Prompt in ${applicationName} anlegen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "New prompt in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Öffne ${target} in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Öffne ${target} in ${applicationName}",
+              "Prompt in ${applicationName} öffnen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Open ${target} in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Prompt aus ${applicationName} kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Copy a prompt from ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Prompt in ${applicationName} anlegen" : {
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Create a prompt in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Prompt in ${applicationName} öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Open a prompt in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Prompt mit ${applicationName} kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Copy a prompt with ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -20,6 +20,9 @@ final class Prompt {
     var createdAt: Date = Date.now
     var updatedAt: Date = Date.now
     var lastUsedAt: Date?
+    /// An identifier that is the same on every device, for Shortcuts, Siri and Spotlight. SwiftData's own identifier
+    /// differs per device. Optional so existing prompts migrate; `LibraryModel.assignMissingIdentifiers()` fills it in.
+    var uuid: UUID?
 
     @Relationship(deleteRule: .nullify, inverse: \PromptTag.prompts)
     var tags: [PromptTag]? = []
@@ -32,6 +35,7 @@ final class Prompt {
         self.title = title
         self.content = content
         self.formatRawValue = format.rawValue
+        self.uuid = UUID()
         self.createdAt = .now
         self.updatedAt = .now
     }

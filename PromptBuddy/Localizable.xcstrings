@@ -15,6 +15,19 @@
     "#%@" : {
       "shouldTranslate" : false
     },
+    "${prompt} kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy ${prompt}"
+          }
+        }
+      }
+    },
+    "%@" : {
+      "shouldTranslate" : false
+    },
     "%@ – Kopie" : {
       "localizations" : {
         "en" : {
@@ -840,6 +853,26 @@
         }
       }
     },
+    "Der Prompt wurde nicht gefunden. Vielleicht wurde er gelöscht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The prompt wasn’t found. It may have been deleted."
+          }
+        }
+      }
+    },
+    "Der Text ist leer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The text is empty."
+          }
+        }
+      }
+    },
     "Dezent" : {
       "localizations" : {
         "en" : {
@@ -1100,6 +1133,16 @@
         }
       }
     },
+    "Findet Prompts, deren Titel, Text oder Tags den Suchbegriff enthalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finds prompts whose title, text or tags contain the search term."
+          }
+        }
+      }
+    },
     "Flieder und Rosa" : {
       "localizations" : {
         "en" : {
@@ -1136,6 +1179,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add prompts in the order you want to use them. Drag and drop to change the order."
+          }
+        }
+      }
+    },
+    "Fülle die Platzhalter von „%@“ aus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill in the placeholders of “%@”."
           }
         }
       }
@@ -1186,6 +1239,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modified %@"
+          }
+        }
+      }
+    },
+    "Gibt den Text eines Prompts an die nächste Aktion weiter. Platzhalter bleiben im Text stehen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passes a prompt’s text to the next action. Placeholders stay in the text."
           }
         }
       }
@@ -1410,6 +1473,16 @@
         }
       }
     },
+    "Kopiert einen Prompt in die Zwischenablage. Hat er Platzhalter, öffnet sich PromptBuddy zum Ausfüllen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copies a prompt to the clipboard. If it has placeholders, PromptBuddy opens so you can fill them in."
+          }
+        }
+      }
+    },
     "Kräftig" : {
       "localizations" : {
         "en" : {
@@ -1446,6 +1519,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Create a new prompt with ⌘N, paste text from the clipboard with ⇧⌘V, or drag .md and .txt files here."
+          }
+        }
+      }
+    },
+    "Legt aus einem Text einen neuen Prompt an. Ohne Titel wird die erste Zeile zum Titel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creates a new prompt from text. Without a title, the first line becomes the title."
           }
         }
       }
@@ -1660,6 +1743,16 @@
         }
       }
     },
+    "Neuer Prompt aus Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Prompt from Text"
+          }
+        }
+      }
+    },
     "Neuer Prompt aus Zwischenablage" : {
       "localizations" : {
         "en" : {
@@ -1800,6 +1893,16 @@
         }
       }
     },
+    "Prompt aus ${text} anlegen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create prompt from ${text}"
+          }
+        }
+      }
+    },
     "Prompt kopieren" : {
       "localizations" : {
         "en" : {
@@ -1840,12 +1943,32 @@
         }
       }
     },
+    "Prompt öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Prompt"
+          }
+        }
+      }
+    },
     "Prompt-ID" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prompt ID"
+          }
+        }
+      }
+    },
+    "Prompt-Text holen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Prompt Text"
           }
         }
       }
@@ -1889,6 +2012,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search Prompts"
+          }
+        }
+      }
+    },
+    "Prompts mit ${searchText} suchen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search prompts for ${searchText}"
           }
         }
       }
@@ -2039,6 +2172,16 @@
         }
       }
     },
+    "Suchbegriff" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Term"
+          }
+        }
+      }
+    },
     "Syntax hervorheben" : {
       "localizations" : {
         "en" : {
@@ -2135,6 +2278,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text"
+          }
+        }
+      }
+    },
+    "Text von ${prompt} holen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get text of ${prompt}"
           }
         }
       }
@@ -2355,6 +2508,16 @@
         }
       }
     },
+    "Zeigt einen Prompt in PromptBuddy an." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows a prompt in PromptBuddy."
+          }
+        }
+      }
+    },
     "Zu Ablauf hinzufügen" : {
       "localizations" : {
         "en" : {
@@ -2458,6 +2621,26 @@
         }
       }
     },
+    "„%@“ hat Platzhalter. Öffne PromptBuddy, um sie auszufüllen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” has placeholders. Open PromptBuddy to fill them in."
+          }
+        }
+      }
+    },
+    "„%@“ ist in der Zwischenablage." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is on the clipboard."
+          }
+        }
+      }
+    },
     "„%@“ ist keine gültige Adresse." : {
       "localizations" : {
         "en" : {
@@ -2474,6 +2657,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@” will be deleted on all your devices and removed from all sequences."
+          }
+        }
+      }
+    },
+    "„%@“ wurde angelegt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” was created."
           }
         }
       }

@@ -3,6 +3,7 @@
 //  PromptBuddyiOS
 //
 
+import AppIntents
 import SwiftData
 import SwiftUI
 
@@ -18,7 +19,11 @@ struct PromptBuddyiOSApp: App {
     init() {
         let (container, usesCloudKit) = PersistenceController.makeContainer()
         modelContainer = container
-        _library = State(initialValue: LibraryModel(modelContext: container.mainContext))
+        let library = LibraryModel(modelContext: container.mainContext)
+        library.assignMissingIdentifiers()
+        // Shortcuts, Siri and Spotlight can launch the app without any window; register before anything else.
+        AppDependencyManager.shared.add(dependency: library)
+        _library = State(initialValue: library)
         _syncMonitor = State(initialValue: CloudSyncMonitor(usesCloudKit: usesCloudKit))
     }
 
