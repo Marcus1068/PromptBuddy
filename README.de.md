@@ -219,6 +219,8 @@ Ohne Team-Signierung läuft die App trotzdem, speichert dann aber nur lokal. Das
 
 Vor einer Verteilung per TestFlight oder App Store muss das CloudKit-Schema einmal in der [CloudKit Console](https://icloud.developer.apple.com) mit *Deploy Schema Changes* nach Production übertragen werden.
 
+Das Datenmodell ist versioniert (`PromptBuddy/Models/SchemaV1.swift`, `PromptBuddyMigrationPlan.swift`). Weil der Speicher mit CloudKit synchronisiert, darf eine neue Version nur etwas hinzufügen: neue optionale Eigenschaften, Eigenschaften mit Standardwert oder neue Modelle mit optionalen Beziehungen. Eine Eigenschaft umzubenennen oder zu entfernen bricht den Sync mit Geräten, auf denen noch eine ältere Version läuft. Nach dem Ausliefern einer neuen Version muss das CloudKit-Schema erneut nach Production übertragen werden.
+
 Den Start bei der Anmeldung prüft man am besten mit einer App in `/Applications`. Ein Build aus DerivedData meldet einen Pfad an, der sich mit jedem Build ändert.
 
 ## Projektstruktur

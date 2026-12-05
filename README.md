@@ -219,6 +219,8 @@ Without team signing, the app still runs but stores data locally only. The iClou
 
 Before distributing through TestFlight or the App Store, deploy the CloudKit schema to Production once in the [CloudKit Console](https://icloud.developer.apple.com) with *Deploy Schema Changes*.
 
+The data model is versioned (`PromptBuddy/Models/SchemaV1.swift`, `PromptBuddyMigrationPlan.swift`). Because the store syncs with CloudKit, a new version may only add: new optional properties, properties with a default value, or new models with optional relationships. Renaming or removing a property breaks syncing with devices that still run an older version. After shipping a new version, deploy the CloudKit schema to Production again.
+
 Launch at login is best tested with the app in `/Applications`. A build from DerivedData registers a path that changes with every build.
 
 ## Project Structure

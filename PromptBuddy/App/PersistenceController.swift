@@ -28,12 +28,8 @@ import SwiftData
 enum PersistenceController {
     static let cloudKitContainerIdentifier = "iCloud.de.marcus-deuss.PromptBuddy"
 
-    static let schema = Schema([
-        Prompt.self,
-        PromptTag.self,
-        PromptSequence.self,
-        SequenceStep.self
-    ])
+    /// The current version of the data model. `PromptBuddyMigrationPlan` lists all versions.
+    static let schema = Schema(versionedSchema: SchemaV1.self)
 
     private static let logger = Logger(subsystem: "de.marcus-deuss.PromptBuddy", category: "Persistence")
 
@@ -51,7 +47,7 @@ enum PersistenceController {
                 cloudKitDatabase: .private(cloudKitContainerIdentifier)
             )
             do {
-                return (try ModelContainer(for: schema, configurations: cloudConfiguration), true)
+                return (try makeContainer(configuration: cloudConfiguration), true)
             } catch {
                 logger.error(
                     "CloudKit container failed, using local store: \(error.localizedDescription, privacy: .public)"
@@ -63,7 +59,7 @@ enum PersistenceController {
 
         let localConfiguration = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
         do {
-            return (try ModelContainer(for: schema, configurations: localConfiguration), false)
+            return (try makeContainer(configuration: localConfiguration), false)
         } catch {
             fatalError("Could not create ModelContainer: \(error)")
         }
@@ -92,11 +88,16 @@ enum PersistenceController {
         #endif
     }
 
+    /// A container for the current schema that migrates older stores with `PromptBuddyMigrationPlan`.
+    static func makeContainer(configuration: ModelConfiguration) throws -> ModelContainer {
+        try ModelContainer(for: schema, migrationPlan: PromptBuddyMigrationPlan.self, configurations: configuration)
+    }
+
     /// An in-memory container without CloudKit, for tests and previews.
     static func makeInMemoryContainer() -> ModelContainer {
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         do {
-            return try ModelContainer(for: schema, configurations: configuration)
+            return try makeContainer(configuration: configuration)
         } catch {
             fatalError("Could not create in-memory ModelContainer: \(error)")
         }
