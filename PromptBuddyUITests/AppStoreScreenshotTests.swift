@@ -51,13 +51,6 @@ final class AppStoreScreenshotTests: XCTestCase {
                 // The app opens its sheets after a short delay.
                 Thread.sleep(forTimeInterval: 2.5)
 
-                if scene == "history" {
-                    let row = app.sheets.firstMatch.descendants(matching: .cell).firstMatch
-                    if row.waitForExistence(timeout: 5) {
-                        row.click()
-                        Thread.sleep(forTimeInterval: 1.5)
-                    }
-                }
                 // Move the pointer out of the way so it hovers nothing.
                 window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0))
                     .withOffset(CGVector(dx: 0, dy: -200))

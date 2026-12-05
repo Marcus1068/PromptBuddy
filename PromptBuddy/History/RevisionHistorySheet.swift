@@ -26,9 +26,10 @@ import SwiftUI
 struct RevisionHistorySheet: View {
     @Environment(\.dismiss) private var dismiss
     let prompt: Prompt
+    @State private var path: [PromptRevision] = []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             let revisions = prompt.sortedRevisions
             List(revisions) { revision in
                 NavigationLink(value: revision) {
@@ -64,6 +65,14 @@ struct RevisionHistorySheet: View {
         }
         #if os(macOS)
         .frame(minWidth: 560, minHeight: 460)
+        #endif
+        #if DEBUG
+        .task {
+            // App Store screenshots show the comparison with the newest earlier version.
+            if ScreenshotMode.scene == .history, path.isEmpty, let newest = prompt.sortedRevisions.first {
+                path = [newest]
+            }
+        }
         #endif
     }
 }

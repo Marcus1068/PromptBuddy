@@ -27,6 +27,9 @@ import SwiftUI
 struct ScreenshotDirector: View {
     let scene: ScreenshotScene
     @Environment(LibraryModel.self) private var library
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
 
     var body: some View {
         Color.clear
@@ -35,6 +38,15 @@ struct ScreenshotDirector: View {
                 try? await Task.sleep(for: .milliseconds(600))
                 apply()
             }
+    }
+
+    /// Whether only one column fits, as on iPhone.
+    private var isCompact: Bool {
+        #if os(iOS)
+        horizontalSizeClass == .compact
+        #else
+        false
+        #endif
     }
 
     private func apply() {
@@ -47,6 +59,8 @@ struct ScreenshotDirector: View {
 
         switch scene {
         case .library:
+            // On iPhone the list is the library; selecting a prompt would cover it with the editor.
+            guard !isCompact else { return }
             library.selectedPrompt = prompt(content.featuredTitle)
             library.showsInspector = true
         case .fill:
@@ -63,6 +77,7 @@ struct ScreenshotDirector: View {
             library.historyPrompt = prompt(content.historyTitle)
         case .search:
             library.searchText = content.searchText
+            guard !isCompact else { return }
             library.selectedPrompt = prompt(content.sequenceSteps.last ?? "")
         }
     }

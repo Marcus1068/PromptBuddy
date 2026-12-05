@@ -29,20 +29,27 @@ struct PromptBuddyiOSApp: App {
     private let modelContainer: ModelContainer
     @State private var library: LibraryModel
     @State private var syncMonitor: CloudSyncMonitor
-    @State private var themeStore = ThemeStore()
+    @State private var themeStore: ThemeStore
     @State private var appState = AppPresentationState()
 
     init() {
         let (container, usesCloudKit) = PersistenceController.makeContainer()
         modelContainer = container
-        let library = LibraryModel(modelContext: container.mainContext)
+        // Screenshots run with their own, fresh settings so they never change the user's.
+        let defaults = ScreenshotMode.isActive ? ScreenshotMode.makeDefaults() : .standard
+        _themeStore = State(initialValue: ThemeStore(defaults: defaults))
+        let library = LibraryModel(modelContext: container.mainContext, defaults: defaults)
         library.assignMissingIdentifiers()
         // Shortcuts, Siri and Spotlight can launch the app without any window; register before anything else.
         AppDependencyManager.shared.add(dependency: library)
         PromptLinkRouter.handler = { link in library.open(link) }
         PromptLinkRouter.newPromptHandler = { library.startNewPrompt() }
         _library = State(initialValue: library)
-        _syncMonitor = State(initialValue: CloudSyncMonitor(usesCloudKit: usesCloudKit))
+        let syncMonitor = CloudSyncMonitor(usesCloudKit: usesCloudKit)
+        #if DEBUG
+        if ScreenshotMode.isActive { syncMonitor.showSyncedForScreenshots() }
+        #endif
+        _syncMonitor = State(initialValue: syncMonitor)
     }
 
     var body: some Scene {
