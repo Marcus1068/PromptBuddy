@@ -281,6 +281,10 @@ Der Code wird mit [SwiftLint](https://github.com/realm/SwiftLint) geprüft:
 swiftlint
 ```
 
+## Datenschutz
+
+PromptBuddy erhebt keine Daten: keine Analyse, kein Tracking, keine Werbung. Deine Prompts bleiben auf deinen Geräten und in deinem eigenen iCloud-Account. Einzelheiten stehen in der [Datenschutzerklärung](PRIVACY.de.md).
+
 ## Lizenz
 
 Copyright © 2026 Marcus Deuß

@@ -281,6 +281,10 @@ The code is checked with [SwiftLint](https://github.com/realm/SwiftLint):
 swiftlint
 ```
 
+## Privacy
+
+PromptBuddy collects no data: no analytics, no tracking, no advertising. Your prompts stay on your devices and in your own iCloud account. Details are in the [privacy policy](PRIVACY.md).
+
 ## License
 
 Copyright © 2026 Marcus Deuß
