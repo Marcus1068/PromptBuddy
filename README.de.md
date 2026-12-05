@@ -283,7 +283,7 @@ swiftlint
 
 ## Datenschutz
 
-PromptBuddy erhebt keine Daten: keine Analyse, kein Tracking, keine Werbung. Deine Prompts bleiben auf deinen Geräten und in deinem eigenen iCloud-Account. Einzelheiten stehen in der [Datenschutzerklärung](PRIVACY.de.md).
+PromptBuddy erhebt keine Daten: keine Analyse, kein Tracking, keine Werbung. Deine Prompts bleiben auf deinen Geräten und in deinem eigenen iCloud-Account. Einzelheiten stehen in der [Datenschutzerklärung](PRIVACY.de.md). Hilfe gibt es auf der [Support-Seite](SUPPORT.de.md).
 
 ## Lizenz
 

@@ -283,7 +283,7 @@ swiftlint
 
 ## Privacy
 
-PromptBuddy collects no data: no analytics, no tracking, no advertising. Your prompts stay on your devices and in your own iCloud account. Details are in the [privacy policy](PRIVACY.md).
+PromptBuddy collects no data: no analytics, no tracking, no advertising. Your prompts stay on your devices and in your own iCloud account. Details are in the [privacy policy](PRIVACY.md). For help, see the [support page](SUPPORT.md).
 
 ## License
 
