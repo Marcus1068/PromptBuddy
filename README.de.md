@@ -28,7 +28,7 @@ Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26 u
 - **Listenzeilen** zeigen Titel, eine Vorschau des Textes ohne Markdown-Zeichen, bis zu drei Tags und das Änderungsdatum.
 - **Markdown und Text:** Jeder Prompt ist entweder Markdown oder reiner Text. Markdown wird beim Tippen eingefärbt (Überschriften, Hervorhebungen, Code, Listen, Zitate, Links, Platzhalter). Die Vorschau zeigt den Prompt formatiert.
 - **Titelvorschlag:** Bleibt der Titel leer, nimmt die App die erste Zeile des Textes ohne Markdown-Zeichen.
-- **Statusleiste** unter dem Editor mit Wörtern, Zeichen und Änderungsdatum.
+- **Statusleiste** unter dem Editor mit Wörtern, Zeichen, geschätzten Token und Änderungsdatum. Das Ausfüll-Fenster zeigt die Schätzung für den fertigen Text. Jedes KI-Modell zählt Token etwas anders, die Zahl ist also ein Anhaltspunkt für lange Prompts, keine genaue Zählung.
 - **Informationen** (⌥⌘I): Erstellt, Geändert, wie oft und wann zuletzt verwendet, welche Platzhalter der Prompt hat und in welchen Abläufen er an welcher Stelle steht. Auf dem Mac und iPad als Spalte neben dem Editor, auf dem iPhone als Blatt.
 - **Auswahl merken:** Der zuletzt gewählte Prompt ist nach einem Neustart und beim Wechsel in der Seitenleiste wieder ausgewählt.
 
@@ -254,7 +254,7 @@ Der Ordner `PromptBuddy` enthält den gemeinsamen Code beider Apps, nach Funktio
 
 ## Tests
 
-Die Kernlogik ist mit Swift Testing abgedeckt: Platzhalter, Markdown-Tokenizer und Vorschautext, Suchmarkierung, Farbthemen, Tags, Filtern und Sortieren, Dateiformat, Abläufe, Drag & Drop, Druck-Layout und Seitenumbruch, Kurzbefehle, Links, Widgets, Menüleisten-Einstellungen sowie Backup und ZIP-Archiv. Ausführen in Xcode mit ⌘U oder im Terminal:
+Die Kernlogik ist mit Swift Testing abgedeckt: Platzhalter, Markdown-Tokenizer und Vorschautext, Suchmarkierung, Token-Schätzung, Farbthemen, Tags, Filtern und Sortieren, Dateiformat, Abläufe, Drag & Drop, Druck-Layout und Seitenumbruch, Kurzbefehle, Links, Widgets, Menüleisten-Einstellungen sowie Backup und ZIP-Archiv. Ausführen in Xcode mit ⌘U oder im Terminal:
 
 ```bash
 xcodebuild test -project PromptBuddy.xcodeproj -scheme PromptBuddy -destination 'platform=macOS' -only-testing:PromptBuddyTests

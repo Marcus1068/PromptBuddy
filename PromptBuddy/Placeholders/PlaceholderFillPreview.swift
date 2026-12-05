@@ -28,9 +28,14 @@ struct PlaceholderFillPreview: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading) {
-                Text("Vorschau")
-                    .font(.headline)
-                    .foregroundStyle(.secondary)
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Vorschau")
+                        .font(.headline)
+                    Spacer()
+                    TokenEstimateText(text: model.filledText)
+                        .font(.caption)
+                }
+                .foregroundStyle(.secondary)
                 PlaceholderPreviewText(segments: model.segments, values: model.values)
             }
             .padding()

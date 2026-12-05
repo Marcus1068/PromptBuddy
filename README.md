@@ -28,7 +28,7 @@ Built with SwiftUI, SwiftData and CloudKit in the Liquid Glass design of macOS 2
 - **List rows** show the title, a preview of the text without Markdown characters, up to three tags and the date of the last change.
 - **Markdown and plain text:** Each prompt is either Markdown or plain text. Markdown is highlighted as you type (headings, emphasis, code, lists, quotes, links, placeholders). The preview shows the prompt formatted.
 - **Suggested title:** If the title is left empty, the app uses the first line of the text without Markdown characters.
-- **Status bar** below the editor with words, characters and the date of the last change.
+- **Status bar** below the editor with words, characters, an estimated token count and the date of the last change. The fill-in window shows the estimate for the finished text. Every AI model counts tokens a little differently, so it is a guide for long prompts, not an exact count.
 - **Info** (⌥⌘I): created, modified, how often and when last used, which placeholders the prompt has, and in which sequences it appears at which step. A column next to the editor on Mac and iPad, a sheet on iPhone.
 - **Remembered selection:** The last selected prompt is selected again after a relaunch and when switching sections in the sidebar.
 
@@ -254,7 +254,7 @@ The `PromptBuddy` folder holds the code shared by both apps, organized by featur
 
 ## Tests
 
-The core logic is covered with Swift Testing: placeholders, Markdown tokenizer and preview text, search marking, themes, tags, filtering and sorting, file format, sequences, drag and drop, print layout and pagination, Shortcuts, links, widgets, menu bar settings, and backup and ZIP archive. Run them in Xcode with ⌘U or in Terminal:
+The core logic is covered with Swift Testing: placeholders, Markdown tokenizer and preview text, search marking, token estimate, themes, tags, filtering and sorting, file format, sequences, drag and drop, print layout and pagination, Shortcuts, links, widgets, menu bar settings, and backup and ZIP archive. Run them in Xcode with ⌘U or in Terminal:
 
 ```bash
 xcodebuild test -project PromptBuddy.xcodeproj -scheme PromptBuddy -destination 'platform=macOS' -only-testing:PromptBuddyTests
