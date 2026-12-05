@@ -49,7 +49,7 @@ struct SequenceStepRow: View {
     let container = PreviewSampleData.makeContainer()
     let sequences = (try? container.mainContext.fetch(FetchDescriptor<PromptSequence>())) ?? []
     VStack(alignment: .leading) {
-        ForEach(sequences.first?.orderedSteps ?? []) { step in
+        ForEach(sequences.first?.orderedSteps ?? [], id: \.persistentModelID) { step in
             SequenceStepRow(step: step, number: step.position + 1)
         }
     }
