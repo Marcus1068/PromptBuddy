@@ -46,9 +46,17 @@ struct LibraryView: View {
             PromptDetailView()
         }
         .background {
-            WidgetSnapshotUpdater()
-            SpotlightIndexUpdater()
-            SamplePromptInstaller()
+            if ScreenshotMode.isActive {
+                #if DEBUG
+                if let scene = ScreenshotMode.scene {
+                    ScreenshotDirector(scene: scene)
+                }
+                #endif
+            } else {
+                WidgetSnapshotUpdater()
+                SpotlightIndexUpdater()
+                SamplePromptInstaller()
+            }
             // Not on a column: on iPhone only the column on screen exists, and backups start from the sidebar there.
             Color.clear
                 .backupPanels()
@@ -124,13 +132,13 @@ struct LibraryView: View {
         .task {
             library.purgeExpiredTrash()
             library.mergeDuplicateTags()
-            library.applyWidgetUsage()
+            if !ScreenshotMode.isActive { library.applyWidgetUsage() }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 library.purgeExpiredTrash()
                 library.mergeDuplicateTags()
-                library.applyWidgetUsage()
+                if !ScreenshotMode.isActive { library.applyWidgetUsage() }
             }
         }
         .onOpenURL { url in

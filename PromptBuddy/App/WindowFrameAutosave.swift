@@ -52,6 +52,12 @@ struct WindowFrameAutosave: NSViewRepresentable {
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
             guard let window, window.frameAutosaveName != name else { return }
+            if ScreenshotMode.isActive {
+                // A fixed size for App Store screenshots, without touching the remembered frame.
+                window.setContentSize(ScreenshotMode.windowSize)
+                window.center()
+                return
+            }
             // Restore first: setting the autosave name would otherwise save the default frame.
             window.setFrameUsingName(name)
             window.setFrameAutosaveName(name)

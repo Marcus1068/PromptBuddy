@@ -63,6 +63,14 @@ final class CloudSyncMonitor {
         }
     }
 
+    #if DEBUG
+    /// Shows iCloud as just synced, for App Store screenshots that run without iCloud.
+    func showSyncedForScreenshots() {
+        state = .synced(.now)
+        hasCompletedFirstImport = true
+    }
+    #endif
+
     /// The parts of a sync event the monitor needs, copied out of the non-sendable event object.
     private struct EventUpdate: Sendable {
         let kind: String

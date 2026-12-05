@@ -40,6 +40,11 @@ enum PersistenceController {
         if isRunningTests {
             return (makeInMemoryContainer(), false)
         }
+        #if DEBUG
+        if ScreenshotMode.isActive {
+            return (MainActor.assumeIsolated { ScreenshotLibrary.makeContainer() }, false)
+        }
+        #endif
 
         if hasCloudKitEntitlement {
             let cloudConfiguration = ModelConfiguration(
