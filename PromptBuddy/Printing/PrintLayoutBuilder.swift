@@ -34,23 +34,11 @@ enum PrintLayoutBuilder {
         }
     }
 
-    /// The details printed below a prompt's title: tags, format and date of the last change.
-    static func details(of prompt: PrintablePrompt) -> String {
-        var parts: [String] = []
-        if !prompt.tagNames.isEmpty {
-            parts.append(prompt.tagNames.joined(separator: ", "))
-        }
-        parts.append(prompt.format.displayName)
-        let date = prompt.updatedAt.formatted(date: .long, time: .omitted)
-        parts.append(String(localized: "Geändert am \(date)"))
-        return parts.joined(separator: " · ")
-    }
-
     private static func promptPrintout(_ prompt: PrintablePrompt, options: PrintLayoutOptions) -> NSAttributedString {
         let result = NSMutableAttributedString()
         result.append(title(prompt.title))
         if options.includesDetails {
-            result.append(detailLine(details(of: prompt)))
+            result.append(detailLine(prompt.details))
         }
         result.append(PrintStyle.rule())
         result.append(PrintContentRenderer.render(prompt.content, format: prompt.format, options: options))
@@ -117,7 +105,7 @@ enum PrintLayoutBuilder {
             return result
         }
         if options.includesDetails {
-            result.append(detailLine(details(of: prompt)))
+            result.append(detailLine(prompt.details))
         }
         result.append(PrintContentRenderer.render(prompt.content, format: prompt.format, options: options))
         return result

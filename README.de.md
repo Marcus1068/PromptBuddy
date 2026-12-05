@@ -112,7 +112,7 @@ Siri versteht zum Beispiel „Kopiere Code-Review mit PromptBuddy“ oder „Neu
 
 Das Kontextmenü eines Ablaufs in der Seitenleiste bietet *Ablauf exportieren …* und *Teilen …*. Beides erzeugt eine ZIP-Datei mit dem Ablauf und nur den Prompts und Tags, die er verwendet, etwa um ihn per AirDrop oder Mail an Kolleg:innen zu schicken. Empfänger importieren sie mit *Importieren …* oder indem sie die Datei auf die Prompt-Liste ziehen. Vorhandene Prompts werden wiederverwendet statt verdoppelt.
 
-### Drucken (Mac)
+### Drucken
 
 *Ablage → Prompt drucken …* (⌘P) druckt den Prompt im Editor. Ist links ein Ablauf gewählt, heißt der Befehl *Ablauf drucken …* und druckt den ganzen Ablauf mit allen Schritten. Beides gibt es auch im Kontextmenü von Prompt und Ablauf.
 
@@ -121,6 +121,7 @@ Das Kontextmenü eines Ablaufs in der Seitenleiste bietet *Ablauf exportieren �
 - Ein Ablauf beginnt mit Name und Notizen. Danach folgt jeder Schritt mit eigener Überschrift, seiner Notiz und dem Prompt.
 - Im Bereich **PromptBuddy** des Druckfensters lässt sich wählen, ob Tags, Format und Änderungsdatum mitgedruckt werden, ob Platzhalter fett auf hellem Grund hervorgehoben werden und ob jeder Schritt eines Ablaufs auf einer neuen Seite beginnt. Die Vorschau zeigt Änderungen sofort, die Wahl bleibt für das nächste Mal.
 - Gedruckt wird immer dunkel auf weiß, unabhängig von Farbthema und Dunkelmodus. Unten auf jeder Seite stehen Titel und Seitenzahl, solange „Kopf- und Fußzeilen“ im Druckfenster eingeschaltet ist.
+- **iPhone und iPad:** *Drucken …* im Kontextmenü von Prompt oder Ablauf, auf dem iPad mit Tastatur auch ⌘P, öffnet den Druckdialog des Systems mit Seitenvorschau. Von dort wird gedruckt oder als PDF in Dateien gesichert. Der Text wird genauso gesetzt. Die Optionen stehen in den Einstellungen unter *Drucken*.
 - *Ablage → Seite einrichten …* (⇧⌘P) legt Papierformat und Ausrichtung fest.
 
 ### Darstellung
@@ -145,7 +146,7 @@ Die iOS-App hat dieselben Funktionen und denselben Datenbestand wie die Mac-App.
 - Die Tastatur lässt sich mit „Fertig“ über der Tastatur oder durch Wischen nach unten ausblenden.
 - Teilen nutzt das iOS-Teilen-Menü. Im Ausfüll-Fenster stehen Liste und Vorschau auf dem iPhone untereinander, zuletzt benutzte Werte gibt es über das Uhr-Symbol.
 - Bei Platzhaltern wie `<Pfad>` übernimmt die Dateiauswahl den Dateinamen, weil iOS keine festen Pfade kennt.
-- Menüleiste, Anmeldestart, Drucken und Fenster-Positionen gibt es nur auf dem Mac.
+- Menüleiste, Anmeldestart, „Seite einrichten“ und Fenster-Positionen gibt es nur auf dem Mac.
 
 ## Tastenkürzel
 
@@ -159,7 +160,7 @@ Die iOS-App hat dieselben Funktionen und denselben Datenbestand wie die Mac-App.
 | ⇧⌘I | Importieren |
 | ⇧⌘E | Alle Prompts exportieren |
 | ⌥⌘B | Backup erstellen |
-| ⌘P | Prompt oder Ablauf drucken (Mac) |
+| ⌘P | Prompt oder Ablauf drucken |
 | ⇧⌘P | Seite einrichten (Mac) |
 | ⌥⌘I | Informationen ein-/ausblenden |
 | ⌘, | Einstellungen |
@@ -232,7 +233,7 @@ Den Start bei der Anmeldung prüft man am besten mit einer App in `/Applications
 
 ## Projektstruktur
 
-Der Ordner `PromptBuddy` enthält den gemeinsamen Code beider Apps, nach Funktionen gegliedert. Was nur auf dem Mac gebraucht wird (Menüleiste, Drucken, Einstellungsfenster, Fenster-Positionen, macOS-Teilen-Menü), ist vom iOS-Target ausgenommen oder steht hinter `#if os(macOS)`. Kleine Unterschiede regeln die Helfer in `Utilities/View+Platform.swift`.
+Der Ordner `PromptBuddy` enthält den gemeinsamen Code beider Apps, nach Funktionen gegliedert. Was nur auf dem Mac gebraucht wird (Menüleiste, Druckfenster, Einstellungsfenster, Fenster-Positionen, macOS-Teilen-Menü), ist vom iOS-Target ausgenommen oder steht hinter `#if os(macOS)`. Kleine Unterschiede regeln die Helfer in `Utilities/View+Platform.swift`.
 
 | Ordner | Inhalt |
 |---|---|
@@ -250,7 +251,7 @@ Der Ordner `PromptBuddy` enthält den gemeinsamen Code beider Apps, nach Funktio
 | `PromptBuddy/MenuBar` | Menüleisten-Fenster, Menüleisten-App und Start bei der Anmeldung (nur Mac) |
 | `PromptBuddy/ImportExport` | Lesen und Schreiben von Prompt-Dateien |
 | `PromptBuddy/Backup` | Backup als ZIP-Datei erstellen und wiederherstellen |
-| `PromptBuddy/Printing` | Drucken von Prompts und Abläufen: Satz des Textes, Seitenumbruch, Druckoptionen (Ausgabe nur Mac) |
+| `PromptBuddy/Printing` | Drucken von Prompts und Abläufen: Satz des Textes auf dem Mac und als HTML für iPhone und iPad, Seitenumbruch, Druckoptionen |
 | `PromptBuddy/Theme` | Farbthemen, Fensterhintergrund und gespeicherte Darstellungseinstellungen |
 | `PromptBuddy/Settings` | Einstellungsfenster: Allgemein, Darstellung, Editor |
 | `PromptBuddy/About` | Fenster *Über PromptBuddy* |
@@ -261,7 +262,7 @@ Der Ordner `PromptBuddy` enthält den gemeinsamen Code beider Apps, nach Funktio
 
 ## Tests
 
-Die Kernlogik ist mit Swift Testing abgedeckt: Platzhalter, Markdown-Tokenizer und Vorschautext, Suchmarkierung, Token-Schätzung, Farbthemen, Tags, Filtern und Sortieren, Dateiformat, Abläufe, Drag & Drop, Druck-Layout und Seitenumbruch, Kurzbefehle, Links, Widgets, Menüleisten-Einstellungen sowie Backup und ZIP-Archiv. Ausführen in Xcode mit ⌘U oder im Terminal:
+Die Kernlogik ist mit Swift Testing abgedeckt: Platzhalter, Markdown-Tokenizer und Vorschautext, Suchmarkierung, Token-Schätzung, Farbthemen, Tags, Filtern und Sortieren, Dateiformat, Abläufe, Drag & Drop, Druck-Layout, Seitenumbruch und HTML-Ausdruck, Kurzbefehle, Links, Widgets, Menüleisten-Einstellungen sowie Backup und ZIP-Archiv. Ausführen in Xcode mit ⌘U oder im Terminal:
 
 ```bash
 xcodebuild test -project PromptBuddy.xcodeproj -scheme PromptBuddy -destination 'platform=macOS' -only-testing:PromptBuddyTests

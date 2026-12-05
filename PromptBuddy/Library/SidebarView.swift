@@ -79,11 +79,9 @@ struct SidebarView: View {
                             }
                             .disabled((sequence.steps ?? []).isEmpty)
                             SequenceShareLink(sequence: sequence)
-                            #if os(macOS)
                             Button("Ablauf drucken …", systemImage: "printer") {
                                 PrintController.printDocument(PrintDocument(sequence: sequence))
                             }
-                            #endif
                             Divider()
                             Button("Ablauf löschen …", systemImage: "trash", role: .destructive) {
                                 sequencePendingDeletion = sequence

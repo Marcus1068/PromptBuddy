@@ -34,6 +34,9 @@ struct SettingsSheet: View {
                 Tab("Editor", systemImage: "character.cursor.ibeam") {
                     EditorSettingsView()
                 }
+                Tab("Drucken", systemImage: "printer") {
+                    PrintSettingsView()
+                }
             }
             .navigationTitle("Einstellungen")
             .navigationBarTitleDisplayMode(.inline)

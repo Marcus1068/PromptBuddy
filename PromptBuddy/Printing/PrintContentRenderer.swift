@@ -43,7 +43,7 @@ enum PrintContentRenderer {
             }
 
             let indented = line.drop { $0 == " " || $0 == "\t" }
-            if indented.hasPrefix("```") || indented.hasPrefix("~~~") {
+            if PrintMarkdownPatterns.isCodeFence(indented) {
                 codeBox = codeBox == nil ? PrintStyle.codeBox() : nil
                 continue
             }
@@ -64,10 +64,10 @@ enum PrintContentRenderer {
         indented: Substring,
         inline: PrintInlineRenderer
     ) -> NSAttributedString {
-        if line.wholeMatch(of: horizontalRulePattern) != nil {
+        if line.wholeMatch(of: PrintMarkdownPatterns.horizontalRule) != nil {
             return PrintStyle.rule()
         }
-        if let heading = line.prefixMatch(of: headingPattern) {
+        if let heading = line.prefixMatch(of: PrintMarkdownPatterns.heading) {
             let level = line.prefix { $0 == "#" }.count
             let font = PrintStyle.headingFont(level: level)
             let text = inline.render(line[heading.range.upperBound...], font: font)
@@ -81,7 +81,7 @@ enum PrintContentRenderer {
             let style = PrintStyle.paragraphStyle(spacingAfter: 2, blocks: [PrintStyle.quoteBar()])
             return PrintStyle.paragraph(text, font: font, style: style)
         }
-        if let marker = line.prefixMatch(of: listMarkerPattern) {
+        if let marker = line.prefixMatch(of: PrintMarkdownPatterns.listMarker) {
             return listItem(line, marker: marker.output, contentStart: marker.range.upperBound, inline: inline)
         }
         return bodyParagraph(inline.render(line, font: PrintStyle.bodyFont))
@@ -94,10 +94,8 @@ enum PrintContentRenderer {
         contentStart: String.Index,
         inline: PrintInlineRenderer
     ) -> NSAttributedString {
-        let indentWidth = marker.prefix { $0 == " " || $0 == "\t" }.reduce(0) { $0 + ($1 == "\t" ? 4 : 1) }
-        let level = min(indentWidth / 2, 6)
-        let symbol = marker.trimmingCharacters(in: .whitespaces)
-        let bullet = ["-", "*", "+"].contains(symbol) ? "•" : symbol
+        let level = PrintMarkdownPatterns.listLevel(of: marker)
+        let bullet = PrintMarkdownPatterns.listSymbol(of: marker)
 
         let font = PrintStyle.bodyFont
         let text = NSMutableAttributedString(attributedString: PrintStyle.text(bullet + "\t", font: font))
@@ -108,13 +106,6 @@ enum PrintContentRenderer {
 
     private static func bodyParagraph(_ text: NSAttributedString) -> NSAttributedString {
         PrintStyle.paragraph(text, font: PrintStyle.bodyFont, style: PrintStyle.paragraphStyle())
-    }
-
-    // The same patterns the tokenizer uses for highlighting, so the printout matches the editor.
-    private static var headingPattern: Regex<Substring> { #/#{1,6}(?:[ \t]+|$)/# }
-    private static var listMarkerPattern: Regex<Substring> { #/[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]/# }
-    private static var horizontalRulePattern: Regex<Substring> {
-        #/[ \t]*(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})/#
     }
 }
 #endif

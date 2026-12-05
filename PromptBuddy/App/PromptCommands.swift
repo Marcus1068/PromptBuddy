@@ -75,14 +75,15 @@ struct PromptCommands: Commands {
             }
         }
 
-        #if os(macOS)
         CommandGroup(replacing: .printItem) {
             let sequence = library.printableSequence
 
+            #if os(macOS)
             Button("Seite einrichten …") {
                 PrintController.showPageSetup()
             }
             .keyboardShortcut("p", modifiers: [.command, .shift])
+            #endif
 
             Button(sequence == nil ? String(localized: "Prompt drucken …") : String(localized: "Ablauf drucken …")) {
                 if let document = library.printableDocument {
@@ -92,7 +93,6 @@ struct PromptCommands: Commands {
             .keyboardShortcut("p")
             .disabled(sequence == nil && library.detailPrompt == nil)
         }
-        #endif
 
         CommandMenu("Prompt") {
             let prompt = library.detailPrompt

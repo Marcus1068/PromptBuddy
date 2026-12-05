@@ -61,6 +61,26 @@
         }
       }
     },
+    "Details sind Tags, Format und Datum der letzten Änderung. Neue Seiten gelten nur für Abläufe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details are tags, format and date of the last change. New pages only apply to sequences."
+          }
+        }
+      }
+    },
+    "Drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print"
+          }
+        }
+      }
+    },
     "„%@“ hat Platzhalter. Öffne PromptBuddy, um sie auszufüllen." : {
       "localizations" : {
         "en" : {

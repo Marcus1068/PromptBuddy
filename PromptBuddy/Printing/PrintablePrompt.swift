@@ -37,10 +37,24 @@ extension PrintablePrompt {
     init(_ prompt: Prompt) {
         self.init(
             title: prompt.displayTitle,
-            content: prompt.content,
+            content: prompt.expandedContent,
             format: prompt.format,
             tagNames: prompt.sortedTags.map(\.name),
             updatedAt: prompt.updatedAt
         )
+    }
+}
+
+extension PrintablePrompt {
+    /// The details printed below the title: tags, format and date of the last change.
+    nonisolated var details: String {
+        var parts: [String] = []
+        if !tagNames.isEmpty {
+            parts.append(tagNames.joined(separator: ", "))
+        }
+        parts.append(format.displayName)
+        let date = updatedAt.formatted(date: .long, time: .omitted)
+        parts.append(String(localized: "Geändert am \(date)"))
+        return parts.joined(separator: " · ")
     }
 }

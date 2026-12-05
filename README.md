@@ -112,7 +112,7 @@ Siri understands, for example, “Copy Code Review with PromptBuddy” or “New
 
 The context menu of a sequence in the sidebar offers *Export Sequence…* and *Share…*. Both create a ZIP file with the sequence and only the prompts and tags it uses, for example to send it to a colleague by AirDrop or Mail. The receiver imports it with *Import…* or by dropping it on the prompt list. Prompts that already exist are reused instead of duplicated.
 
-### Printing (Mac)
+### Printing
 
 *File → Print Prompt…* (⌘P) prints the prompt in the editor. When a sequence is selected in the sidebar, the command reads *Print Sequence…* and prints the whole sequence with all its steps. Both are also in the context menus of prompts and sequences.
 
@@ -121,6 +121,7 @@ The context menu of a sequence in the sidebar offers *Export Sequence…* and *S
 - A sequence starts with its name and notes, followed by each step with its own heading, its note and the prompt.
 - In the **PromptBuddy** section of the Print panel, choose whether tags, format and date modified are printed, whether placeholders are highlighted in bold on a light background, and whether each step of a sequence starts on a new page. The preview updates right away, and your choice is kept for next time.
 - Printouts are always dark on white, regardless of theme and Dark Mode. The bottom of each page shows the title and page number, as long as headers and footers are turned on in the Print panel.
+- **iPhone and iPad:** *Print…* in the context menu of a prompt or sequence, or ⌘P with a keyboard on iPad, opens the system print dialog with its page preview. From there you can print or save a PDF to Files. The printout is typeset the same way. The options are in Settings under *Print*.
 - *File → Page Setup…* (⇧⌘P) sets the paper size and orientation.
 
 ### Appearance
@@ -145,7 +146,7 @@ The iOS app has the same features and the same library as the Mac app. Differenc
 - Hide the keyboard with *Done* above the keyboard or by swiping down.
 - Sharing uses the iOS share sheet. In the fill-in window on iPhone, the list and the preview are stacked; recently used values are behind the clock icon.
 - For placeholders like `<Path>`, the file picker inserts the file name, because iOS has no fixed paths.
-- The menu bar, launch at login, printing and window positions are Mac only.
+- The menu bar, launch at login, Page Setup and window positions are Mac only.
 
 ## Keyboard Shortcuts
 
@@ -159,7 +160,7 @@ The iOS app has the same features and the same library as the Mac app. Differenc
 | ⇧⌘I | Import |
 | ⇧⌘E | Export all prompts |
 | ⌥⌘B | Create backup |
-| ⌘P | Print prompt or sequence (Mac) |
+| ⌘P | Print prompt or sequence |
 | ⇧⌘P | Page setup (Mac) |
 | ⌥⌘I | Show or hide info |
 | ⌘, | Settings |
@@ -232,7 +233,7 @@ Launch at login is best tested with the app in `/Applications`. A build from Der
 
 ## Project Structure
 
-The `PromptBuddy` folder holds the code shared by both apps, organized by feature. What only the Mac needs (menu bar, printing, settings window, window positions, macOS share menu) is excluded from the iOS target or wrapped in `#if os(macOS)`. Small differences are handled by the helpers in `Utilities/View+Platform.swift`.
+The `PromptBuddy` folder holds the code shared by both apps, organized by feature. What only the Mac needs (menu bar, Print panel, settings window, window positions, macOS share menu) is excluded from the iOS target or wrapped in `#if os(macOS)`. Small differences are handled by the helpers in `Utilities/View+Platform.swift`.
 
 | Folder | Contents |
 |---|---|
@@ -250,7 +251,7 @@ The `PromptBuddy` folder holds the code shared by both apps, organized by featur
 | `PromptBuddy/MenuBar` | Menu bar window, menu bar app and launch at login (Mac only) |
 | `PromptBuddy/ImportExport` | Reading and writing prompt files |
 | `PromptBuddy/Backup` | Creating and restoring backups as ZIP files |
-| `PromptBuddy/Printing` | Printing prompts and sequences: typesetting, page breaks, print options (output Mac only) |
+| `PromptBuddy/Printing` | Printing prompts and sequences: typesetting on the Mac and as HTML for iPhone and iPad, page breaks, print options |
 | `PromptBuddy/Theme` | Themes, window background and stored appearance settings |
 | `PromptBuddy/Settings` | Settings window: General, Appearance, Editor |
 | `PromptBuddy/About` | *About PromptBuddy* window |
@@ -261,7 +262,7 @@ The `PromptBuddy` folder holds the code shared by both apps, organized by featur
 
 ## Tests
 
-The core logic is covered with Swift Testing: placeholders, Markdown tokenizer and preview text, search marking, token estimate, themes, tags, filtering and sorting, file format, sequences, drag and drop, print layout and pagination, Shortcuts, links, widgets, menu bar settings, and backup and ZIP archive. Run them in Xcode with ⌘U or in Terminal:
+The core logic is covered with Swift Testing: placeholders, Markdown tokenizer and preview text, search marking, token estimate, themes, tags, filtering and sorting, file format, sequences, drag and drop, print layout, pagination and HTML printout, Shortcuts, links, widgets, menu bar settings, and backup and ZIP archive. Run them in Xcode with ⌘U or in Terminal:
 
 ```bash
 xcodebuild test -project PromptBuddy.xcodeproj -scheme PromptBuddy -destination 'platform=macOS' -only-testing:PromptBuddyTests
