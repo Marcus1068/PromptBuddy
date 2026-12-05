@@ -27,6 +27,7 @@ enum SidebarItem: Hashable {
     case favorites
     case recentlyUsed
     case untagged
+    case trash
     case tag(PersistentIdentifier)
     case sequence(PersistentIdentifier)
 }

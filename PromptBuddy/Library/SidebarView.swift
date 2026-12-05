@@ -25,7 +25,8 @@ import SwiftUI
 /// The left column: library sections, sequences and tags.
 struct SidebarView: View {
     @Environment(LibraryModel.self) private var library
-    @Query private var prompts: [Prompt]
+    @Query(filter: Prompt.inLibrary) private var prompts: [Prompt]
+    @Query(filter: #Predicate<Prompt> { $0.deletedAt != nil }) private var trashedPrompts: [Prompt]
     @Query(sort: \PromptSequence.createdAt) private var sequences: [PromptSequence]
     @Query private var tags: [PromptTag]
 
@@ -52,6 +53,15 @@ struct SidebarView: View {
                 SidebarLabel("Ohne Tags", systemImage: "tag.slash")
                     .badge(prompts.count { ($0.tags ?? []).isEmpty })
                     .tag(SidebarItem.untagged)
+                SidebarLabel("Papierkorb", systemImage: "trash")
+                    .badge(trashedPrompts.count)
+                    .tag(SidebarItem.trash)
+                    .contextMenu {
+                        Button("Papierkorb leeren …", systemImage: "trash.slash", role: .destructive) {
+                            library.isConfirmingEmptyTrash = true
+                        }
+                        .disabled(trashedPrompts.isEmpty)
+                    }
             }
 
             Section("Abläufe") {

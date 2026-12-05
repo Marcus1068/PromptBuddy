@@ -29,7 +29,7 @@ enum PersistenceController {
     static let cloudKitContainerIdentifier = "iCloud.de.marcus-deuss.PromptBuddy"
 
     /// The current version of the data model. `PromptBuddyMigrationPlan` lists all versions.
-    static let schema = Schema(versionedSchema: SchemaV1.self)
+    static let schema = Schema(versionedSchema: SchemaV2.self)
 
     private static let logger = Logger(subsystem: "de.marcus-deuss.PromptBuddy", category: "Persistence")
 

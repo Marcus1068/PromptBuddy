@@ -24,13 +24,15 @@ Built with SwiftUI, SwiftData and CloudKit in the Liquid Glass design of macOS 2
 
 ### Library and Editor
 
-- **Three columns:** the sidebar on the left with *All Prompts*, *Favorites*, *Recently Used*, *Untagged*, the sequences and the tags; the prompt list in the middle; the editor on the right.
+- **Three columns:** the sidebar on the left with *All Prompts*, *Favorites*, *Recently Used*, *Untagged*, *Trash*, the sequences and the tags; the prompt list in the middle; the editor on the right.
 - **List rows** show the title, a preview of the text without Markdown characters, up to three tags and the date of the last change.
 - **Markdown and plain text:** Each prompt is either Markdown or plain text. Markdown is highlighted as you type (headings, emphasis, code, lists, quotes, links, placeholders). The preview shows the prompt formatted.
 - **Suggested title:** If the title is left empty, the app uses the first line of the text without Markdown characters.
 - **Status bar** below the editor with words, characters, an estimated token count and the date of the last change. The fill-in window shows the estimate for the finished text. Every AI model counts tokens a little differently, so it is a guide for long prompts, not an exact count.
 - **Info** (⌥⌘I): created, modified, how often and when last used, which placeholders the prompt has, and in which sequences it appears at which step. A column next to the editor on Mac and iPad, a sheet on iPhone.
 - **Remembered selection:** The last selected prompt is selected again after a relaunch and when switching sections in the sidebar.
+- **Trash:** Deleted prompts go to the *Trash* without a question and disappear from lists, sequences, widgets, Spotlight and Shortcuts. After 30 days the app deletes them for good. Until then *Restore* brings them back, including their old place in sequences. *Delete Permanently…* and *Empty Trash…* ask first.
+- **Version history** (⌥⌘Y): Before you edit a prompt, the app keeps its title, format and text, up to 25 versions per prompt. For each version the history shows which lines have changed since, or the whole version. *Restore* takes it back; the state before stays in the history. Versions sync through iCloud.
 
 ### Search, Filter, Sort
 
@@ -163,8 +165,9 @@ The iOS app has the same features and the same library as the Mac app. Differenc
 | ⌘P | Print prompt or sequence |
 | ⇧⌘P | Page setup (Mac) |
 | ⌥⌘I | Show or hide info |
+| ⌥⌘Y | Version history |
 | ⌘, | Settings |
-| ⌫ | Delete selected prompt or step |
+| ⌫ | Move selected prompt to the trash or remove step |
 
 ## File Format
 
@@ -227,7 +230,7 @@ Without team signing, the app still runs but stores data locally only. The iClou
 
 Before distributing through TestFlight or the App Store, deploy the CloudKit schema to Production once in the [CloudKit Console](https://icloud.developer.apple.com) with *Deploy Schema Changes*.
 
-The data model is versioned (`PromptBuddy/Models/SchemaV1.swift`, `PromptBuddyMigrationPlan.swift`). Because the store syncs with CloudKit, a new version may only add: new optional properties, properties with a default value, or new models with optional relationships. Renaming or removing a property breaks syncing with devices that still run an older version. After shipping a new version, deploy the CloudKit schema to Production again.
+The data model is versioned (`PromptBuddy/Models/SchemaV1.swift`, `SchemaV2.swift`, `PromptBuddyMigrationPlan.swift`). Version 2 adds the trash (`Prompt.deletedAt`) and the version history (`PromptRevision`); version 1 keeps frozen copies of its models. Because the store syncs with CloudKit, a new version may only add: new optional properties, properties with a default value, or new models with optional relationships. Renaming or removing a property breaks syncing with devices that still run an older version. After shipping a new version, deploy the CloudKit schema to Production again.
 
 Launch at login is best tested with the app in `/Applications`. A build from DerivedData registers a path that changes with every build.
 
@@ -238,12 +241,14 @@ The `PromptBuddy` folder holds the code shared by both apps, organized by featur
 | Folder | Contents |
 |---|---|
 | `PromptBuddy/App` | App entry point, menu commands, data store and iCloud status |
-| `PromptBuddy/Models` | SwiftData models: `Prompt`, `PromptTag`, `PromptSequence`, `SequenceStep` |
+| `PromptBuddy/Models` | SwiftData models `Prompt`, `PromptTag`, `PromptSequence`, `SequenceStep` and `PromptRevision`, the schema versions and the migration plan |
 | `PromptBuddy/Library` | Sidebar, prompt list, filtering, sorting, sample prompts and the central `LibraryModel` |
 | `PromptBuddy/Editor` | Editor, header, preview, info and status bar |
 | `PromptBuddy/Highlighting` | Markdown tokenizer, highlighting, preview text and search marking |
 | `PromptBuddy/Tags` | Tag input, normalization and merging |
 | `PromptBuddy/Sequences` | Sequences and running them step by step |
+| `PromptBuddy/Trash` | Trash: moving prompts there, restoring them, deleting them for good after 30 days |
+| `PromptBuddy/History` | Version history: keeping versions, line comparison, restoring |
 | `PromptBuddy/Placeholders` | Finding and filling in `{{placeholders}}` and `<placeholders>`, fill-in window and sharing |
 | `PromptBuddy/DragAndDrop` | Dragging prompts onto favorites, tags, sequences and into other apps |
 | `PromptBuddy/Intents` | Shortcuts, Siri and Spotlight |

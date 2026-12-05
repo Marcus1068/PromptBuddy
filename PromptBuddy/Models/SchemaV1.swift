@@ -23,9 +23,8 @@ import SwiftData
 
 /// The first version of the data model, as shipped: prompts, tags, sequences and their steps.
 ///
-/// The models are still the current top-level types. When a later version changes one of them, copy the model as it
-/// is now into this enum (for example `SchemaV1.Prompt`) and list the copies here, so this version keeps describing
-/// the stores that were created with it.
+/// The models are frozen copies (`SchemaV1.Prompt` and so on), so this version keeps describing the stores that were
+/// created with it, whatever later versions change.
 enum SchemaV1: VersionedSchema {
     static let versionIdentifier = Schema.Version(1, 0, 0)
 

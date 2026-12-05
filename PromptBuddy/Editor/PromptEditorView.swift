@@ -71,6 +71,11 @@ struct PromptEditorView: View {
 
                 AddToSequenceMenu(prompt: prompt)
 
+                Button("Versionsverlauf", systemImage: "clock.arrow.circlepath") {
+                    library.historyPrompt = prompt
+                }
+                .platformHelp(mac: "Frühere Versionen ansehen und wiederherstellen (⌥⌘Y)", iOS: "Frühere Versionen")
+
                 Toggle("Vorschau", systemImage: "eye", isOn: $isPreviewing)
                     .disabled(prompt.format != .markdown)
                     .help("Markdown-Vorschau")
@@ -88,6 +93,12 @@ struct PromptEditorView: View {
         }
         .onChange(of: prompt.formatRawValue) {
             prompt.touch()
+        }
+        .onChange(of: prompt.snapshot) {
+            library.recordRevisionIfNeeded(for: prompt)
+        }
+        .onAppear {
+            library.beginEditing(prompt)
         }
     }
 

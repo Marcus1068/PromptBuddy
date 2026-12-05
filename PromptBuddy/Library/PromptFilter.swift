@@ -45,9 +45,11 @@ enum PromptFilter {
         }
     }
 
-    /// Whether a prompt belongs to a sidebar section.
+    /// Whether a prompt belongs to a sidebar section. Prompts in the trash belong only to the trash.
     static func matches(_ prompt: Prompt, scope: SidebarItem?) -> Bool {
-        switch scope {
+        if scope == .trash { return prompt.isTrashed }
+        guard !prompt.isTrashed else { return false }
+        return switch scope {
         case .all, .sequence, nil:
             true
         case .favorites:
@@ -56,6 +58,8 @@ enum PromptFilter {
             prompt.lastUsedAt != nil
         case .untagged:
             (prompt.tags ?? []).isEmpty
+        case .trash:
+            prompt.isTrashed
         case .tag(let id):
             (prompt.tags ?? []).contains { $0.persistentModelID == id }
         }

@@ -182,12 +182,15 @@ extension View {
     }
 
     /// A swipe action to delete a list row on iPhone and iPad.
-    /// The button only asks for confirmation, so it has no destructive role: with that role iOS removes the row
+    /// The button may only ask for confirmation, so it has no destructive role: with that role iOS removes the row
     /// right away and it stays hidden when the deletion is cancelled.
-    func iOSSwipeToDelete(perform action: @escaping () -> Void) -> some View {
+    func iOSSwipeToDelete(
+        _ title: LocalizedStringKey = "Löschen …",
+        perform action: @escaping () -> Void
+    ) -> some View {
         #if os(iOS)
         swipeActions {
-            Button("Löschen …", systemImage: "trash", action: action)
+            Button(title, systemImage: "trash", action: action)
                 .tint(.red)
         }
         #else

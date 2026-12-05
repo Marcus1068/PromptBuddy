@@ -26,7 +26,7 @@ import SwiftUI
 /// Changes are collected for a moment, so typing in the editor doesn't reindex on every key press.
 struct SpotlightIndexUpdater: View {
     @Environment(LibraryModel.self) private var library
-    @Query private var prompts: [Prompt]
+    @Query(filter: Prompt.inLibrary) private var prompts: [Prompt]
 
     var body: some View {
         let fingerprint = prompts.map(Self.fingerprint)

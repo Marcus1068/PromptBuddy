@@ -39,6 +39,9 @@ final class Prompt {
     /// An identifier that is the same on every device, for Shortcuts, Siri and Spotlight. SwiftData's own identifier
     /// differs per device. Optional so existing prompts migrate; `LibraryModel.assignMissingIdentifiers()` fills it in.
     var uuid: UUID?
+    /// When the prompt was moved to the trash, or `nil` while it's in the library. Prompts stay in the trash for
+    /// `PromptTrash.retentionPeriod` and are then deleted for good.
+    var deletedAt: Date?
 
     @Relationship(deleteRule: .nullify, inverse: \PromptTag.prompts)
     var tags: [PromptTag]? = []
@@ -46,6 +49,10 @@ final class Prompt {
     /// The steps that reference this prompt. Deleting the prompt removes it from every sequence.
     @Relationship(deleteRule: .cascade, inverse: \SequenceStep.prompt)
     var sequenceSteps: [SequenceStep]? = []
+
+    /// Earlier versions of the prompt. Deleting the prompt deletes them too.
+    @Relationship(deleteRule: .cascade, inverse: \PromptRevision.prompt)
+    var revisions: [PromptRevision]? = []
 
     init(title: String = "", content: String = "", format: PromptFormat = .markdown) {
         self.title = title
@@ -62,6 +69,26 @@ extension Prompt {
     var format: PromptFormat {
         get { PromptFormat(rawValue: formatRawValue) ?? .markdown }
         set { formatRawValue = newValue.rawValue }
+    }
+
+    /// Whether the prompt lies in the trash.
+    var isTrashed: Bool {
+        deletedAt != nil
+    }
+
+    /// The title, format and text, as the version history keeps them.
+    var snapshot: PromptSnapshot {
+        PromptSnapshot(title: title, content: content, format: format)
+    }
+
+    /// Earlier versions, newest first.
+    var sortedRevisions: [PromptRevision] {
+        (revisions ?? []).sorted { $0.createdAt > $1.createdAt }
+    }
+
+    /// Prompts that aren't in the trash, for queries and fetches.
+    static var inLibrary: Predicate<Prompt> {
+        #Predicate { $0.deletedAt == nil }
     }
 
     /// The title to show in lists. Falls back to the first line of the content.

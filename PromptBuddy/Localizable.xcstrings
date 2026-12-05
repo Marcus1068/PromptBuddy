@@ -1,6 +1,376 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "Format damals: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format then: %@"
+          }
+        }
+      }
+    },
+    "Der Text ist seitdem gleich geblieben." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The text hasn’t changed since."
+          }
+        }
+      }
+    },
+    "Papierkorb" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trash"
+          }
+        }
+      }
+    },
+    "Papierkorb leeren …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty Trash…"
+          }
+        }
+      }
+    },
+    "Papierkorb leeren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty Trash"
+          }
+        }
+      }
+    },
+    "Papierkorb leeren?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty Trash?"
+          }
+        }
+      }
+    },
+    "Alle Prompts im Papierkorb endgültig löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete all prompts in the trash permanently"
+          }
+        }
+      }
+    },
+    "Alle Prompts im Papierkorb werden auf allen deinen Geräten endgültig gelöscht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All prompts in the trash will be deleted permanently on all your devices."
+          }
+        }
+      }
+    },
+    "Papierkorb ist leer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trash Is Empty"
+          }
+        }
+      }
+    },
+    "Gelöschte Prompts bleiben %lld Tage hier, bevor sie endgültig verschwinden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted prompts stay here for %lld days before they’re gone for good."
+          }
+        }
+      }
+    },
+    "In den Papierkorb" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to Trash"
+          }
+        }
+      }
+    },
+    "Wiederherstellen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore"
+          }
+        }
+      }
+    },
+    "Endgültig löschen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Permanently…"
+          }
+        }
+      }
+    },
+    "Endgültig löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Permanently"
+          }
+        }
+      }
+    },
+    "Prompt endgültig löschen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Prompt Permanently?"
+          }
+        }
+      }
+    },
+    "„%@“ wird auf allen deinen Geräten gelöscht, mit seinem Versionsverlauf und aus allen Abläufen. Das lässt sich nicht widerrufen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” will be deleted on all your devices, with its version history and from all sequences. This can’t be undone."
+          }
+        }
+      }
+    },
+    "Prompt zurück in die Bibliothek legen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put the prompt back into the library"
+          }
+        }
+      }
+    },
+    "Dieser Prompt liegt im Papierkorb und wird demnächst endgültig gelöscht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This prompt is in the trash and will soon be deleted permanently."
+          }
+        }
+      }
+    },
+    "Versionsverlauf" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version History"
+          }
+        }
+      }
+    },
+    "Versionsverlauf …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version History…"
+          }
+        }
+      }
+    },
+    "Frühere Versionen ansehen und wiederherstellen (⌥⌘Y)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View and restore earlier versions (⌥⌘Y)"
+          }
+        }
+      }
+    },
+    "Frühere Versionen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earlier Versions"
+          }
+        }
+      }
+    },
+    "Noch keine früheren Versionen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Earlier Versions Yet"
+          }
+        }
+      }
+    },
+    "Bevor du einen Prompt bearbeitest, merkt sich PromptBuddy den bisherigen Stand, bis zu %lld Versionen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before you edit a prompt, PromptBuddy keeps its previous state, up to %lld versions."
+          }
+        }
+      }
+    },
+    "Zeilen hinzugefügt: %lld, entfernt: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lines added: %lld, removed: %lld"
+          }
+        }
+      }
+    },
+    "Ansicht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View"
+          }
+        }
+      }
+    },
+    "Änderungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes"
+          }
+        }
+      }
+    },
+    "Ganze Version" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whole Version"
+          }
+        }
+      }
+    },
+    "Titel damals: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title then: %@"
+          }
+        }
+      }
+    },
+    "Rot steht nur in dieser Version, grün nur im aktuellen Text." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red is only in this version, green only in the current text."
+          }
+        }
+      }
+    },
+    "Diese Version übernehmen. Der aktuelle Stand bleibt im Verlauf." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use this version. The current state stays in the history."
+          }
+        }
+      }
+    },
+    "Hinzugefügt: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added: %@"
+          }
+        }
+      }
+    },
+    "Entfernt: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed: %@"
+          }
+        }
+      }
+    },
+    "Dieser Prompt liegt im Papierkorb und wird in %lld Tagen endgültig gelöscht." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dieser Prompt liegt im Papierkorb und wird in %lld Tag endgültig gelöscht."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dieser Prompt liegt im Papierkorb und wird in %lld Tagen endgültig gelöscht."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "This prompt is in the trash and will be deleted permanently in %lld day."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "This prompt is in the trash and will be deleted permanently in %lld days."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Ablauf" : {
       "localizations" : {
         "en" : {
@@ -107,16 +477,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@” isn’t a valid address."
-          }
-        }
-      }
-    },
-    "„%@“ wird auf allen deinen Geräten gelöscht und aus allen Abläufen entfernt." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” will be deleted on all your devices and removed from all sequences."
           }
         }
       }
@@ -2494,16 +2854,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copy Prompt (⇧⌘C)"
-          }
-        }
-      }
-    },
-    "Prompt löschen?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete Prompt?"
           }
         }
       }

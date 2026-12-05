@@ -24,13 +24,15 @@ Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26 u
 
 ### Bibliothek und Editor
 
-- **Drei Spalten:** links die Seitenleiste mit *Alle Prompts*, *Favoriten*, *Zuletzt verwendet*, *Ohne Tags*, den Abläufen und den Tags, in der Mitte die Prompt-Liste, rechts der Editor.
+- **Drei Spalten:** links die Seitenleiste mit *Alle Prompts*, *Favoriten*, *Zuletzt verwendet*, *Ohne Tags*, *Papierkorb*, den Abläufen und den Tags, in der Mitte die Prompt-Liste, rechts der Editor.
 - **Listenzeilen** zeigen Titel, eine Vorschau des Textes ohne Markdown-Zeichen, bis zu drei Tags und das Änderungsdatum.
 - **Markdown und Text:** Jeder Prompt ist entweder Markdown oder reiner Text. Markdown wird beim Tippen eingefärbt (Überschriften, Hervorhebungen, Code, Listen, Zitate, Links, Platzhalter). Die Vorschau zeigt den Prompt formatiert.
 - **Titelvorschlag:** Bleibt der Titel leer, nimmt die App die erste Zeile des Textes ohne Markdown-Zeichen.
 - **Statusleiste** unter dem Editor mit Wörtern, Zeichen, geschätzten Token und Änderungsdatum. Das Ausfüll-Fenster zeigt die Schätzung für den fertigen Text. Jedes KI-Modell zählt Token etwas anders, die Zahl ist also ein Anhaltspunkt für lange Prompts, keine genaue Zählung.
 - **Informationen** (⌥⌘I): Erstellt, Geändert, wie oft und wann zuletzt verwendet, welche Platzhalter der Prompt hat und in welchen Abläufen er an welcher Stelle steht. Auf dem Mac und iPad als Spalte neben dem Editor, auf dem iPhone als Blatt.
 - **Auswahl merken:** Der zuletzt gewählte Prompt ist nach einem Neustart und beim Wechsel in der Seitenleiste wieder ausgewählt.
+- **Papierkorb:** Gelöschte Prompts landen ohne Rückfrage im *Papierkorb* und verschwinden aus Listen, Abläufen, Widgets, Spotlight und Kurzbefehlen. Nach 30 Tagen löscht die App sie endgültig. Bis dahin holt *Wiederherstellen* sie zurück, auch an ihre alte Stelle in den Abläufen. *Endgültig löschen …* und *Papierkorb leeren …* fragen vorher nach.
+- **Versionsverlauf** (⌥⌘Y): Bevor du einen Prompt bearbeitest, merkt sich die App Titel, Format und Text, bis zu 25 Versionen je Prompt. Der Verlauf zeigt zu jeder Version, welche Zeilen sich seitdem geändert haben, oder die ganze Version. *Wiederherstellen* übernimmt sie; der Stand davor bleibt im Verlauf. Die Versionen synchronisieren über iCloud mit.
 
 ### Suchen, Filtern, Sortieren
 
@@ -163,8 +165,9 @@ Die iOS-App hat dieselben Funktionen und denselben Datenbestand wie die Mac-App.
 | ⌘P | Prompt oder Ablauf drucken |
 | ⇧⌘P | Seite einrichten (Mac) |
 | ⌥⌘I | Informationen ein-/ausblenden |
+| ⌥⌘Y | Versionsverlauf |
 | ⌘, | Einstellungen |
-| ⌫ | Ausgewählten Prompt oder Schritt löschen |
+| ⌫ | Ausgewählten Prompt in den Papierkorb legen oder Schritt entfernen |
 
 ## Dateiformat
 
@@ -227,7 +230,7 @@ Ohne Team-Signierung läuft die App trotzdem, speichert dann aber nur lokal. Das
 
 Vor einer Verteilung per TestFlight oder App Store muss das CloudKit-Schema einmal in der [CloudKit Console](https://icloud.developer.apple.com) mit *Deploy Schema Changes* nach Production übertragen werden.
 
-Das Datenmodell ist versioniert (`PromptBuddy/Models/SchemaV1.swift`, `PromptBuddyMigrationPlan.swift`). Weil der Speicher mit CloudKit synchronisiert, darf eine neue Version nur etwas hinzufügen: neue optionale Eigenschaften, Eigenschaften mit Standardwert oder neue Modelle mit optionalen Beziehungen. Eine Eigenschaft umzubenennen oder zu entfernen bricht den Sync mit Geräten, auf denen noch eine ältere Version läuft. Nach dem Ausliefern einer neuen Version muss das CloudKit-Schema erneut nach Production übertragen werden.
+Das Datenmodell ist versioniert (`PromptBuddy/Models/SchemaV1.swift`, `SchemaV2.swift`, `PromptBuddyMigrationPlan.swift`). Version 2 bringt den Papierkorb (`Prompt.deletedAt`) und den Versionsverlauf (`PromptRevision`); Version 1 behält eingefrorene Kopien ihrer Modelle. Weil der Speicher mit CloudKit synchronisiert, darf eine neue Version nur etwas hinzufügen: neue optionale Eigenschaften, Eigenschaften mit Standardwert oder neue Modelle mit optionalen Beziehungen. Eine Eigenschaft umzubenennen oder zu entfernen bricht den Sync mit Geräten, auf denen noch eine ältere Version läuft. Nach dem Ausliefern einer neuen Version muss das CloudKit-Schema erneut nach Production übertragen werden.
 
 Den Start bei der Anmeldung prüft man am besten mit einer App in `/Applications`. Ein Build aus DerivedData meldet einen Pfad an, der sich mit jedem Build ändert.
 
@@ -238,12 +241,14 @@ Der Ordner `PromptBuddy` enthält den gemeinsamen Code beider Apps, nach Funktio
 | Ordner | Inhalt |
 |---|---|
 | `PromptBuddy/App` | App-Einstieg, Menübefehle, Datenspeicher und iCloud-Status |
-| `PromptBuddy/Models` | SwiftData-Modelle: `Prompt`, `PromptTag`, `PromptSequence`, `SequenceStep` |
+| `PromptBuddy/Models` | SwiftData-Modelle `Prompt`, `PromptTag`, `PromptSequence`, `SequenceStep` und `PromptRevision`, die Schema-Versionen und der Migrationsplan |
 | `PromptBuddy/Library` | Seitenleiste, Prompt-Liste, Filtern, Sortieren, Beispiel-Prompts und der zentrale `LibraryModel` |
 | `PromptBuddy/Editor` | Editor, Kopfbereich, Vorschau, Informationen und Statusleiste |
 | `PromptBuddy/Highlighting` | Markdown-Tokenizer, Einfärbung, Vorschautext und Suchmarkierung |
 | `PromptBuddy/Tags` | Tag-Eingabe, Normalisierung und Zusammenführen |
 | `PromptBuddy/Sequences` | Abläufe und Ablauf-Modus |
+| `PromptBuddy/Trash` | Papierkorb: in den Papierkorb legen, wiederherstellen, nach 30 Tagen endgültig löschen |
+| `PromptBuddy/History` | Versionsverlauf: Versionen festhalten, Zeilenvergleich, Wiederherstellen |
 | `PromptBuddy/Placeholders` | Erkennen und Ausfüllen von `{{Platzhaltern}}` und `<Platzhaltern>`, Ausfüll-Fenster und Teilen |
 | `PromptBuddy/DragAndDrop` | Ziehen von Prompts auf Favoriten, Tags, Abläufe und in andere Apps |
 | `PromptBuddy/Intents` | Kurzbefehle, Siri und Spotlight |

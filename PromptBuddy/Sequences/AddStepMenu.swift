@@ -28,7 +28,7 @@ struct AddStepMenu: View {
     #if os(iOS)
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     #endif
-    @Query(sort: \Prompt.title) private var prompts: [Prompt]
+    @Query(filter: Prompt.inLibrary, sort: \Prompt.title) private var prompts: [Prompt]
     let sequence: PromptSequence
 
     var body: some View {

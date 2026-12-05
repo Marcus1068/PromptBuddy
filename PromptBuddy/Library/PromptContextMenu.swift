@@ -28,31 +28,35 @@ struct PromptContextMenu: View {
     let prompt: Prompt
 
     var body: some View {
-        Button("Kopieren", systemImage: "doc.on.doc") {
-            library.copy(prompt)
-        }
-        PromptShareLink(prompt: prompt)
-        Button(
-            prompt.isFavorite
-                ? String(localized: "Aus Favoriten entfernen")
-                : String(localized: "Zu Favoriten hinzufügen"),
-            systemImage: prompt.isFavorite ? "star.slash" : "star"
-        ) {
-            library.toggleFavorite(prompt)
-        }
-        AddToSequenceMenu(prompt: prompt)
-        Button("Duplizieren", systemImage: "plus.square.on.square") {
-            library.duplicate(prompt)
-        }
-        Button("Exportieren …", systemImage: "square.and.arrow.up") {
-            library.export([prompt])
-        }
-        Button("Drucken …", systemImage: "printer") {
-            PrintController.printDocument(PrintDocument(prompt: prompt))
-        }
-        Divider()
-        Button("Löschen …", systemImage: "trash", role: .destructive) {
-            library.promptPendingDeletion = prompt
+        if prompt.isTrashed {
+            TrashedPromptContextMenu(prompt: prompt)
+        } else {
+            Button("Kopieren", systemImage: "doc.on.doc") {
+                library.copy(prompt)
+            }
+            PromptShareLink(prompt: prompt)
+            Button(
+                prompt.isFavorite
+                    ? String(localized: "Aus Favoriten entfernen")
+                    : String(localized: "Zu Favoriten hinzufügen"),
+                systemImage: prompt.isFavorite ? "star.slash" : "star"
+            ) {
+                library.toggleFavorite(prompt)
+            }
+            AddToSequenceMenu(prompt: prompt)
+            Button("Duplizieren", systemImage: "plus.square.on.square") {
+                library.duplicate(prompt)
+            }
+            Button("Exportieren …", systemImage: "square.and.arrow.up") {
+                library.export([prompt])
+            }
+            Button("Drucken …", systemImage: "printer") {
+                PrintController.printDocument(PrintDocument(prompt: prompt))
+            }
+            Divider()
+            Button("In den Papierkorb", systemImage: "trash", role: .destructive) {
+                library.moveToTrash(prompt)
+            }
         }
     }
 }

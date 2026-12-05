@@ -29,6 +29,8 @@ import SwiftData
 final class LibraryModel {
     @ObservationIgnored let modelContext: ModelContext
     @ObservationIgnored let defaults: UserDefaults
+    /// The prompt open in the editor and its state when it opened, for the version history.
+    @ObservationIgnored var revisionSession: RevisionSession?
     @ObservationIgnored private let logger = Logger(subsystem: "de.marcus-deuss.PromptBuddy", category: "Library")
 
     // MARK: Navigation
@@ -65,7 +67,11 @@ final class LibraryModel {
     var isBackupRestorePresented = false
     var fillRequest: PlaceholderFillRequest?
     var runningSequence: PromptSequence?
+    /// A prompt in the trash waiting for the confirmation to delete it for good.
     var promptPendingDeletion: Prompt?
+    var isConfirmingEmptyTrash = false
+    /// The prompt whose version history is shown.
+    var historyPrompt: Prompt?
     var alertMessage: String?
 
     init(modelContext: ModelContext, defaults: UserDefaults = .standard) {
@@ -121,7 +127,7 @@ final class LibraryModel {
                 selectedStep = append(prompt, to: sequence)
                 return prompt
             }
-        case .recentlyUsed:
+        case .recentlyUsed, .trash:
             sidebarSelection = .all
         case .all, .untagged, nil:
             break
@@ -168,7 +174,9 @@ final class LibraryModel {
         selectedPrompt = copy
     }
 
-    func delete(_ prompt: Prompt) {
+    /// Deletes a prompt for good, with its version history. Prompts in the library go to the trash first,
+    /// see `moveToTrash(_:)`.
+    func delete(_ prompt: Prompt, saving: Bool = true) {
         forgetRememberedPrompt(prompt)
         if selectedPrompt == prompt { selectedPrompt = nil }
         if selectedStep?.prompt == prompt { selectedStep = nil }
@@ -177,7 +185,7 @@ final class LibraryModel {
         for sequence in affectedSequences {
             renumber(sequence)
         }
-        save()
+        if saving { save() }
     }
 
     func toggleFavorite(_ prompt: Prompt) {

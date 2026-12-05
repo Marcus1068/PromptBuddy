@@ -27,7 +27,10 @@ struct PromptDetailView: View {
     @Environment(LibraryModel.self) private var library
 
     var body: some View {
-        if let prompt = library.detailPrompt {
+        if let prompt = library.detailPrompt, prompt.isTrashed {
+            TrashedPromptView(prompt: prompt)
+                .id(prompt.persistentModelID)
+        } else if let prompt = library.detailPrompt {
             PromptEditorView(prompt: prompt)
                 .id(prompt.persistentModelID)
         } else {

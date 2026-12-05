@@ -29,18 +29,29 @@ import Testing
 struct SchemaMigrationTests {
     @Test func theLatestVersionIsTheCurrentSchema() throws {
         let latest = try #require(PromptBuddyMigrationPlan.schemas.last)
-        #expect(latest.versionIdentifier == SchemaV1.versionIdentifier)
+        #expect(latest.versionIdentifier == SchemaV2.versionIdentifier)
         #expect(Schema(versionedSchema: latest) == PersistenceController.schema)
     }
 
-    /// A store created before the schema was versioned, like every library in use today, opens with the plan.
+    /// A store created before the schema was versioned opens with the plan.
     @Test func storesFromBeforeVersioningOpenWithAllTheirData() throws {
+        try openOldLibrary(schema: Schema([
+            SchemaV1.Prompt.self, SchemaV1.PromptTag.self, SchemaV1.PromptSequence.self, SchemaV1.SequenceStep.self
+        ]))
+    }
+
+    /// A store of version 1 moves to version 2: nothing is in the trash and there are no earlier versions yet.
+    @Test func versionOneStoresMoveToVersionTwo() throws {
+        try openOldLibrary(schema: Schema(versionedSchema: SchemaV1.self))
+    }
+
+    private func openOldLibrary(schema: Schema) throws {
         let folder = URL.temporaryDirectory.appending(path: "SchemaMigrationTests-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         let url = folder.appending(path: "Library.store")
 
-        try writeUnversionedLibrary(to: url)
+        try writeVersionOneLibrary(to: url, schema: schema)
 
         let configuration = ModelConfiguration(schema: PersistenceController.schema, url: url, cloudKitDatabase: .none)
         let container = try PersistenceController.makeContainer(configuration: configuration)
@@ -51,24 +62,25 @@ struct SchemaMigrationTests {
         #expect(prompt.content == "Prüfe {{Text}}.")
         #expect(prompt.isFavorite)
         #expect(prompt.tags?.map(\.name) == ["Schreiben"])
+        #expect(!prompt.isTrashed)
+        #expect(prompt.sortedRevisions.isEmpty)
 
         let sequence = try #require(try context.fetch(FetchDescriptor<PromptSequence>()).first)
         #expect(sequence.name == "Artikel")
         #expect(sequence.orderedSteps.map(\.prompt?.title) == ["Korrekturlesen"])
     }
 
-    /// Writes a library the way the app did before it had a migration plan.
-    private func writeUnversionedLibrary(to url: URL) throws {
-        let schema = Schema([Prompt.self, PromptTag.self, PromptSequence.self, SequenceStep.self])
+    /// Writes a library with the version 1 models, without the migration plan.
+    private func writeVersionOneLibrary(to url: URL, schema: Schema) throws {
         let configuration = ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
         let container = try ModelContainer(for: schema, configurations: configuration)
         let context = ModelContext(container)
 
-        let prompt = Prompt(title: "Korrekturlesen", content: "Prüfe {{Text}}.")
+        let prompt = SchemaV1.Prompt(title: "Korrekturlesen", content: "Prüfe {{Text}}.")
         prompt.isFavorite = true
-        let tag = PromptTag(name: "Schreiben")
-        let sequence = PromptSequence(name: "Artikel")
-        let step = SequenceStep(position: 0)
+        let tag = SchemaV1.PromptTag(name: "Schreiben")
+        let sequence = SchemaV1.PromptSequence(name: "Artikel")
+        let step = SchemaV1.SequenceStep(position: 0)
         context.insert(prompt)
         context.insert(tag)
         context.insert(sequence)

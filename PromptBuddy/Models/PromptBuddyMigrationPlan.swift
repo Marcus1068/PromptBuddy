@@ -29,11 +29,11 @@ import SwiftData
 /// After a new version ships to TestFlight or the App Store, deploy the CloudKit schema to Production.
 enum PromptBuddyMigrationPlan: SchemaMigrationPlan {
     static var schemas: [any VersionedSchema.Type] {
-        [SchemaV1.self]
+        [SchemaV1.self, SchemaV2.self]
     }
 
-    /// Lightweight stages only, for example `.lightweight(fromVersion: SchemaV1.self, toVersion: SchemaV2.self)`.
+    /// Lightweight stages only.
     static var stages: [MigrationStage] {
-        []
+        [.lightweight(fromVersion: SchemaV1.self, toVersion: SchemaV2.self)]
     }
 }

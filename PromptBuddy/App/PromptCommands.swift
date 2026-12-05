@@ -123,12 +123,27 @@ struct PromptCommands: Commands {
             }
             .disabled(prompt == nil)
 
+            Button("Versionsverlauf …") {
+                library.historyPrompt = prompt
+            }
+            .keyboardShortcut("y", modifiers: [.command, .option])
+            .disabled(prompt == nil || prompt?.isTrashed == true)
+
             Divider()
 
-            Button("Löschen …") {
-                library.promptPendingDeletion = prompt
+            if prompt?.isTrashed == true {
+                Button("Wiederherstellen") {
+                    if let prompt { library.restoreFromTrash(prompt) }
+                }
+                Button("Endgültig löschen …") {
+                    library.requestDeletion(of: prompt)
+                }
+            } else {
+                Button("In den Papierkorb") {
+                    library.requestDeletion(of: prompt)
+                }
+                .disabled(prompt == nil)
             }
-            .disabled(prompt == nil)
         }
 
         CommandGroup(after: .sidebar) {

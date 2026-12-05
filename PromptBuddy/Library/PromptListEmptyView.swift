@@ -24,10 +24,18 @@ import SwiftUI
 /// Shown when the prompt list has no entries.
 struct PromptListEmptyView: View {
     let isSearching: Bool
+    var isTrash = false
 
     var body: some View {
         if isSearching {
             ContentUnavailableView.search
+        } else if isTrash {
+            ContentUnavailableView {
+                Label("Papierkorb ist leer", systemImage: "trash")
+            } description: {
+                let days = PromptTrash.retentionDays
+                Text("Gelöschte Prompts bleiben \(days) Tage hier, bevor sie endgültig verschwinden.")
+            }
         } else {
             ContentUnavailableView {
                 Label("Keine Prompts", systemImage: "text.bubble")

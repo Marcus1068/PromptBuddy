@@ -67,7 +67,7 @@ struct BackupRestorer {
         using tagStore: TagStore,
         summary: inout BackupRestoreSummary
     ) -> [UUID: Prompt] {
-        let existing = (try? modelContext.fetch(FetchDescriptor<Prompt>())) ?? []
+        let existing = (try? modelContext.fetch(FetchDescriptor<Prompt>(predicate: Prompt.inLibrary))) ?? []
         var byKey: [String: Prompt] = [:]
         for prompt in existing {
             byKey[Self.duplicateKey(for: prompt)] = byKey[Self.duplicateKey(for: prompt)] ?? prompt

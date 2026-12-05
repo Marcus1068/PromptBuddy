@@ -45,8 +45,14 @@ final class PromptSequence {
 }
 
 extension PromptSequence {
-    /// The steps in the order they should be used.
+    /// The steps in the order they should be used. Steps whose prompt lies in the trash are left out; they come
+    /// back when the prompt is restored.
     var orderedSteps: [SequenceStep] {
+        allOrderedSteps.filter { $0.prompt?.isTrashed != true }
+    }
+
+    /// All steps in order, including those whose prompt lies in the trash. For numbering the positions.
+    var allOrderedSteps: [SequenceStep] {
         (steps ?? []).sorted {
             if $0.position != $1.position { return $0.position < $1.position }
             return $0.createdAt < $1.createdAt

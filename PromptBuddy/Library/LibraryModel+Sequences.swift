@@ -38,7 +38,7 @@ extension LibraryModel {
     /// Adds a prompt as the last step of a sequence.
     @discardableResult
     func append(_ prompt: Prompt, to sequence: PromptSequence) -> SequenceStep {
-        let nextPosition = (sequence.orderedSteps.last?.position ?? -1) + 1
+        let nextPosition = (sequence.allOrderedSteps.last?.position ?? -1) + 1
         let step = SequenceStep(position: nextPosition)
         modelContext.insert(step)
         step.prompt = prompt
@@ -49,8 +49,15 @@ extension LibraryModel {
     }
 
     func moveSteps(in sequence: PromptSequence, from source: IndexSet, to destination: Int) {
-        let reordered = SequenceOrdering.reordered(sequence.orderedSteps, moving: source, to: destination)
-        for (index, step) in reordered.enumerated() {
+        let visible = sequence.orderedSteps
+        let reordered = SequenceOrdering.reordered(visible, moving: source, to: destination)
+        // Steps hidden because their prompt is in the trash keep their place between the others.
+        var allSteps = sequence.allOrderedSteps
+        let visibleSlots = allSteps.indices.filter { visible.contains(allSteps[$0]) }
+        for (slot, step) in zip(visibleSlots, reordered) {
+            allSteps[slot] = step
+        }
+        for (index, step) in allSteps.enumerated() {
             step.position = index
         }
         sequence.updatedAt = .now
@@ -102,7 +109,7 @@ extension LibraryModel {
 
     /// Closes gaps in the step positions after a step was removed.
     func renumber(_ sequence: PromptSequence, excluding removedStep: SequenceStep? = nil) {
-        let steps = sequence.orderedSteps.filter { $0 != removedStep && !$0.isDeleted }
+        let steps = sequence.allOrderedSteps.filter { $0 != removedStep && !$0.isDeleted }
         for (index, step) in steps.enumerated() {
             step.position = index
         }

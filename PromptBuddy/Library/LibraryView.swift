@@ -90,16 +90,31 @@ struct LibraryView: View {
         .sheet(item: $library.runningSequence) { sequence in
             SequenceRunnerSheet(sequence: sequence)
         }
+        .sheet(item: $library.historyPrompt) { prompt in
+            RevisionHistorySheet(prompt: prompt)
+        }
         .confirmationDialog(
-            "Prompt löschen?",
+            "Prompt endgültig löschen?",
             isPresented: isConfirmingDeletion,
             presenting: library.promptPendingDeletion
         ) { prompt in
-            Button("Löschen", role: .destructive) {
+            Button("Endgültig löschen", role: .destructive) {
                 library.delete(prompt)
             }
         } message: { prompt in
-            Text("„\(prompt.displayTitle)“ wird auf allen deinen Geräten gelöscht und aus allen Abläufen entfernt.")
+            Text(
+                """
+                „\(prompt.displayTitle)“ wird auf allen deinen Geräten gelöscht, mit seinem Versionsverlauf \
+                und aus allen Abläufen. Das lässt sich nicht widerrufen.
+                """
+            )
+        }
+        .confirmationDialog("Papierkorb leeren?", isPresented: $library.isConfirmingEmptyTrash) {
+            Button("Papierkorb leeren", role: .destructive) {
+                library.emptyTrash()
+            }
+        } message: {
+            Text("Alle Prompts im Papierkorb werden auf allen deinen Geräten endgültig gelöscht.")
         }
         .alert("PromptBuddy", isPresented: isShowingAlert, presenting: library.alertMessage) { _ in
             Button("OK") {}
@@ -107,11 +122,13 @@ struct LibraryView: View {
             Text(message)
         }
         .task {
+            library.purgeExpiredTrash()
             library.mergeDuplicateTags()
             library.applyWidgetUsage()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
+                library.purgeExpiredTrash()
                 library.mergeDuplicateTags()
                 library.applyWidgetUsage()
             }

@@ -47,9 +47,9 @@ extension PromptTag {
         set { colorRawValue = newValue.rawValue }
     }
 
-    /// Number of prompts with this tag.
+    /// Number of prompts with this tag, not counting those in the trash.
     var promptCount: Int {
-        prompts?.count ?? 0
+        (prompts ?? []).count { !$0.isTrashed }
     }
 
     /// Case-insensitive key used to detect duplicate tags.

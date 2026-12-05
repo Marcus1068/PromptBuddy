@@ -91,7 +91,8 @@ extension LibraryModel {
     }
 
     func exportAllPrompts() {
-        let prompts = (try? modelContext.fetch(FetchDescriptor<Prompt>(sortBy: [SortDescriptor(\.title)]))) ?? []
+        let descriptor = FetchDescriptor<Prompt>(predicate: Prompt.inLibrary, sortBy: [SortDescriptor(\.title)])
+        let prompts = (try? modelContext.fetch(descriptor)) ?? []
         export(prompts)
     }
 

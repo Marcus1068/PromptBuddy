@@ -45,8 +45,8 @@ struct PromptListView: View {
                     .contextMenu {
                         PromptContextMenu(prompt: prompt)
                     }
-                    .iOSSwipeToDelete {
-                        library.promptPendingDeletion = prompt
+                    .iOSSwipeToDelete(prompt.isTrashed ? "Endgültig löschen …" : "In den Papierkorb") {
+                        library.requestDeletion(of: prompt)
                     }
             }
         }
@@ -55,12 +55,24 @@ struct PromptListView: View {
         .macRebuild(when: [prompts.count, prompts.count { $0.content.isEmpty }])
         .overlay {
             if prompts.isEmpty {
-                PromptListEmptyView(isSearching: !library.searchText.isEmpty || !library.searchTokens.isEmpty)
+                PromptListEmptyView(
+                    isSearching: !library.searchText.isEmpty || !library.searchTokens.isEmpty,
+                    isTrash: isShowingTrash
+                )
             }
         }
         .navigationTitle(title)
         .navigationSubtitle(Text("\(prompts.count) Prompts"))
         .toolbar {
+            if isShowingTrash {
+                ToolbarItem {
+                    Button("Papierkorb leeren …", systemImage: "trash.slash", role: .destructive) {
+                        library.isConfirmingEmptyTrash = true
+                    }
+                    .disabled(prompts.isEmpty)
+                    .help("Alle Prompts im Papierkorb endgültig löschen")
+                }
+            }
             ToolbarItemGroup {
                 SortMenu()
                 PasteButton(payloadType: String.self) { strings in
@@ -77,7 +89,7 @@ struct PromptListView: View {
             }
         }
         .macDeleteCommand {
-            library.promptPendingDeletion = library.selectedPrompt
+            library.requestDeletion(of: library.selectedPrompt)
         }
         .dropDestination(for: URL.self) { urls, _ in
             library.importFiles(at: urls)
@@ -88,6 +100,10 @@ struct PromptListView: View {
         .onChange(of: library.sidebarSelection) {
             if restoresSelection { library.restoreSelection(from: prompts) }
         }
+    }
+
+    private var isShowingTrash: Bool {
+        library.sidebarSelection == .trash
     }
 
     /// Whether the last selected prompt comes back by itself. Not on iPhone: there a selection opens the editor,
@@ -110,6 +126,8 @@ struct PromptListView: View {
             String(localized: "Zuletzt verwendet")
         case .untagged:
             String(localized: "Ohne Tags")
+        case .trash:
+            String(localized: "Papierkorb")
         case .tag(let id):
             tags.first { $0.persistentModelID == id }?.name ?? String(localized: "Tag")
         }

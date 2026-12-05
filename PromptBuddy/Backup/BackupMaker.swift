@@ -26,7 +26,11 @@ import SwiftData
 enum BackupMaker {
     /// The whole library.
     static func makeBackup(from modelContext: ModelContext, appVersion: String, date: Date = .now) -> LibraryBackup {
-        let prompts = (try? modelContext.fetch(FetchDescriptor<Prompt>(sortBy: [SortDescriptor(\.createdAt)]))) ?? []
+        let promptDescriptor = FetchDescriptor<Prompt>(
+            predicate: Prompt.inLibrary,
+            sortBy: [SortDescriptor(\.createdAt)]
+        )
+        let prompts = (try? modelContext.fetch(promptDescriptor)) ?? []
         let tags = (try? modelContext.fetch(FetchDescriptor<PromptTag>(sortBy: [SortDescriptor(\.name)]))) ?? []
         let sequences = (try? modelContext.fetch(
             FetchDescriptor<PromptSequence>(sortBy: [SortDescriptor(\.createdAt)])

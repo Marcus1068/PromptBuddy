@@ -26,7 +26,7 @@ import SwiftUI
 struct MenuBarPromptsView: View {
     @Environment(LibraryModel.self) private var library
     @Environment(\.openWindow) private var openWindow
-    @Query private var prompts: [Prompt]
+    @Query(filter: Prompt.inLibrary) private var prompts: [Prompt]
     @State private var searchText = ""
     @State private var promptToFill: Prompt?
     @State private var values: [String: String] = [:]

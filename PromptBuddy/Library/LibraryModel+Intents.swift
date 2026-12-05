@@ -34,7 +34,7 @@ extension LibraryModel {
     /// Gives every prompt without a `uuid` one, for example prompts created before shortcuts existed
     /// or synced from an older app version. The new values sync to the other devices.
     func assignMissingIdentifiers() {
-        let prompts = allPrompts()
+        let prompts = (try? modelContext.fetch(FetchDescriptor<Prompt>())) ?? []
         var changed = false
         for prompt in prompts where prompt.uuid == nil {
             prompt.uuid = UUID()
@@ -104,6 +104,6 @@ extension LibraryModel {
     }
 
     private func allPrompts() -> [Prompt] {
-        (try? modelContext.fetch(FetchDescriptor<Prompt>())) ?? []
+        (try? modelContext.fetch(FetchDescriptor<Prompt>(predicate: Prompt.inLibrary))) ?? []
     }
 }

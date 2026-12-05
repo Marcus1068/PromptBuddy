@@ -27,7 +27,7 @@ extension Prompt {
     /// shared and filled in; the editor keeps showing the references.
     var expandedContent: String {
         guard SnippetExpander.containsSnippets(content), let modelContext else { return content }
-        let prompts = (try? modelContext.fetch(FetchDescriptor<Prompt>())) ?? []
+        let prompts = (try? modelContext.fetch(FetchDescriptor<Prompt>(predicate: Prompt.inLibrary))) ?? []
         var contents: [String: String] = [:]
         for prompt in prompts.sorted(by: { $0.createdAt < $1.createdAt }) {
             let key = SnippetExpander.key(for: prompt.title)

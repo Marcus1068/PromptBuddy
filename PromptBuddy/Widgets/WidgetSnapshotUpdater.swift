@@ -27,7 +27,7 @@ import WidgetKit
 /// Keeps the widget snapshot up to date. It has no visible content; place it in the background of the main view.
 /// Changes are collected for a moment, so typing in the editor doesn't reload the widgets on every key press.
 struct WidgetSnapshotUpdater: View {
-    @Query private var prompts: [Prompt]
+    @Query(filter: Prompt.inLibrary) private var prompts: [Prompt]
 
     private static let logger = Logger(subsystem: "de.marcus-deuss.PromptBuddy", category: "WidgetSnapshot")
 
