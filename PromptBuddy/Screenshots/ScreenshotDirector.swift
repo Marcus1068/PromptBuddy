@@ -31,8 +31,16 @@ struct ScreenshotDirector: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     #endif
 
+    /// The width of the library window, to leave out the inspector where it would squeeze the editor.
+    @State private var width: CGFloat = 0
+
     var body: some View {
         Color.clear
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.size.width
+            } action: { newWidth in
+                width = newWidth
+            }
             .task {
                 // Let the window and its columns settle before opening sheets.
                 try? await Task.sleep(for: .milliseconds(600))
@@ -62,7 +70,7 @@ struct ScreenshotDirector: View {
             // On iPhone the list is the library; selecting a prompt would cover it with the editor.
             guard !isCompact else { return }
             library.selectedPrompt = prompt(content.featuredTitle)
-            library.showsInspector = true
+            library.showsInspector = width >= 1100
         case .fill:
             library.selectedPrompt = prompt(content.fillTitle)
             if let fillPrompt = prompt(content.fillTitle) {
