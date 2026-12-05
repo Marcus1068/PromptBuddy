@@ -57,6 +57,9 @@ Built with SwiftUI, SwiftData and CloudKit in the Liquid Glass design of macOS 2
 - `{{Name}}` or `<Name>` in the text is asked for in its own window before copying and sharing, with a live preview of the finished text. The same name in several places is asked for only once.
 - **Matching input fields:** Names like `<Path>`, `<Folder>` or `<file.zip>` get a file picker and accept files dropped from Finder. `<URL>` or `<Link>` is checked for a valid address. Names like `<Count>` or `<Year>` get a keyboard with digits on iPhone and iPad. English and German names are recognized.
 - Recently entered values are suggested.
+- **Default values:** `{{Language=Swift}}` starts with "Swift" already filled in. It can be changed or left as it is.
+- **Choices:** `{{Tone:formal|casual|short}}` shows a picker with these options instead of a text field. The first option is preselected.
+- **Snippets:** `{{>Role Expert}}` inserts the text of the prompt titled "Role Expert" when copying, sharing and filling in, so recurring parts are kept in one place. Snippets can contain placeholders and other snippets. Unknown titles and a prompt that includes itself stay as written. The editor keeps showing the reference.
 - **What counts as `<Name>`:** The name starts with a letter or digit and contains only letters, digits, spaces, `-`, `_` and `.` (at most 40 characters, no period at the end). So `<ProjectFolder>`, `<file.zip>`, `<11>` and `<0.12.0>` are recognized.
 - **What stays as written:** XML sections like `<rules>…</rules>`, HTML tags like `<br>` or `<details>`, generics like `Array<String>`, links and email addresses in angle brackets, paths like `<C:\Project>`, arrows like `<-` and anything in Markdown code.
 - Recognizing `<Name>` can be turned off in Settings under *Editor*. Then only `{{Name}}` counts.

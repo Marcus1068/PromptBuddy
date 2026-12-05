@@ -44,6 +44,6 @@ struct GetPromptTextIntent: AppIntent {
         guard let stored = library.prompt(withUUID: prompt.id) else {
             throw PromptIntentError.promptNotFound
         }
-        return .result(value: stored.content)
+        return .result(value: stored.expandedContent)
     }
 }

@@ -21,23 +21,33 @@
 
 import SwiftUI
 
-/// Input fields for a list of placeholder names, with earlier values as suggestions.
+/// Input fields for placeholders: a picker for placeholders with options, otherwise a text field with earlier values
+/// as suggestions.
 struct PlaceholderFormView: View {
     @Environment(LibraryModel.self) private var library
-    let names: [String]
+    let definitions: [PlaceholderDefinition]
     @Binding var values: [String: String]
     @FocusState private var focusedName: String?
 
+    /// The names of the text fields, so Return skips pickers.
+    private var textFieldNames: [String] {
+        definitions.filter { !$0.isChoice }.map(\.name)
+    }
+
     var body: some View {
-        ForEach(names, id: \.self) { name in
-            PlaceholderField(
-                name: name,
-                suggestions: library.placeholderHistory(for: name),
-                value: binding(for: name),
-                focus: $focusedName,
-                isLast: name == names.last
-            ) {
-                focusedName = PlaceholderFocus.name(after: name, in: names)
+        ForEach(definitions, id: \.name) { definition in
+            if definition.isChoice {
+                PlaceholderChoiceField(definition: definition, value: binding(for: definition.name))
+            } else {
+                PlaceholderField(
+                    name: definition.name,
+                    suggestions: library.placeholderHistory(for: definition.name),
+                    value: binding(for: definition.name),
+                    focus: $focusedName,
+                    isLast: definition.name == textFieldNames.last
+                ) {
+                    focusedName = PlaceholderFocus.name(after: definition.name, in: textFieldNames)
+                }
             }
         }
     }

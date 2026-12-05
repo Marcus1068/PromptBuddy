@@ -57,6 +57,9 @@ Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26 u
 - `{{Name}}` oder `<Name>` im Text wird vor dem Kopieren und Teilen in einem eigenen Fenster abgefragt, mit Live-Vorschau des fertigen Textes. Derselbe Name an mehreren Stellen wird nur einmal abgefragt.
 - **Passende Eingabefelder:** Namen wie `<Pfad>`, `<Ordner>` oder `<datei.zip>` bekommen eine Dateiauswahl und nehmen Dateien aus dem Finder per Drag & Drop an. `<URL>` oder `<Link>` wird auf eine gültige Adresse geprüft. Namen wie `<Anzahl>` oder `<Jahr>` bekommen auf iPhone und iPad eine Tastatur mit Ziffern.
 - Zuletzt eingegebene Werte werden vorgeschlagen.
+- **Standardwerte:** `{{Sprache=Swift}}` ist schon mit „Swift“ ausgefüllt. Der Wert lässt sich ändern oder einfach übernehmen.
+- **Auswahllisten:** `{{Ton:förmlich|locker|knapp}}` zeigt statt eines Textfelds eine Auswahl mit diesen Optionen. Die erste ist vorausgewählt.
+- **Textbausteine:** `{{>Rolle Experte}}` setzt beim Kopieren, Teilen und Ausfüllen den Text des Prompts mit dem Titel „Rolle Experte“ ein. So stehen wiederkehrende Teile nur an einer Stelle. Bausteine dürfen selbst Platzhalter und Bausteine enthalten. Unbekannte Titel und ein Prompt, der sich selbst einbindet, bleiben unverändert stehen. Im Editor bleibt der Verweis sichtbar.
 - **Was als `<Name>` zählt:** Der Name beginnt mit einem Buchstaben oder einer Ziffer und enthält nur Buchstaben, Ziffern, Leerzeichen, `-`, `_` und `.` (höchstens 40 Zeichen, kein Punkt am Ende). So werden `<Projektordner>`, `<datei.zip>`, `<11>` und `<0.12.0>` erkannt.
 - **Was unverändert bleibt:** XML-Abschnitte wie `<rules>…</rules>`, HTML-Tags wie `<br>` oder `<details>`, Generics wie `Array<String>`, Links und Mail-Adressen in spitzen Klammern, Pfade wie `<C:\Projekt>`, Pfeile wie `<-` und alles in Markdown-Code.
 - Die Erkennung von `<Name>` lässt sich in den Einstellungen unter *Editor* abschalten. Dann zählt nur noch `{{Name}}`.

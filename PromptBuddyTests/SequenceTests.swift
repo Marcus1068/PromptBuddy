@@ -116,14 +116,14 @@ struct SequenceTests {
             .init(id: 0, title: "Eins", content: "Plane {{Projekt}}"),
             .init(id: 1, title: "Zwei", content: "Teste {{Projekt}} mit {{Tool}}")
         ])
-        #expect(runner.allPlaceholders == ["Projekt", "Tool"])
+        #expect(runner.allPlaceholders.map(\.name) == ["Projekt", "Tool"])
 
         runner.values["Projekt"] = "PromptBuddy"
         #expect(runner.copyCurrentStep() == "Plane PromptBuddy")
         #expect(!runner.isLastStep)
 
         runner.advance()
-        #expect(runner.currentPlaceholders == ["Projekt", "Tool"])
+        #expect(runner.currentPlaceholders.map(\.name) == ["Projekt", "Tool"])
         #expect(runner.renderedCurrentStep == "Teste PromptBuddy mit {{Tool}}")
         #expect(runner.isLastStep)
 

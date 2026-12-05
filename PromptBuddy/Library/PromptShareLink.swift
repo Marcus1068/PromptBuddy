@@ -34,7 +34,7 @@ struct PromptShareLink: View {
             if prompt.placeholders.isEmpty {
                 ShareLink(
                     "Teilen …",
-                    item: prompt.content,
+                    item: prompt.expandedContent,
                     subject: Text(prompt.displayTitle)
                 )
             } else {

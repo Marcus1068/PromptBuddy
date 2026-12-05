@@ -28,4 +28,13 @@ nonisolated struct PlaceholderMatch: Equatable, Sendable {
     /// The name without brackets and surrounding whitespace.
     let name: String
     let syntax: PlaceholderSyntax
+    /// The default value of `{{Name=Wert}}`.
+    var defaultValue: String?
+    /// The options of `{{Name:a|b|c}}`.
+    var options: [String] = []
+
+    /// The name with its default value and options.
+    var definition: PlaceholderDefinition {
+        PlaceholderDefinition(name: name, defaultValue: defaultValue, options: options)
+    }
 }

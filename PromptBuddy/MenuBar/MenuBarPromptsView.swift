@@ -100,7 +100,10 @@ struct MenuBarPromptsView: View {
             library.copy(prompt)
             showCopied(prompt)
         } else {
-            values = library.rememberedPlaceholderValues(for: prompt.placeholders)
+            values = PlaceholderDefinition.initialValues(
+                for: prompt.placeholderDefinitions,
+                remembered: library.rememberedPlaceholderValues(for: prompt.placeholders)
+            )
             promptToFill = prompt
         }
     }

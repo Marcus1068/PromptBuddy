@@ -28,6 +28,8 @@ import Observation
 final class PlaceholderFillModel {
     let text: String
     let names: [String]
+    /// The placeholders with their default values and options, in the order of `names`.
+    let definitions: [PlaceholderDefinition]
     /// The text split into plain parts and placeholders, for the preview.
     let segments: [PlaceholderSegment]
     var values: [String: String]
@@ -39,14 +41,19 @@ final class PlaceholderFillModel {
         recognizesAngleBrackets: Bool = PlaceholderSettings.recognizesAngleBrackets
     ) {
         self.text = text
-        self.names = PlaceholderParser.placeholders(in: text, recognizesAngleBrackets: recognizesAngleBrackets)
+        let definitions = PlaceholderParser.definitions(in: text, recognizesAngleBrackets: recognizesAngleBrackets)
+        self.definitions = definitions
+        self.names = definitions.map(\.name)
         self.segments = PlaceholderParser.segments(of: text, recognizesAngleBrackets: recognizesAngleBrackets)
-        self.values = values
+        self.values = PlaceholderDefinition.initialValues(for: definitions, remembered: values)
     }
 
-    /// The entered value for a placeholder, without surrounding whitespace.
+    /// The entered value for a placeholder, without surrounding whitespace. Falls back to the default value or
+    /// first option.
     func value(for name: String) -> String {
-        values[name, default: ""].trimmingCharacters(in: .whitespacesAndNewlines)
+        let entered = values[name, default: ""].trimmingCharacters(in: .whitespacesAndNewlines)
+        guard entered.isEmpty else { return entered }
+        return definitions.first { $0.name == name }?.fallbackValue ?? ""
     }
 
     var filledCount: Int {
@@ -73,5 +80,10 @@ final class PlaceholderFillModel {
             }
         }
         .joined()
+    }
+
+    /// Sets the values the form starts with: default values and options of this text, otherwise remembered ones.
+    func applyInitialValues(remembered: [String: String]) {
+        values = PlaceholderDefinition.initialValues(for: definitions, remembered: remembered)
     }
 }

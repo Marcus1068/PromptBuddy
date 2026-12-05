@@ -49,17 +49,20 @@ final class SequenceRunner {
         steps.indices.contains(currentIndex) ? steps[currentIndex] : nil
     }
 
-    /// Placeholders in the current step.
-    var currentPlaceholders: [String] {
-        currentStep.map { PlaceholderParser.placeholders(in: $0.content) } ?? []
+    /// Placeholders in the current step, with their default values and options.
+    var currentPlaceholders: [PlaceholderDefinition] {
+        currentStep.map { PlaceholderParser.definitions(in: $0.content) } ?? []
     }
 
-    /// All placeholders across the run, in order of first appearance.
-    var allPlaceholders: [String] {
-        var seen = Set<String>()
-        return steps
-            .flatMap { PlaceholderParser.placeholders(in: $0.content) }
-            .filter { seen.insert($0).inserted }
+    /// All placeholders across the run, in order of first appearance. A default value or options declared in any
+    /// step count for the whole run.
+    var allPlaceholders: [PlaceholderDefinition] {
+        PlaceholderParser.definitions(in: steps.map(\.content).joined(separator: "\n"))
+    }
+
+    /// Sets the values the run starts with: default values and options, otherwise remembered ones.
+    func applyInitialValues(remembered: [String: String]) {
+        values = PlaceholderDefinition.initialValues(for: allPlaceholders, remembered: remembered)
     }
 
     /// The current step split into plain text and placeholders, for the preview.

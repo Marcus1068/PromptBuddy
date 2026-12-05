@@ -38,7 +38,7 @@ struct SequenceRunnerStepView: View {
 
                 if !runner.currentPlaceholders.isEmpty {
                     Section("Platzhalter") {
-                        PlaceholderFormView(names: runner.currentPlaceholders, values: $runner.values)
+                        PlaceholderFormView(definitions: runner.currentPlaceholders, values: $runner.values)
                     }
                 }
 

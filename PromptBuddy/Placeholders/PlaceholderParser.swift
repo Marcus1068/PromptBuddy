@@ -23,6 +23,9 @@ import Foundation
 
 /// Finds and fills placeholders in prompt text: `{{Name}}` and, optionally, `<Name>`.
 ///
+/// Braces may also declare a default value, `{{Name=Wert}}`, or options, `{{Name:a|b|c}}`; see
+/// ``PlaceholderDefinition``. `{{>Titel}}` is a snippet, not a placeholder.
+///
 /// Prompts often contain angle brackets that are *not* placeholders, so `<Name>` only counts when
 /// - the name starts with a letter or digit and contains only letters, digits, spaces, `-`, `_` and `.` (at most
 ///   40 characters, not ending in `.`), so file names like `<datei.zip>` and versions like `<0.12.0>` count,
@@ -59,8 +62,14 @@ nonisolated enum PlaceholderParser {
         recognizesAngleBrackets: Bool = PlaceholderSettings.recognizesAngleBrackets
     ) -> [PlaceholderMatch] {
         let braceMatches = text.matches(of: pattern).compactMap { match -> PlaceholderMatch? in
-            let name = clean(match.output.1)
-            return name.isEmpty ? nil : PlaceholderMatch(range: match.range, name: name, syntax: .braces)
+            guard let definition = PlaceholderDefinition(braceContent: match.output.1) else { return nil }
+            return PlaceholderMatch(
+                range: match.range,
+                name: definition.name,
+                syntax: .braces,
+                defaultValue: definition.defaultValue,
+                options: definition.options
+            )
         }
         guard recognizesAngleBrackets else { return braceMatches }
 
@@ -92,23 +101,56 @@ nonisolated enum PlaceholderParser {
             .filter { seen.insert($0).inserted }
     }
 
+    /// The distinct placeholders with their default values and options, in order of first appearance. When a name
+    /// appears more than once, the first declared default value and options count for all occurrences.
+    static func definitions(
+        in text: String,
+        recognizesAngleBrackets: Bool = PlaceholderSettings.recognizesAngleBrackets
+    ) -> [PlaceholderDefinition] {
+        var definitions: [PlaceholderDefinition] = []
+        var indices: [String: Int] = [:]
+        for match in matches(in: text, recognizesAngleBrackets: recognizesAngleBrackets) {
+            if let index = indices[match.name] {
+                definitions[index].merge(match.definition)
+            } else {
+                indices[match.name] = definitions.count
+                definitions.append(match.definition)
+            }
+        }
+        return definitions
+    }
+
     // MARK: - Filling
 
-    /// Replaces each placeholder that has a non-empty value. Placeholders without a value are left as they are.
+    /// Replaces each placeholder with its value. Without a value, the default value or first option is used;
+    /// placeholders without any of these are left as they are.
     static func fill(
         _ text: String,
         with values: [String: String],
         recognizesAngleBrackets: Bool = PlaceholderSettings.recognizesAngleBrackets
     ) -> String {
-        segments(of: text, recognizesAngleBrackets: recognizesAngleBrackets).map { segment in
+        let fallbacks = fallbackValues(in: text, recognizesAngleBrackets: recognizesAngleBrackets)
+        return segments(of: text, recognizesAngleBrackets: recognizesAngleBrackets).map { segment in
             switch segment {
             case .text(let string):
                 string
             case .placeholder(let name, let original):
-                values[name].flatMap { $0.isEmpty ? nil : $0 } ?? original
+                values[name].flatMap { $0.isEmpty ? nil : $0 } ?? fallbacks[name] ?? original
             }
         }
         .joined()
+    }
+
+    /// The default value or first option of each placeholder that has one.
+    static func fallbackValues(
+        in text: String,
+        recognizesAngleBrackets: Bool = PlaceholderSettings.recognizesAngleBrackets
+    ) -> [String: String] {
+        var fallbacks: [String: String] = [:]
+        for definition in definitions(in: text, recognizesAngleBrackets: recognizesAngleBrackets) {
+            fallbacks[definition.name] = definition.fallbackValue
+        }
+        return fallbacks
     }
 
     /// The text split into plain parts and placeholders.
@@ -176,9 +218,5 @@ nonisolated enum PlaceholderParser {
             ranges.append(start..<text.endIndex)
         }
         return ranges
-    }
-
-    private static func clean(_ name: Substring) -> String {
-        name.trimmingCharacters(in: .whitespaces)
     }
 }

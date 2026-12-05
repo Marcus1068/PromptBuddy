@@ -44,7 +44,7 @@ struct SequenceRunnerSheet: View {
             SequenceRunner.Step(
                 id: index,
                 title: step.prompt?.displayTitle ?? String(localized: "Gelöschter Prompt"),
-                content: step.prompt?.content ?? ""
+                content: step.prompt?.expandedContent ?? ""
             )
         }
         _runner = State(initialValue: SequenceRunner(steps: snapshots))
@@ -93,7 +93,9 @@ struct SequenceRunnerSheet: View {
         }
         .macMinimumSize(width: 760, height: 500)
         .onAppear {
-            runner.values = library.rememberedPlaceholderValues(for: runner.allPlaceholders)
+            runner.applyInitialValues(
+                remembered: library.rememberedPlaceholderValues(for: runner.allPlaceholders.map(\.name))
+            )
         }
     }
 

@@ -34,7 +34,7 @@ struct PlaceholderFillSheet: View {
     init(prompt: Prompt, action: PlaceholderFillAction) {
         self.prompt = prompt
         self.action = action
-        _model = State(initialValue: PlaceholderFillModel(text: prompt.content))
+        _model = State(initialValue: PlaceholderFillModel(text: prompt.expandedContent))
     }
 
     var body: some View {
@@ -70,7 +70,7 @@ struct PlaceholderFillSheet: View {
         .macMinimumSize(width: 760, height: 440)
         .navigationTitle(prompt.displayTitle)
         .onAppear {
-            model.values = library.rememberedPlaceholderValues(for: model.names)
+            model.applyInitialValues(remembered: library.rememberedPlaceholderValues(for: model.names))
         }
     }
 

@@ -28,7 +28,7 @@ extension PromptEntity {
         self.init(
             id: id,
             title: prompt.displayTitle,
-            content: prompt.content,
+            content: prompt.expandedContent,
             preview: prompt.previewText,
             tags: prompt.sortedTags.map(\.name),
             isFavorite: prompt.isFavorite,

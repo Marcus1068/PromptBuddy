@@ -40,10 +40,12 @@ nonisolated enum MarkdownTokenizer {
         return tokens
     }
 
-    /// Tokens for every `{{placeholder}}` and, if enabled, `<placeholder>`.
+    /// Tokens for every `{{placeholder}}`, `{{>snippet}}` and, if enabled, `<placeholder>`.
     static func placeholderTokens(in text: String, recognizesAngleBrackets: Bool = true) -> [MarkdownToken] {
-        PlaceholderParser.matches(in: text, recognizesAngleBrackets: recognizesAngleBrackets).map {
-            MarkdownToken(kind: .placeholder, range: $0.range)
+        let placeholders = PlaceholderParser.matches(in: text, recognizesAngleBrackets: recognizesAngleBrackets)
+            .map(\.range)
+        return (placeholders + SnippetExpander.ranges(in: text)).map {
+            MarkdownToken(kind: .placeholder, range: $0)
         }
     }
 

@@ -31,7 +31,7 @@ extension LibraryModel {
     /// Copies a prompt. Prompts with placeholders first ask for the values.
     func copy(_ prompt: Prompt) {
         if prompt.placeholders.isEmpty {
-            Clipboard.copy(prompt.content)
+            Clipboard.copy(prompt.expandedContent)
             prompt.markUsed()
             save()
         } else {
@@ -41,7 +41,7 @@ extension LibraryModel {
 
     /// Copies a prompt with its placeholders replaced and, if wanted, remembers the values for next time.
     func copy(_ prompt: Prompt, filledWith values: [String: String], remember: Bool = true) {
-        Clipboard.copy(PlaceholderParser.fill(prompt.content, with: values))
+        Clipboard.copy(PlaceholderParser.fill(prompt.expandedContent, with: values))
         recordUse(of: prompt, values: values, remember: remember)
     }
 

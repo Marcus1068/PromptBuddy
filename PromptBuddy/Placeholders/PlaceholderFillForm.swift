@@ -29,7 +29,7 @@ struct PlaceholderFillForm: View {
     var body: some View {
         Form {
             Section {
-                PlaceholderFormView(names: model.names, values: $model.values)
+                PlaceholderFormView(definitions: model.definitions, values: $model.values)
             } header: {
                 Text("Platzhalter")
             } footer: {

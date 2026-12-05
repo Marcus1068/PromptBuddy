@@ -95,9 +95,9 @@ extension Prompt {
         (tags ?? []).sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
-    /// The `{{placeholder}}` names in the content, in order of appearance.
+    /// The `{{placeholder}}` names in the content, including those of inserted snippets, in order of appearance.
     var placeholders: [String] {
-        PlaceholderParser.placeholders(in: content)
+        PlaceholderParser.placeholders(in: expandedContent)
     }
 
     /// The sequences this prompt belongs to, with its 1-based step number in each.

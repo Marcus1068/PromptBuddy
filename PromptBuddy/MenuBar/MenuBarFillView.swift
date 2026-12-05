@@ -41,7 +41,7 @@ struct MenuBarFillView: View {
             }
 
             Form {
-                PlaceholderFormView(names: prompt.placeholders, values: $values)
+                PlaceholderFormView(definitions: prompt.placeholderDefinitions, values: $values)
             }
             .formStyle(.grouped)
 

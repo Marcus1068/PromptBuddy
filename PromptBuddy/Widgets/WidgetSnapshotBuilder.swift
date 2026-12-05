@@ -54,7 +54,7 @@ enum WidgetSnapshotBuilder {
         return WidgetPromptItem(
             id: uuid.uuidString,
             title: prompt.displayTitle,
-            content: prompt.content,
+            content: prompt.expandedContent,
             hasPlaceholders: !prompt.placeholders.isEmpty,
             isFavorite: prompt.isFavorite,
             lastUsedAt: prompt.lastUsedAt,
