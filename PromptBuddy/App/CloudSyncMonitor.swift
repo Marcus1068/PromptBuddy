@@ -19,6 +19,7 @@
 //  along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 
+import CloudKit
 import CoreData
 import Foundation
 import OSLog
@@ -77,6 +78,8 @@ final class CloudSyncMonitor {
         let isFinished: Bool
         let succeeded: Bool
         let errorDescription: String?
+        /// For a partial failure, why CloudKit refused each record; the overall message alone says nothing.
+        let recordErrors: [String]
         let endDate: Date?
 
         nonisolated init(_ event: NSPersistentCloudKitContainer.Event) {
@@ -88,8 +91,22 @@ final class CloudSyncMonitor {
             }
             isFinished = event.endDate != nil
             succeeded = event.succeeded
-            errorDescription = event.error?.localizedDescription
+            recordErrors = event.error.map(Self.recordErrors(in:)) ?? []
+            errorDescription = recordErrors.first ?? event.error?.localizedDescription
             endDate = event.endDate
+        }
+
+        /// The distinct reasons in a partial failure, with the server's own message where CloudKit sends one,
+        /// for example a record type or field missing from the Production schema.
+        nonisolated private static func recordErrors(in error: any Error) -> [String] {
+            guard let ckError = error as? CKError, ckError.code == .partialFailure,
+                  let partialErrors = ckError.partialErrorsByItemID else { return [] }
+            let reasons = partialErrors.values.map { itemError in
+                let nsError = itemError as NSError
+                let serverMessage = nsError.userInfo["ServerErrorDescription"] as? String
+                return "\(serverMessage ?? nsError.localizedDescription) (CKError \(nsError.code))"
+            }
+            return Set(reasons).sorted()
         }
     }
 
@@ -109,6 +126,9 @@ final class CloudSyncMonitor {
         } else {
             let message = update.errorDescription ?? String(localized: "Unbekannter Fehler")
             logger.error("CloudKit \(update.kind, privacy: .public) failed: \(message, privacy: .public)")
+            for reason in update.recordErrors {
+                logger.error("CloudKit record error: \(reason, privacy: .public)")
+            }
             state = .failed(message)
         }
     }
