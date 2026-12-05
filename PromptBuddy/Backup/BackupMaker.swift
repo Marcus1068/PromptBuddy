@@ -22,15 +22,42 @@
 import Foundation
 import SwiftData
 
-/// Collects all prompts, tags and sequences of a library into a `LibraryBackup`.
+/// Collects prompts, tags and sequences into a `LibraryBackup`: the whole library, or a single sequence to share.
 enum BackupMaker {
+    /// The whole library.
     static func makeBackup(from modelContext: ModelContext, appVersion: String, date: Date = .now) -> LibraryBackup {
         let prompts = (try? modelContext.fetch(FetchDescriptor<Prompt>(sortBy: [SortDescriptor(\.createdAt)]))) ?? []
         let tags = (try? modelContext.fetch(FetchDescriptor<PromptTag>(sortBy: [SortDescriptor(\.name)]))) ?? []
         let sequences = (try? modelContext.fetch(
             FetchDescriptor<PromptSequence>(sortBy: [SortDescriptor(\.createdAt)])
         )) ?? []
+        return makeBackup(prompts: prompts, tags: tags, sequences: sequences, appVersion: appVersion, date: date)
+    }
 
+    /// One sequence with the prompts of its steps and their tags, for exporting or sharing it. A prompt used in
+    /// several steps is included once.
+    static func makeBackup(of sequence: PromptSequence, appVersion: String, date: Date = .now) -> LibraryBackup {
+        var included = Set<PersistentIdentifier>()
+        let prompts = sequence.orderedSteps
+            .compactMap(\.prompt)
+            .filter { $0.modelContext != nil && included.insert($0.persistentModelID).inserted }
+
+        var tagIDs = Set<PersistentIdentifier>()
+        let tags = prompts
+            .flatMap(\.sortedTags)
+            .filter { tagIDs.insert($0.persistentModelID).inserted }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+
+        return makeBackup(prompts: prompts, tags: tags, sequences: [sequence], appVersion: appVersion, date: date)
+    }
+
+    private static func makeBackup(
+        prompts: [Prompt],
+        tags: [PromptTag],
+        sequences: [PromptSequence],
+        appVersion: String,
+        date: Date
+    ) -> LibraryBackup {
         var ids: [PersistentIdentifier: UUID] = [:]
         let backupPrompts = prompts.map { prompt in
             let id = UUID()

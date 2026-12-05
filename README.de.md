@@ -105,6 +105,10 @@ Siri versteht zum Beispiel „Kopiere Code-Review mit PromptBuddy“ oder „Neu
 
 *Ablage → Backup erstellen …* (⌥⌘B) sichert alle Prompts mit Tags, Favoriten und Abläufen samt Reihenfolge als ZIP-Datei an einem frei wählbaren Ort. *Backup wiederherstellen …* spielt sie wieder ein. Was schon vorhanden ist, wird erkannt und übersprungen. Danach meldet die App, wie viel importiert wurde.
 
+### Abläufe teilen
+
+Das Kontextmenü eines Ablaufs in der Seitenleiste bietet *Ablauf exportieren …* und *Teilen …*. Beides erzeugt eine ZIP-Datei mit dem Ablauf und nur den Prompts und Tags, die er verwendet, etwa um ihn per AirDrop oder Mail an Kolleg:innen zu schicken. Empfänger importieren sie mit *Importieren …* oder indem sie die Datei auf die Prompt-Liste ziehen. Vorhandene Prompts werden wiederverwendet statt verdoppelt.
+
 ### Drucken (Mac)
 
 *Ablage → Prompt drucken …* (⌘P) druckt den Prompt im Editor. Ist links ein Ablauf gewählt, heißt der Befehl *Ablauf drucken …* und druckt den ganzen Ablauf mit allen Schritten. Beides gibt es auch im Kontextmenü von Prompt und Ablauf.

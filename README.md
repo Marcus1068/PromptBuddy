@@ -105,6 +105,10 @@ Siri understands, for example, “Copy Code Review with PromptBuddy” or “New
 
 *File → Create Backup…* (⌥⌘B) saves all prompts with tags, favorites and sequences, including their order, as a ZIP file to a location of your choice. *Restore Backup…* brings them back. Anything that already exists is recognized and skipped. Afterwards the app reports how much was imported.
 
+### Sharing sequences
+
+The context menu of a sequence in the sidebar offers *Export Sequence…* and *Share…*. Both create a ZIP file with the sequence and only the prompts and tags it uses, for example to send it to a colleague by AirDrop or Mail. The receiver imports it with *Import…* or by dropping it on the prompt list. Prompts that already exist are reused instead of duplicated.
+
 ### Printing (Mac)
 
 *File → Print Prompt…* (⌘P) prints the prompt in the editor. When a sequence is selected in the sidebar, the command reads *Print Sequence…* and prints the whole sequence with all its steps. Both are also in the context menus of prompts and sequences.

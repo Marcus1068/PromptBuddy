@@ -1,6 +1,66 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "Ablauf" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sequence"
+          }
+        }
+      }
+    },
+    "Ablauf exportieren …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export Sequence…"
+          }
+        }
+      }
+    },
+    "Ablauf mit seinen Prompts als Datei teilen, etwa per AirDrop" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share the sequence with its prompts as a file, for example by AirDrop"
+          }
+        }
+      }
+    },
+    "Ablauf – %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sequence – %@"
+          }
+        }
+      }
+    },
+    "Ablauf „%@“ exportiert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exported sequence “%@”."
+          }
+        }
+      }
+    },
+    "Der Ablauf konnte nicht exportiert werden: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sequence could not be exported: %@"
+          }
+        }
+      }
+    },
     "„%@“ hat Platzhalter. Öffne PromptBuddy, um sie auszufüllen." : {
       "localizations" : {
         "en" : {

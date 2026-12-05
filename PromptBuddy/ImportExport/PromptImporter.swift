@@ -24,8 +24,9 @@ import UniformTypeIdentifiers
 
 /// Reads prompt files and folders chosen by the user or dropped on the window.
 nonisolated enum PromptImporter {
-    /// Content types offered in the open panel.
-    static let importableTypes: [UTType] = [.plainText, .folder]
+    /// Content types offered in the open panel. ZIP files are exported sequences or backups, which the library
+    /// restores instead of reading them here.
+    static let importableTypes: [UTType] = [.plainText, .folder, .zip]
         + [UTType("net.daringfireball.markdown")].compactMap(\.self)
 
     /// File extensions that are imported when a folder is chosen.

@@ -93,16 +93,19 @@ nonisolated enum PromptFileCodec {
 
     /// A safe file name for a prompt, including the extension for its format.
     static func fileName(for file: PromptFile) -> String {
+        "\(safeBaseName(file.title, fallback: "Prompt")).\(file.format.fileExtension)"
+    }
+
+    /// `name` without characters that file systems reject, leading dots or line breaks, at most 100 characters
+    /// long. Without an extension. `fallback` is used when nothing is left.
+    static func safeBaseName(_ name: String, fallback: String) -> String {
         let forbidden: Set<Character> = ["/", "\\", ":", "*", "?", "\"", "<", ">", "|"]
-        var base = String(file.title.map { forbidden.contains($0) || $0.isNewline ? "-" : $0 })
+        var base = String(name.map { forbidden.contains($0) || $0.isNewline ? "-" : $0 })
             .trimmingCharacters(in: .whitespaces)
         while base.hasPrefix(".") {
             base.removeFirst()
         }
-        if base.isEmpty {
-            base = "Prompt"
-        }
-        return "\(base.prefix(100)).\(file.format.fileExtension)"
+        return base.isEmpty ? fallback : String(base.prefix(100))
     }
 
     /// Makes file names unique (ignoring case) by appending " 2", " 3", … before the extension.

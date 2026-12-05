@@ -25,7 +25,23 @@ import UniformTypeIdentifiers
 
 /// Importing prompt files and preparing exports.
 extension LibraryModel {
+    /// Imports prompt files and folders. ZIP files, such as exported sequences and backups, are restored like a
+    /// backup, so their sequences and tags come along.
     func importFiles(at urls: [URL]) {
+        let archives = urls.filter { $0.pathExtension.lowercased() == "zip" }
+        let files = urls.filter { $0.pathExtension.lowercased() != "zip" }
+        var messages: [String] = []
+        if !files.isEmpty {
+            messages.append(importPromptFiles(at: files))
+        }
+        for archive in archives {
+            messages.append(restoreMessage(from: archive))
+        }
+        alertMessage = messages.joined(separator: "\n\n")
+    }
+
+    /// Imports Markdown and text files and returns what to tell the user.
+    private func importPromptFiles(at urls: [URL]) -> String {
         let result = PromptImporter.loadFiles(at: urls)
         for file in result.files {
             let prompt = Prompt(title: file.title, content: file.content, format: file.format)
@@ -44,7 +60,7 @@ extension LibraryModel {
             let names = result.failedFileNames.formatted(.list(type: .and))
             message += "\n" + String(localized: "Nicht lesbar: \(names)")
         }
-        alertMessage = message
+        return message
     }
 
     /// Prepares the export panel. One prompt becomes a file, several become a folder.

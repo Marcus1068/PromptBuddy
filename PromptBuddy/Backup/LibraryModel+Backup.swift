@@ -22,29 +22,48 @@
 import Foundation
 import SwiftData
 
-/// Saving the whole library to a ZIP file and restoring it.
+/// Saving the whole library or a single sequence to a ZIP file, and restoring it.
 extension LibraryModel {
     /// Packs all prompts, tags and sequences and opens the save panel.
     func createBackup() {
         let backup = BackupMaker.makeBackup(from: modelContext, appVersion: AppInfo.current.version)
         do {
             let data = try BackupArchive.data(for: backup)
+            let promptCount = backup.prompts.count
             backupRequest = BackupRequest(
                 document: BackupDocument(data: data),
-                defaultFilename: BackupArchive.defaultFileName(for: backup.createdAt)
+                defaultFilename: BackupArchive.defaultFileName(for: backup.createdAt),
+                savedMessage: String(localized: "Backup mit \(promptCount) Prompts gespeichert.")
             )
         } catch {
             alertMessage = String(localized: "Das Backup konnte nicht erstellt werden: \(error.localizedDescription)")
         }
     }
 
+    /// Packs one sequence with its prompts and tags and opens the save panel. The file can be imported into any
+    /// library, for example by a colleague, like a backup.
+    func export(_ sequence: PromptSequence) {
+        let backup = BackupMaker.makeBackup(of: sequence, appVersion: AppInfo.current.version)
+        let name = sequence.displayName
+        do {
+            let data = try BackupArchive.data(for: backup)
+            backupRequest = BackupRequest(
+                document: BackupDocument(data: data),
+                defaultFilename: SequenceShareFile.fileName(for: name),
+                savedMessage: String(localized: "Ablauf „\(name)“ exportiert.")
+            )
+        } catch {
+            alertMessage = String(localized: "Der Ablauf konnte nicht exportiert werden: \(error.localizedDescription)")
+        }
+    }
+
     /// Called when the save panel closed.
     func finishBackup(_ result: Result<URL, any Error>) {
+        let savedMessage = backupRequest?.savedMessage
         backupRequest = nil
         switch result {
         case .success:
-            let promptCount = (try? modelContext.fetchCount(FetchDescriptor<Prompt>())) ?? 0
-            alertMessage = String(localized: "Backup mit \(promptCount) Prompts gespeichert.")
+            alertMessage = savedMessage
         case .failure(let error):
             alertMessage = error.localizedDescription
         }
@@ -52,6 +71,11 @@ extension LibraryModel {
 
     /// Adds everything from a backup file that isn't in the library yet and reports what was imported.
     func restoreBackup(from url: URL) {
+        alertMessage = restoreMessage(from: url)
+    }
+
+    /// Restores a backup or an exported sequence and returns what to tell the user.
+    func restoreMessage(from url: URL) -> String {
         let isScoped = url.startAccessingSecurityScopedResource()
         defer {
             if isScoped { url.stopAccessingSecurityScopedResource() }
@@ -62,11 +86,11 @@ extension LibraryModel {
             let summary = BackupRestorer(modelContext: modelContext).restore(backup)
             save()
             mergeDuplicateTags()
-            alertMessage = summary.message
+            return summary.message
         } catch let error as BackupError {
-            alertMessage = error.localizedDescription
+            return error.localizedDescription
         } catch {
-            alertMessage = String(localized: "Das Backup konnte nicht gelesen werden: \(error.localizedDescription)")
+            return String(localized: "Das Backup konnte nicht gelesen werden: \(error.localizedDescription)")
         }
     }
 }

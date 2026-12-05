@@ -25,4 +25,6 @@ import Foundation
 struct BackupRequest {
     let document: BackupDocument
     let defaultFilename: String
+    /// Shown after the file was saved.
+    let savedMessage: String
 }

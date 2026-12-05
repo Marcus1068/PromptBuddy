@@ -74,6 +74,11 @@ struct SidebarView: View {
                                 newSequenceName = sequence.name
                                 sequenceBeingRenamed = sequence
                             }
+                            Button("Ablauf exportieren …", systemImage: "square.and.arrow.down") {
+                                library.export(sequence)
+                            }
+                            .disabled((sequence.steps ?? []).isEmpty)
+                            SequenceShareLink(sequence: sequence)
                             #if os(macOS)
                             Button("Ablauf drucken …", systemImage: "printer") {
                                 PrintController.printDocument(PrintDocument(sequence: sequence))
