@@ -38,16 +38,44 @@ final class CloudSyncMonitor {
         case failed(String)
     }
 
+    /// Whether this device is signed in to iCloud, as CloudKit reports it.
+    enum AccountState: Equatable {
+        case checking
+        case available
+        case noAccount
+        case restricted
+        case temporarilyUnavailable
+        case unknown
+
+        init(_ status: CKAccountStatus) {
+            self = switch status {
+            case .available: .available
+            case .noAccount: .noAccount
+            case .restricted: .restricted
+            case .temporarilyUnavailable: .temporarilyUnavailable
+            case .couldNotDetermine: .unknown
+            @unknown default: .unknown
+            }
+        }
+    }
+
     private(set) var state: State
+    private(set) var accountState: AccountState
+    /// When changes from iCloud last arrived on this device, since launch.
+    private(set) var lastReceived: Date?
+    /// When this device last sent its changes to iCloud, since launch.
+    private(set) var lastSent: Date?
     /// Whether the store already holds what iCloud had at launch: the first import finished, or sync isn't used or
     /// couldn't start. Until then an empty library may just not have synced yet.
     private(set) var hasCompletedFirstImport: Bool
     @ObservationIgnored private var observer: (any NSObjectProtocol)?
+    @ObservationIgnored private var accountObserver: (any NSObjectProtocol)?
     @ObservationIgnored private let logger = Logger(subsystem: "de.marcus-deuss.PromptBuddy", category: "CloudSync")
 
     init(usesCloudKit: Bool) {
         state = usesCloudKit ? .waiting : .localOnly
         hasCompletedFirstImport = !usesCloudKit
+        accountState = usesCloudKit ? .checking : .unknown
         guard usesCloudKit else { return }
 
         observer = NotificationCenter.default.addObserver(
@@ -62,18 +90,44 @@ final class CloudSyncMonitor {
                 self?.apply(update)
             }
         }
+        accountObserver = NotificationCenter.default.addObserver(
+            forName: .CKAccountChanged,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.refreshAccountState()
+            }
+        }
+        refreshAccountState()
+    }
+
+    /// Asks CloudKit again whether this device is signed in to iCloud.
+    func refreshAccountState() {
+        Task {
+            let container = CKContainer(identifier: PersistenceController.cloudKitContainerIdentifier)
+            do {
+                accountState = AccountState(try await container.accountStatus())
+            } catch {
+                logger.error("iCloud account status failed: \(error.localizedDescription, privacy: .public)")
+                accountState = .unknown
+            }
+        }
     }
 
     #if DEBUG
     /// Shows iCloud as just synced, for App Store screenshots that run without iCloud.
     func showSyncedForScreenshots() {
         state = .synced(.now)
+        accountState = .available
+        lastReceived = .now
+        lastSent = .now
         hasCompletedFirstImport = true
     }
     #endif
 
     /// The parts of a sync event the monitor needs, copied out of the non-sendable event object.
-    private struct EventUpdate: Sendable {
+    struct EventUpdate: Sendable {
         let kind: String
         let isFinished: Bool
         let succeeded: Bool
@@ -81,6 +135,22 @@ final class CloudSyncMonitor {
         /// For a partial failure, why CloudKit refused each record; the overall message alone says nothing.
         let recordErrors: [String]
         let endDate: Date?
+
+        nonisolated init(
+            kind: String,
+            isFinished: Bool,
+            succeeded: Bool,
+            errorDescription: String? = nil,
+            recordErrors: [String] = [],
+            endDate: Date? = nil
+        ) {
+            self.kind = kind
+            self.isFinished = isFinished
+            self.succeeded = succeeded
+            self.errorDescription = errorDescription
+            self.recordErrors = recordErrors
+            self.endDate = endDate
+        }
 
         nonisolated init(_ event: NSPersistentCloudKitContainer.Event) {
             kind = switch event.type {
@@ -110,7 +180,7 @@ final class CloudSyncMonitor {
         }
     }
 
-    private func apply(_ update: EventUpdate) {
+    func apply(_ update: EventUpdate) {
         guard update.isFinished else {
             state = .syncing
             return
@@ -122,7 +192,13 @@ final class CloudSyncMonitor {
 
         if update.succeeded {
             logger.notice("CloudKit \(update.kind, privacy: .public) succeeded")
-            state = .synced(update.endDate ?? .now)
+            let date = update.endDate ?? .now
+            switch update.kind {
+            case "Import": lastReceived = date
+            case "Export": lastSent = date
+            default: break
+            }
+            state = .synced(date)
         } else {
             let message = update.errorDescription ?? String(localized: "Unbekannter Fehler")
             logger.error("CloudKit \(update.kind, privacy: .public) failed: \(message, privacy: .public)")
