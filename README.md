@@ -4,6 +4,8 @@
 
 PromptBuddy is a native app for Mac, iPad and iPhone that collects your prompts for AI assistants, keeps them organized and lets you reuse them with a single click. Paste prompts in, sort them with tags, group them into sequences and fill in placeholders like `{{Language}}` or `<ProjectFolder>` before copying. Everything syncs between your devices through iCloud.
 
+**[Download PromptBuddy for iPhone and iPad on the App Store](https://apps.apple.com/app/promptbuddyapp/id6843298456)**
+
 Built with SwiftUI, SwiftData and CloudKit in the Liquid Glass design of macOS 26 and iOS 26, without third-party libraries.
 
 ## At a Glance
