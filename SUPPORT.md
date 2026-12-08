@@ -4,6 +4,8 @@
 
 PromptBuddy collects your prompts for AI assistants on Mac, iPad and iPhone, keeps them organized and lets you reuse them with a single click.
 
+**[Download PromptBuddy for iPhone and iPad on the App Store](https://apps.apple.com/app/promptbuddyapp/id6843298456)**
+
 ## Contact
 
 Found a bug, have a question or an idea? Please open an [issue on GitHub](https://github.com/Marcus1068/PromptBuddy/issues). Tell us your device, the system version and the PromptBuddy version (*PromptBuddy → About PromptBuddy* on the Mac, *More → About PromptBuddy* on iPhone and iPad), and describe the steps that lead to the problem. Please don't post private prompts.

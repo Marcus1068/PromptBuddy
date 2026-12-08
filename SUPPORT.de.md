@@ -4,6 +4,8 @@
 
 PromptBuddy sammelt deine Prompts für KI-Assistenten auf Mac, iPad und iPhone, hält sie geordnet und macht sie mit einem Klick wieder verfügbar.
 
+**[PromptBuddy für iPhone und iPad im App Store laden](https://apps.apple.com/app/promptbuddyapp/id6843298456)**
+
 ## Kontakt
 
 Einen Fehler gefunden, eine Frage oder eine Idee? Bitte leg ein [Issue auf GitHub](https://github.com/Marcus1068/PromptBuddy/issues) an. Gib dein Gerät, die Systemversion und die Version von PromptBuddy an (auf dem Mac unter *PromptBuddy → Über PromptBuddy*, auf iPhone und iPad unter *Mehr → Über PromptBuddy*) und beschreib die Schritte, die zum Problem führen. Bitte veröffentliche dabei keine privaten Prompts.
