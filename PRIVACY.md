@@ -6,6 +6,8 @@ Effective date: December 5, 2026
 
 PromptBuddy is an app for Mac, iPad and iPhone for collecting and organizing prompts for AI tools. This policy explains what happens to your data when you use it.
 
+**[Download PromptBuddy for iPhone and iPad on the App Store](https://apps.apple.com/app/promptbuddyapp/id6843298456)**
+
 ## In short
 
 - PromptBuddy does **not collect any data**. The developer receives none of your prompts, settings or usage data.

@@ -6,6 +6,8 @@ Gültig ab: 5. Dezember 2026
 
 PromptBuddy ist eine App für Mac, iPad und iPhone, mit der du Prompts für KI-Werkzeuge sammelst und ordnest. Diese Erklärung beschreibt, was mit deinen Daten geschieht, wenn du sie benutzt.
 
+**[PromptBuddy für iPhone und iPad im App Store laden](https://apps.apple.com/app/promptbuddyapp/id6843298456)**
+
 ## Kurz gesagt
 
 - PromptBuddy **erhebt keine Daten**. Der Entwickler erhält weder deine Prompts noch deine Einstellungen oder Nutzungsdaten.
