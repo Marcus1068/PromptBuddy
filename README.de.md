@@ -12,6 +12,7 @@ Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26 u
 
 - **Sammeln:** Prompts aus der Zwischenablage, aus Dateien, per Drag & Drop, aus Kurzbefehlen oder über das Teilen-Menü anlegen.
 - **Ordnen:** Favoriten, farbige Tags, Abläufe und eine Suche mit gelb markierten Fundstellen.
+- **Code:** Code-Schnipsel in zehn Sprachen neben den Prompts verwalten, mit Syntaxhervorhebung und Zeilennummern.
 - **Wiederverwenden:** Kopieren aus der App, aus der Mac-Menüleiste, aus Widgets, aus dem Kontrollzentrum, mit Siri oder aus Spotlight.
 - **Ausfüllen:** Platzhalter werden vor dem Kopieren abgefragt, mit Live-Vorschau und zuletzt benutzten Werten.
 - **Überall:** Mac, iPad und iPhone mit demselben Datenbestand über iCloud, auf Deutsch und Englisch.
@@ -29,6 +30,8 @@ Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26 u
 - **Drei Spalten:** links die Seitenleiste mit *Alle Prompts*, *Favoriten*, *Zuletzt verwendet*, *Ohne Tags*, *Papierkorb*, den Abläufen und den Tags, in der Mitte die Prompt-Liste, rechts der Editor.
 - **Listenzeilen** zeigen Titel, eine Vorschau des Textes ohne Markdown-Zeichen, bis zu drei Tags und das Änderungsdatum.
 - **Markdown und Text:** Jeder Prompt ist entweder Markdown oder reiner Text. Markdown wird beim Tippen eingefärbt (Überschriften, Hervorhebungen, Code, Listen, Zitate, Links, Platzhalter). Die Vorschau zeigt den Prompt formatiert.
+- **Source Code:** Mit *Code* und einer Sprache lassen sich Schnipsel neben den Prompts ablegen: Swift, Python, JavaScript, TypeScript, JSON, YAML, Shell, HTML, CSS oder SQL. Schlüsselwörter, Typen, Strings, Kommentare, Zahlen, Schlüssel und Tags werden in den Farben des Themes eingefärbt, immer in Festbreitenschrift und ohne Autokorrektur. Die Vorschau zeigt den Code mit Zeilennummern, die Statusleiste die Zeile der Einfügemarke statt der Wortzahl. Code wird immer genau so kopiert, wie er dasteht: `{{…}}` ist dort kein Platzhalter, und Snippets werden nicht eingesetzt.
+- **Als Codeblock kopieren** (⌥⇧⌘C, auch im Kontextmenü) setzt einen Eintrag in einen Markdown-Codeblock mit seiner Sprache, fertig zum Einfügen in einen KI-Chat.
 - **Titelvorschlag:** Bleibt der Titel leer, nimmt die App die erste Zeile des Textes ohne Markdown-Zeichen.
 - **Statusleiste** unter dem Editor mit Wörtern, Zeichen, geschätzten Token und Änderungsdatum. Das Ausfüll-Fenster zeigt die Schätzung für den fertigen Text. Jedes KI-Modell zählt Token etwas anders, die Zahl ist also ein Anhaltspunkt für lange Prompts, keine genaue Zählung.
 - **Informationen** (⌥⌘I): Erstellt, Geändert, wie oft und wann zuletzt verwendet, welche Platzhalter der Prompt hat und in welchen Abläufen er an welcher Stelle steht. Auf dem Mac und iPad als Spalte neben dem Editor, auf dem iPhone als Blatt.
@@ -105,7 +108,7 @@ Siri versteht zum Beispiel „Kopiere Code-Review mit PromptBuddy“ oder „Neu
 ### Teilen, Import und Export
 
 - **Teilen** über das Teilen-Menü per Mail, Nachrichten oder AirDrop, mit ausgefüllten Platzhaltern. Bei Mail wird der Titel zum Betreff.
-- **Import** von `.md`- und `.txt`-Dateien oder ganzen Ordnern (⇧⌘I), auch per Drag & Drop.
+- **Import** von `.md`- und `.txt`-Dateien, Quellcode-Dateien wie `.swift`, `.py` oder `.json` oder ganzen Ordnern (⇧⌘I), auch per Drag & Drop. Ordner wie `node_modules`, `build` oder `DerivedData` werden übersprungen.
 - **Export** eines Prompts als Datei oder aller Prompts als Ordner (⇧⌘E). Das Dateiformat ist unten beschrieben.
 
 ### Backup
@@ -121,7 +124,7 @@ Das Kontextmenü eines Ablaufs in der Seitenleiste bietet *Ablauf exportieren �
 *Ablage → Prompt drucken …* (⌘P) druckt den Prompt im Editor. Ist links ein Ablauf gewählt, heißt der Befehl *Ablauf drucken …* und druckt den ganzen Ablauf mit allen Schritten. Beides gibt es auch im Kontextmenü von Prompt und Ablauf.
 
 - Es erscheint das Druckfenster von macOS mit **Seitenvorschau**. Dort lassen sich Drucker, Kopien, Seitenbereich, Papierformat, Ausrichtung und Skalierung wählen, oder der Ausdruck wird über das Menü *PDF* als PDF gesichert. Der Dateiname ist der Titel.
-- **Markdown wird gesetzt**, nicht roh gedruckt: Überschriften, fett, kursiv, Listen mit Aufzählungspunkten, Zitate, Trennlinien und Code in Festbreitenschrift auf grauem Grund. Bei Links steht die Adresse in Klammern dahinter. Reiner Text wird unverändert gedruckt.
+- **Markdown wird gesetzt**, nicht roh gedruckt: Überschriften, fett, kursiv, Listen mit Aufzählungspunkten, Zitate, Trennlinien und Code in Festbreitenschrift auf grauem Grund. Bei Links steht die Adresse in Klammern dahinter. Reiner Text wird unverändert gedruckt, Source Code als Block in Festbreitenschrift.
 - Ein Ablauf beginnt mit Name und Notizen. Danach folgt jeder Schritt mit eigener Überschrift, seiner Notiz und dem Prompt.
 - Im Bereich **PromptBuddy** des Druckfensters lässt sich wählen, ob Tags, Format und Änderungsdatum mitgedruckt werden, ob Platzhalter fett auf hellem Grund hervorgehoben werden und ob jeder Schritt eines Ablaufs auf einer neuen Seite beginnt. Die Vorschau zeigt Änderungen sofort, die Wahl bleibt für das nächste Mal.
 - Gedruckt wird immer dunkel auf weiß, unabhängig von Farbthema und Dunkelmodus. Unten auf jeder Seite stehen Titel und Seitenzahl, solange „Kopf- und Fußzeilen“ im Druckfenster eingeschaltet ist.
@@ -160,6 +163,7 @@ Die iOS-App hat dieselben Funktionen und denselben Datenbestand wie die Mac-App.
 | ⇧⌘V | Neuer Prompt aus der Zwischenablage |
 | ⇧⌘N | Neuer Ablauf |
 | ⇧⌘C | Prompt kopieren |
+| ⌥⇧⌘C | Als Codeblock kopieren |
 | ⌘D | Favorit an/aus |
 | ⇧⌘I | Importieren |
 | ⇧⌘E | Alle Prompts exportieren |
@@ -186,6 +190,8 @@ Prüfe den folgenden {{Sprache}}-Code auf Fehler und Lesbarkeit.
 ```
 
 Dateien ohne Kopfbereich werden ebenfalls importiert. Der Dateiname wird dann zum Titel, die Endung bestimmt das Format.
+
+Source Code wird ohne Kopfbereich exportiert, damit `Begruessung.swift` gültiger Code bleibt. Der Titel kommt aus dem Dateinamen, die Sprache aus der Endung; Tags und Favorit bleiben nur im Backup erhalten.
 
 ### Backup
 

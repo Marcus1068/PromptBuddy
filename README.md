@@ -12,6 +12,7 @@ Built with SwiftUI, SwiftData and CloudKit in the Liquid Glass design of macOS 2
 
 - **Collect:** Create prompts from the clipboard, from files, by drag and drop, from Shortcuts or through the share sheet.
 - **Organize:** Favorites, colored tags, sequences and a search that marks matches in yellow.
+- **Code:** Keep code snippets in ten languages next to your prompts, with syntax highlighting and line numbers.
 - **Reuse:** Copy from the app, the Mac menu bar, widgets, Control Center, Siri or Spotlight.
 - **Fill in:** Placeholders are asked for before copying, with a live preview and recently used values.
 - **Everywhere:** Mac, iPad and iPhone share the same library through iCloud, in English and German.
@@ -29,6 +30,8 @@ Built with SwiftUI, SwiftData and CloudKit in the Liquid Glass design of macOS 2
 - **Three columns:** the sidebar on the left with *All Prompts*, *Favorites*, *Recently Used*, *Untagged*, *Trash*, the sequences and the tags; the prompt list in the middle; the editor on the right.
 - **List rows** show the title, a preview of the text without Markdown characters, up to three tags and the date of the last change.
 - **Markdown and plain text:** Each prompt is either Markdown or plain text. Markdown is highlighted as you type (headings, emphasis, code, lists, quotes, links, placeholders). The preview shows the prompt formatted.
+- **Source code:** Choose *Code* and a language to keep snippets next to your prompts: Swift, Python, JavaScript, TypeScript, JSON, YAML, Shell, HTML, CSS or SQL. Keywords, types, strings, comments, numbers, keys and tags are colored in the theme's colors, always in a monospaced font and without autocorrection. The preview shows the code with line numbers, and the status bar shows the cursor's line instead of the word count. Code is always copied exactly as written: `{{…}}` is no placeholder there, and snippets aren't inserted.
+- **Copy as Code Block** (⌥⇧⌘C, also in the context menu) wraps an entry in a Markdown code block tagged with its language, ready to paste into a chat with an AI.
 - **Suggested title:** If the title is left empty, the app uses the first line of the text without Markdown characters.
 - **Status bar** below the editor with words, characters, an estimated token count and the date of the last change. The fill-in window shows the estimate for the finished text. Every AI model counts tokens a little differently, so it is a guide for long prompts, not an exact count.
 - **Info** (⌥⌘I): created, modified, how often and when last used, which placeholders the prompt has, and in which sequences it appears at which step. A column next to the editor on Mac and iPad, a sheet on iPhone.
@@ -105,7 +108,7 @@ Siri understands, for example, “Copy Code Review with PromptBuddy” or “New
 ### Sharing, Import and Export
 
 - **Share** through the share menu by Mail, Messages or AirDrop, with placeholders filled in. In Mail, the title becomes the subject.
-- **Import** `.md` and `.txt` files or whole folders (⇧⌘I), also by drag and drop.
+- **Import** `.md` and `.txt` files, source code files such as `.swift`, `.py` or `.json`, or whole folders (⇧⌘I), also by drag and drop. Folders like `node_modules`, `build` or `DerivedData` are skipped.
 - **Export** a prompt as a file or all prompts as a folder (⇧⌘E). The file format is described below.
 
 ### Backup
@@ -121,7 +124,7 @@ The context menu of a sequence in the sidebar offers *Export Sequence…* and *S
 *File → Print Prompt…* (⌘P) prints the prompt in the editor. When a sequence is selected in the sidebar, the command reads *Print Sequence…* and prints the whole sequence with all its steps. Both are also in the context menus of prompts and sequences.
 
 - The standard macOS Print panel opens with a **page preview**. Choose the printer, copies, page range, paper size, orientation and scaling there, or save the printout as PDF from the *PDF* menu. The file name is the title.
-- **Markdown is typeset**, not printed raw: headings, bold, italic, bulleted lists, quotes, rules and code in a monospaced font on a gray background. Links print their address in parentheses. Plain text is printed as written.
+- **Markdown is typeset**, not printed raw: headings, bold, italic, bulleted lists, quotes, rules and code in a monospaced font on a gray background. Links print their address in parentheses. Plain text is printed as written, source code as a block in a monospaced font.
 - A sequence starts with its name and notes, followed by each step with its own heading, its note and the prompt.
 - In the **PromptBuddy** section of the Print panel, choose whether tags, format and date modified are printed, whether placeholders are highlighted in bold on a light background, and whether each step of a sequence starts on a new page. The preview updates right away, and your choice is kept for next time.
 - Printouts are always dark on white, regardless of theme and Dark Mode. The bottom of each page shows the title and page number, as long as headers and footers are turned on in the Print panel.
@@ -160,6 +163,7 @@ The iOS app has the same features and the same library as the Mac app. Differenc
 | ⇧⌘V | New prompt from clipboard |
 | ⇧⌘N | New sequence |
 | ⇧⌘C | Copy prompt |
+| ⌥⇧⌘C | Copy as code block |
 | ⌘D | Toggle favorite |
 | ⇧⌘I | Import |
 | ⇧⌘E | Export all prompts |
@@ -186,6 +190,8 @@ Review the following {{Language}} code for bugs and readability.
 ```
 
 Files without a header are imported as well. The file name then becomes the title, and the extension sets the format.
+
+Source code is exported without a header, so `Greeting.swift` stays valid code. Its title comes from the file name and its language from the extension; tags and the favorite flag are kept in backups only.
 
 ### Backup
 
