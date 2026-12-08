@@ -33,6 +33,13 @@ final class SequenceRunner {
         let id: Int
         let title: String
         let content: String
+        /// Source code is copied exactly as written: its `{{…}}` aren't placeholders.
+        var isLiteral = false
+
+        /// The text with placeholder syntax, or an empty string for source code, which has none.
+        fileprivate var placeholderText: String {
+            isLiteral ? "" : content
+        }
     }
 
     let steps: [Step]
@@ -51,13 +58,13 @@ final class SequenceRunner {
 
     /// Placeholders in the current step, with their default values and options.
     var currentPlaceholders: [PlaceholderDefinition] {
-        currentStep.map { PlaceholderParser.definitions(in: $0.content) } ?? []
+        currentStep.map { PlaceholderParser.definitions(in: $0.placeholderText) } ?? []
     }
 
     /// All placeholders across the run, in order of first appearance. A default value or options declared in any
     /// step count for the whole run.
     var allPlaceholders: [PlaceholderDefinition] {
-        PlaceholderParser.definitions(in: steps.map(\.content).joined(separator: "\n"))
+        PlaceholderParser.definitions(in: steps.map(\.placeholderText).joined(separator: "\n"))
     }
 
     /// Sets the values the run starts with: default values and options, otherwise remembered ones.
@@ -67,12 +74,16 @@ final class SequenceRunner {
 
     /// The current step split into plain text and placeholders, for the preview.
     var currentSegments: [PlaceholderSegment] {
-        currentStep.map { PlaceholderParser.segments(of: $0.content) } ?? []
+        currentStep.map { step in
+            step.isLiteral ? [.text(step.content)] : PlaceholderParser.segments(of: step.content)
+        } ?? []
     }
 
     /// The current step's text with placeholders filled in.
     var renderedCurrentStep: String {
-        currentStep.map { PlaceholderParser.fill($0.content, with: values) } ?? ""
+        currentStep.map { step in
+            step.isLiteral ? step.content : PlaceholderParser.fill(step.content, with: values)
+        } ?? ""
     }
 
     var isLastStep: Bool { currentIndex >= steps.count - 1 }

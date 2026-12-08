@@ -26,12 +26,14 @@ import Foundation
 /// It doesn't build a full Markdown tree. It only finds the regions that
 /// matter for coloring prompt text and never fails on malformed input.
 nonisolated enum MarkdownTokenizer {
-    /// All tokens in `text`. Placeholders are found in both formats, Markdown syntax only for `.markdown`.
+    /// All tokens in `text`. Placeholders are found in prose, Markdown syntax only for `.markdown`. Source code has
+    /// neither: `CodeTokenizer` colors it.
     static func tokens(
         in text: String,
         format: PromptFormat,
         recognizesAngleBrackets: Bool = true
     ) -> [MarkdownToken] {
+        guard !format.isCode else { return [] }
         var tokens: [MarkdownToken] = []
         if format == .markdown {
             tokens += markdownTokens(in: text)

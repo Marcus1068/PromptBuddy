@@ -28,11 +28,13 @@ import SwiftUI
 /// text sizes everything is stacked, so nothing is cut off.
 struct PromptStatusBar: View {
     let prompt: Prompt
+    /// The line of the text cursor, shown for source code.
+    var cursorLine = 1
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
             HStack {
-                PromptStatusCounts(prompt: prompt)
+                PromptStatusCounts(prompt: prompt, cursorLine: cursorLine)
                 Spacer()
                 changeDate
             }
@@ -42,7 +44,7 @@ struct PromptStatusBar: View {
 
             VStack(alignment: .leading) {
                 HStack {
-                    PromptStatusCounts(prompt: prompt)
+                    PromptStatusCounts(prompt: prompt, cursorLine: cursorLine)
                 }
                 changeDate
             }
@@ -52,7 +54,7 @@ struct PromptStatusBar: View {
             .glassEffect(in: .rect(cornerRadius: 16))
 
             VStack(alignment: .leading) {
-                PromptStatusCounts(prompt: prompt)
+                PromptStatusCounts(prompt: prompt, cursorLine: cursorLine)
                 changeDate
             }
             .frame(maxWidth: .infinity, alignment: .leading)

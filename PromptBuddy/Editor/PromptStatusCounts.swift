@@ -22,13 +22,20 @@
 import SwiftData
 import SwiftUI
 
-/// The word, character, estimated token and placeholder counts of the status bar, without a container,
-/// so the status bar can lay them out in a row or a column.
+/// The word (for source code: line), character, estimated token and placeholder counts of the status bar,
+/// without a container, so the status bar can lay them out in a row or a column.
 struct PromptStatusCounts: View {
     let prompt: Prompt
+    /// The line of the text cursor, shown for source code instead of the word count.
+    var cursorLine = 1
 
     var body: some View {
-        Text("\(wordCount) Wörter")
+        if prompt.format.isCode {
+            let lineCount = CodeLines.count(in: prompt.content)
+            Text("Zeile \(min(cursorLine, lineCount)) von \(lineCount)")
+        } else {
+            Text("\(wordCount) Wörter")
+        }
         Text("\(prompt.content.count) Zeichen")
         TokenEstimateText(text: prompt.content)
         if !prompt.placeholders.isEmpty {

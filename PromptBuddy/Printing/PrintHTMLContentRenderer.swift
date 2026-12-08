@@ -32,6 +32,9 @@ nonisolated enum PrintHTMLContentRenderer {
             recognizesAngleBrackets: options.recognizesAngleBrackets
         )
         let formatter = PrintInlineFormatter(tokens: tokens, highlightsPlaceholders: options.highlightsPlaceholders)
+        if format.isCode {
+            return codeBlock(content.split(separator: "\n", omittingEmptySubsequences: false))
+        }
         var html = ""
         var codeLines: [Substring]?
 

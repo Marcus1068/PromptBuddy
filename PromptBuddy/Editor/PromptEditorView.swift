@@ -30,6 +30,8 @@ struct PromptEditorView: View {
     #endif
     @Bindable var prompt: Prompt
     @State private var isPreviewing = false
+    /// The line of the text cursor, for the status bar of source code.
+    @State private var cursorLine = 1
 
     var body: some View {
         @Bindable var library = library
@@ -40,12 +42,14 @@ struct PromptEditorView: View {
             EditorSurface {
                 if isPreviewing && prompt.format == .markdown {
                     MarkdownPreviewView(text: prompt.content, searchText: library.searchText)
+                } else if isPreviewing && prompt.format.isCode {
+                    CodeReadView(text: prompt.content, format: prompt.format, searchText: library.searchText)
                 } else {
-                    HighlightingTextEditor(prompt: prompt)
+                    HighlightingTextEditor(prompt: prompt, cursorLine: $cursorLine)
                 }
             }
 
-            PromptStatusBar(prompt: prompt)
+            PromptStatusBar(prompt: prompt, cursorLine: cursorLine)
         }
         .padding()
         // Inside the inspector, which brings its own opaque background and would hide the window's gradient.
@@ -77,8 +81,8 @@ struct PromptEditorView: View {
                 .platformHelp(mac: "Frühere Versionen ansehen und wiederherstellen (⌥⌘Y)", iOS: "Frühere Versionen")
 
                 Toggle("Vorschau", systemImage: "eye", isOn: $isPreviewing)
-                    .disabled(prompt.format != .markdown)
-                    .help("Markdown-Vorschau")
+                    .disabled(prompt.format == .plainText)
+                    .help(prompt.format.isCode ? Text("Code mit Zeilennummern ansehen") : Text("Markdown-Vorschau"))
 
                 Toggle("Informationen", systemImage: "info.circle", isOn: $library.showsInspector)
                     .platformHelp(mac: "Informationen einblenden (⌥⌘I)", iOS: "Informationen einblenden")

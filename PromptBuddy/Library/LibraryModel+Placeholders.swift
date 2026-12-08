@@ -39,6 +39,14 @@ extension LibraryModel {
         }
     }
 
+    /// Copies a prompt as a fenced Markdown code block tagged with its language, for pasting into a chat.
+    /// Placeholders stay as written.
+    func copyAsCodeBlock(_ prompt: Prompt) {
+        Clipboard.copy(CodeBlockFormatter.codeBlock(prompt.expandedContent, format: prompt.format))
+        prompt.markUsed()
+        save()
+    }
+
     /// Copies a prompt with its placeholders replaced and, if wanted, remembers the values for next time.
     func copy(_ prompt: Prompt, filledWith values: [String: String], remember: Bool = true) {
         Clipboard.copy(PlaceholderParser.fill(prompt.expandedContent, with: values))

@@ -103,6 +103,12 @@ struct PromptCommands: Commands {
             .keyboardShortcut("c", modifiers: [.command, .shift])
             .disabled(prompt == nil)
 
+            Button("Als Codeblock kopieren") {
+                if let prompt { library.copyAsCodeBlock(prompt) }
+            }
+            .keyboardShortcut("c", modifiers: [.command, .option, .shift])
+            .disabled(prompt == nil)
+
             Button(
                 prompt?.isFavorite == true
                     ? String(localized: "Aus Favoriten entfernen")

@@ -3786,6 +3786,60 @@
           }
         }
       }
+    },
+    "Code" : {
+      "comment" : "Format picker choice for source code.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code"
+          }
+        }
+      }
+    },
+    "Sprache" : {
+      "comment" : "Picker for the programming language of a code entry.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        }
+      }
+    },
+    "Code mit Zeilennummern ansehen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Code with Line Numbers"
+          }
+        }
+      }
+    },
+    "Zeile %lld von %lld" : {
+      "comment" : "Status bar for source code: cursor line and line count.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Als Codeblock kopieren" : {
+      "comment" : "Copies the entry wrapped in a Markdown code fence.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy as Code Block"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

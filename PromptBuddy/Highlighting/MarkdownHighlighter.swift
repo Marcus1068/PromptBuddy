@@ -22,6 +22,7 @@
 import SwiftUI
 
 /// Turns `MarkdownTokenizer` tokens into attributes for the editor, using the colors of the current theme.
+/// Source code formats are handed on to `CodeHighlighter`.
 enum MarkdownHighlighter {
     /// A new highlighted attributed string for `string`.
     static func highlighted(
@@ -40,6 +41,11 @@ enum MarkdownHighlighter {
         text[text.startIndex..<text.endIndex].setAttributes(baseAttributes(for: format, style: style))
         guard style.isEnabled else { return }
 
+        if let language = format.codeLanguage {
+            CodeHighlighter.apply(to: &text, language: language, style: style)
+            return
+        }
+
         let tokens = MarkdownTokenizer.tokens(
             in: string,
             format: format,
@@ -53,7 +59,8 @@ enum MarkdownHighlighter {
 
     /// The font used for all text in the given format.
     static func baseFont(for format: PromptFormat, style: HighlightStyle = .standard) -> Font {
-        format == .markdown && style.usesMonospacedFont ? .body.monospaced() : .body
+        if format.isCode { return CodeHighlighter.font }
+        return format == .markdown && style.usesMonospacedFont ? .body.monospaced() : .body
     }
 
     private static func baseAttributes(for format: PromptFormat, style: HighlightStyle) -> AttributeContainer {

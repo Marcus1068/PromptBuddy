@@ -24,8 +24,8 @@ import SwiftUI
 
 /// Title, format and tags above the editor.
 ///
-/// On iPhone and at the accessibility text sizes the tags go below the format picker, since both don't fit side
-/// by side.
+/// On iPhone, at the accessibility text sizes and for source code the tags go below the format picker, since both
+/// don't fit side by side.
 struct PromptHeaderView: View {
     @Bindable var prompt: Prompt
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -44,21 +44,16 @@ struct PromptHeaderView: View {
                 .font(.title2.bold())
 
             formatAndTags {
-                Picker("Format", selection: $prompt.format) {
-                    ForEach(PromptFormat.allCases) { format in
-                        Text(format.displayName).tag(format)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .fixedSize()
+                PromptFormatPicker(prompt: prompt)
 
                 TagEditorView(prompt: prompt)
             }
         }
     }
 
+    /// Source code needs room for the language menu next to the format picker, so its tags go below.
     private var stacksTags: Bool {
+        if prompt.format.isCode { return true }
         #if os(iOS)
         if horizontalSizeClass == .compact { return true }
         #endif

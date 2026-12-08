@@ -34,12 +34,16 @@ import Foundation
 /// ```
 ///
 /// Files without front matter are imported as they are: the file name becomes the title.
+///
+/// Source code is written and read without front matter, so an exported `.swift` or `.yaml` file stays valid code.
+/// Its title comes from the file name and its language from the extension.
 nonisolated enum PromptFileCodec {
     private static let delimiter = "---"
     private static let knownKeys: Set<String> = ["title", "format", "favorite", "tags"]
 
     /// The file contents for a prompt, including front matter.
     static func encode(_ file: PromptFile) -> String {
+        guard !file.format.isCode else { return file.content }
         var header = [delimiter]
         header.append("title: \(singleLine(file.title))")
         header.append("format: \(file.format.rawValue)")
@@ -62,6 +66,8 @@ nonisolated enum PromptFileCodec {
             content: normalized,
             format: PromptFormat(fileExtension: url.pathExtension)
         )
+
+        guard !file.format.isCode else { return file }
 
         let lines = normalized.split(separator: "\n", omittingEmptySubsequences: false)
         guard lines.first == Substring(delimiter),

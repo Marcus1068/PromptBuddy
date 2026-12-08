@@ -24,9 +24,9 @@ import SwiftData
 
 extension Prompt {
     /// The content with `{{>Titel}}` snippets replaced by the texts of those prompts. This is what gets copied,
-    /// shared and filled in; the editor keeps showing the references.
+    /// shared and filled in; the editor keeps showing the references. Source code stays exactly as written.
     var expandedContent: String {
-        guard SnippetExpander.containsSnippets(content), let modelContext else { return content }
+        guard !format.isCode, SnippetExpander.containsSnippets(content), let modelContext else { return content }
         let prompts = (try? modelContext.fetch(FetchDescriptor<Prompt>(predicate: Prompt.inLibrary))) ?? []
         var contents: [String: String] = [:]
         for prompt in prompts.sorted(by: { $0.createdAt < $1.createdAt }) {
@@ -40,6 +40,7 @@ extension Prompt {
 
     /// The placeholders of the expanded content with their default values and options.
     var placeholderDefinitions: [PlaceholderDefinition] {
-        PlaceholderParser.definitions(in: expandedContent)
+        guard !format.isCode else { return [] }
+        return PlaceholderParser.definitions(in: expandedContent)
     }
 }

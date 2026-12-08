@@ -44,7 +44,8 @@ struct SequenceRunnerSheet: View {
             SequenceRunner.Step(
                 id: index,
                 title: step.prompt?.displayTitle ?? String(localized: "Gelöschter Prompt"),
-                content: step.prompt?.expandedContent ?? ""
+                content: step.prompt?.expandedContent ?? "",
+                isLiteral: step.prompt?.format.isCode ?? false
             )
         }
         _runner = State(initialValue: SequenceRunner(steps: snapshots))

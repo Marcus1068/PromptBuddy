@@ -123,8 +123,10 @@ extension Prompt {
     }
 
     /// The `{{placeholder}}` names in the content, including those of inserted snippets, in order of appearance.
+    /// Always empty for source code, which is copied exactly as written.
     var placeholders: [String] {
-        PlaceholderParser.placeholders(in: expandedContent)
+        guard !format.isCode else { return [] }
+        return PlaceholderParser.placeholders(in: expandedContent)
     }
 
     /// The sequences this prompt belongs to, with its 1-based step number in each.

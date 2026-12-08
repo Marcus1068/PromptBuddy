@@ -30,12 +30,15 @@ struct HighlightingTextEditor: View {
     @Environment(ThemeStore.self) private var themeStore
     @Environment(LibraryModel.self) private var library
     @Bindable var prompt: Prompt
+    /// The 1-based line of the text cursor, kept up to date for source code.
+    @Binding var cursorLine: Int
     @State private var text: AttributedString
     @State private var selection = AttributedTextSelection()
     @FocusState private var isFocused: Bool
 
-    init(prompt: Prompt) {
+    init(prompt: Prompt, cursorLine: Binding<Int>) {
         self.prompt = prompt
+        _cursorLine = cursorLine
         _text = State(initialValue: MarkdownHighlighter.highlighted(prompt.content, format: prompt.format))
     }
 
@@ -43,6 +46,10 @@ struct HighlightingTextEditor: View {
         TextEditor(text: $text, selection: $selection)
             .font(MarkdownHighlighter.baseFont(for: prompt.format, style: themeStore.highlightStyle))
             .scrollContentBackground(.hidden)
+            .autocorrectionDisabled(prompt.format.isCode)
+            #if os(iOS)
+            .textInputAutocapitalization(prompt.format.isCode ? .never : nil)
+            #endif
             .focused($isFocused)
             .iOSKeyboardDismissal { isFocused = false }
             .padding(.horizontal)
@@ -55,6 +62,9 @@ struct HighlightingTextEditor: View {
             }
             .onChange(of: text) {
                 applyEditorChanges()
+            }
+            .onChange(of: selection) {
+                updateCursorLine()
             }
             .onChange(of: prompt.format) {
                 rehighlight()
@@ -80,6 +90,16 @@ struct HighlightingTextEditor: View {
             prompt.touch()
         }
         rehighlight()
+    }
+
+    /// Counts the lines up to the start of the selection. Only source code shows the line, so prose skips it.
+    private func updateCursorLine() {
+        guard prompt.format.isCode else { return }
+        let index = switch selection.indices(in: text) {
+        case .insertionPoint(let point): point
+        case .ranges(let ranges): ranges.ranges.first?.lowerBound ?? text.startIndex
+        }
+        cursorLine = CodeLines.line(at: index, in: text)
     }
 
     /// Re-applies the highlighting if it differs, keeping the selection in sync.

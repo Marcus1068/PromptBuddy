@@ -36,6 +36,16 @@ enum PrintContentRenderer {
         let result = NSMutableAttributedString()
         var codeBox: NSTextBlock?
 
+        if format.isCode {
+            // Source code prints as one code box, line by line, exactly as written.
+            let font = PrintStyle.codeFont
+            let style = PrintStyle.paragraphStyle(spacingAfter: 0, blocks: [PrintStyle.codeBox()])
+            for line in content.split(separator: "\n", omittingEmptySubsequences: false) {
+                result.append(PrintStyle.paragraph(PrintStyle.text(String(line), font: font), font: font, style: style))
+            }
+            return result
+        }
+
         for line in content.split(separator: "\n", omittingEmptySubsequences: false) {
             guard format == .markdown else {
                 result.append(bodyParagraph(inline.render(line, font: PrintStyle.bodyFont)))

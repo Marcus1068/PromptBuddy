@@ -34,6 +34,9 @@ struct PromptContextMenu: View {
             Button("Kopieren", systemImage: "doc.on.doc") {
                 library.copy(prompt)
             }
+            Button("Als Codeblock kopieren", systemImage: "chevron.left.forwardslash.chevron.right") {
+                library.copyAsCodeBlock(prompt)
+            }
             PromptShareLink(prompt: prompt)
             Button(
                 prompt.isFavorite

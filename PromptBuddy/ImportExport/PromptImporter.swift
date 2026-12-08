@@ -26,11 +26,18 @@ import UniformTypeIdentifiers
 nonisolated enum PromptImporter {
     /// Content types offered in the open panel. ZIP files are exported sequences or backups, which the library
     /// restores instead of reading them here.
-    static let importableTypes: [UTType] = [.plainText, .folder, .zip]
+    static let importableTypes: [UTType] = [.plainText, .sourceCode, .json, .html, .folder, .zip]
         + [UTType("net.daringfireball.markdown")].compactMap(\.self)
+        + PromptFormat.codeFormats.flatMap(\.importedFileExtensions).compactMap { UTType(filenameExtension: $0) }
 
-    /// File extensions that are imported when a folder is chosen.
-    static let supportedExtensions: Set<String> = ["md", "markdown", "mdown", "mkd", "txt", "text", "prompt"]
+    /// File extensions that are imported when a folder is chosen: prose and every supported language.
+    static let supportedExtensions = Set(PromptFormat.allCases.flatMap(\.importedFileExtensions))
+
+    /// Folders of build products and dependencies, skipped when a folder is imported, so importing a project
+    /// brings in its own code and not thousands of library files.
+    static let skippedFolderNames: Set<String> = [
+        "node_modules", "build", "dist", "DerivedData", "Pods", "Carthage", "vendor", "venv", "__pycache__"
+    ]
 
     struct Result: Sendable {
         var files: [PromptFile] = []
@@ -79,7 +86,9 @@ nonisolated enum PromptImporter {
 
         var urls: [URL] = []
         while let url = enumerator.nextObject() as? URL {
-            if supportedExtensions.contains(url.pathExtension.lowercased()) {
+            if skippedFolderNames.contains(url.lastPathComponent), isDirectory(url) {
+                enumerator.skipDescendants()
+            } else if supportedExtensions.contains(url.pathExtension.lowercased()) {
                 urls.append(url)
             }
         }
