@@ -28,4 +28,6 @@ nonisolated struct PromptFile: Equatable, Sendable {
     var format: PromptFormat
     var tags: [String] = []
     var isFavorite = false
+    /// Whether the file had a front matter with metadata. Files without one may get a suggested title and tags.
+    var hasFrontMatter = false
 }

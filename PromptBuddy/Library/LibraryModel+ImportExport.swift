@@ -43,8 +43,12 @@ extension LibraryModel {
     /// Imports Markdown and text files and returns what to tell the user.
     private func importPromptFiles(at urls: [URL]) -> String {
         let result = PromptImporter.loadFiles(at: urls)
+        var promptsWithoutMetadata: [Prompt] = []
         for file in result.files {
             let prompt = Prompt(title: file.title, content: file.content, format: file.format)
+            if !file.hasFrontMatter {
+                promptsWithoutMetadata.append(prompt)
+            }
             prompt.isFavorite = file.isFavorite
             modelContext.insert(prompt)
             for name in file.tags {
@@ -54,6 +58,7 @@ extension LibraryModel {
             }
         }
         save()
+        suggestMetadataForImported(promptsWithoutMetadata)
 
         var message = String(localized: "\(result.files.count) Prompts importiert.")
         if !result.failedFileNames.isEmpty {

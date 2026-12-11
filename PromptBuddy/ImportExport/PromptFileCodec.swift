@@ -94,6 +94,7 @@ nonisolated enum PromptFileCodec {
             }
         }
         file.content = lines[(closingIndex + 1)...].joined(separator: "\n")
+        file.hasFrontMatter = true
         return file
     }
 

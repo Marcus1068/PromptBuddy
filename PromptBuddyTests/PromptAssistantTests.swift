@@ -117,4 +117,32 @@ struct PromptAssistantTests {
         #expect(prompt.content == "Besser")
         #expect(prompt.sortedRevisions.first?.snapshot.content == "Original")
     }
+
+    // MARK: Import
+
+    @Test func importedPromptsGetSuggestionsWhenTurnedOn() async {
+        defaults.set(true, forKey: AssistantSettings.suggestsMetadataOnImportKey)
+        library.assistant = StubAssistant()
+        let prompt = library.createPrompt(title: "datei", content: "Inhalt")
+
+        await library.suggestMetadataForImported([prompt])?.value
+
+        #expect(prompt.title == "Vorschlag")
+        #expect(prompt.sortedTags.map(\.name) == ["Swift"])
+        #expect(library.pendingMetadataSuggestions == nil)
+    }
+
+    @Test func importedPromptsKeepTheirTitleWhenTurnedOff() {
+        library.assistant = StubAssistant()
+        let prompt = library.createPrompt(title: "datei", content: "Inhalt")
+        #expect(library.suggestMetadataForImported([prompt]) == nil)
+        #expect(prompt.title == "datei")
+    }
+
+    @Test func noSuggestionsWithoutTheModel() {
+        defaults.set(true, forKey: AssistantSettings.suggestsMetadataOnImportKey)
+        library.assistant = StubAssistant(isAvailable: false)
+        let prompt = library.createPrompt(title: "datei", content: "Inhalt")
+        #expect(library.suggestMetadataForImported([prompt]) == nil)
+    }
 }

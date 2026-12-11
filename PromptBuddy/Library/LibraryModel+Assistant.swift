@@ -37,4 +37,31 @@ extension LibraryModel {
         }
     }
 
+    /// Gives imported prompts a suggested title and tags, one after another, if that's turned on in the settings.
+    /// A title the person changed in the meantime stays.
+    @discardableResult
+    func suggestMetadataForImported(_ prompts: [Prompt]) -> Task<Void, Never>? {
+        guard !prompts.isEmpty, assistant.isAvailable,
+              AssistantSettings.suggestsMetadataOnImport(in: defaults) else { return nil }
+        pendingMetadataSuggestions = prompts.count
+        return Task {
+            for (index, prompt) in prompts.enumerated() {
+                let originalTitle = prompt.title
+                let existingTags = tagStore.allTags().map(\.name)
+                let suggestion = try? await assistant.suggestMetadata(for: prompt.content, existingTags: existingTags)
+                if let suggestion,
+                   prompt.modelContext != nil {
+                    if prompt.title == originalTitle, !suggestion.title.isEmpty {
+                        prompt.title = suggestion.title
+                    }
+                    for tag in suggestion.tags {
+                        addTag(named: tag, to: prompt)
+                    }
+                }
+                pendingMetadataSuggestions = prompts.count - index - 1
+            }
+            pendingMetadataSuggestions = nil
+            save()
+        }
+    }
 }

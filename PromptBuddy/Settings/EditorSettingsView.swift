@@ -24,6 +24,8 @@ import SwiftUI
 /// Settings tab for Markdown highlighting and the editor font.
 struct EditorSettingsView: View {
     @Environment(ThemeStore.self) private var themeStore
+    @AppStorage(AssistantSettings.suggestsMetadataOnImportKey) private var suggestsMetadataOnImport = false
+    private let isAssistantAvailable = OnDevicePromptAssistant().isAvailable
 
     var body: some View {
         @Bindable var themeStore = themeStore
@@ -44,6 +46,22 @@ struct EditorSettingsView: View {
                     wie <rules>…</rules>, HTML-Tags und Code bleiben unverändert.
                     """)
                     .foregroundStyle(.secondary)
+            }
+
+            Section {
+                Toggle("Titel und Tags beim Import vorschlagen", isOn: $suggestsMetadataOnImport)
+                    .disabled(!isAssistantAvailable)
+            } header: {
+                Text("Apple Intelligence")
+            } footer: {
+                Group {
+                    if isAssistantAvailable {
+                        Text("Für importierte Dateien ohne Kopfbereich. Das Sprachmodell läuft auf deinem Gerät.")
+                    } else {
+                        Text("Benötigt Apple Intelligence. Sie ist auf diesem Gerät nicht verfügbar oder aus.")
+                    }
+                }
+                .foregroundStyle(.secondary)
             }
 
             Section {

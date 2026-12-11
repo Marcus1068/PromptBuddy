@@ -4000,6 +4000,176 @@
           }
         }
       }
+    },
+    "Alle Vorschläge übernommen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All suggestions applied."
+          }
+        }
+      }
+    },
+    "Alle übernehmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply All"
+          }
+        }
+      }
+    },
+    "Als Titel übernehmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use as title"
+          }
+        }
+      }
+    },
+    "Apple Intelligence" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        }
+      }
+    },
+    "Benötigt Apple Intelligence. Sie ist auf diesem Gerät nicht verfügbar oder aus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requires Apple Intelligence, which is unavailable or turned off on this device."
+          }
+        }
+      }
+    },
+    "Für importierte Dateien ohne Kopfbereich. Das Sprachmodell läuft auf deinem Gerät." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For imported files without a header. The language model runs on your device."
+          }
+        }
+      }
+    },
+    "Tag hinzufügen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add tag"
+          }
+        }
+      }
+    },
+    "Titel und Tags auf dem Gerät vorschlagen lassen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggest a title and tags on your device"
+          }
+        }
+      }
+    },
+    "Titel und Tags beim Import vorschlagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggest titles and tags on import"
+          }
+        }
+      }
+    },
+    "Titel und Tags für %lld Prompts …" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Titel und Tags für %lld Prompt …"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Titel und Tags für %lld Prompts …"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Titles and tags for %lld prompt…"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Titles and tags for %lld prompts…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Titel und Tags vorschlagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggest Title and Tags"
+          }
+        }
+      }
+    },
+    "Titel: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title: %@"
+          }
+        }
+      }
+    },
+    "Vorschläge entstehen auf deinem Gerät …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creating suggestions on your device…"
+          }
+        }
+      }
+    },
+    "Vorschläge schließen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close Suggestions"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

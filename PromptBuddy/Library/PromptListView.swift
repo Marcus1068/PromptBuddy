@@ -61,6 +61,20 @@ struct PromptListView: View {
                 )
             }
         }
+        .safeAreaInset(edge: .bottom) {
+            if let pending = library.pendingMetadataSuggestions {
+                HStack {
+                    ProgressView()
+                        .controlSize(.small)
+                    Text("Titel und Tags für \(pending) Prompts …")
+                }
+                .font(.callout)
+                .padding(.horizontal)
+                .padding(.vertical, 8)
+                .glassEffect(in: .capsule)
+                .padding(.bottom)
+            }
+        }
         .navigationTitle(title)
         .navigationSubtitle(Text("\(prompts.count) Prompts"))
         .toolbar {

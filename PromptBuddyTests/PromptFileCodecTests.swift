@@ -33,7 +33,9 @@ struct PromptFileCodecTests {
             isFavorite: true
         )
         let encoded = PromptFileCodec.encode(file)
-        #expect(PromptFileCodec.decode(encoded, fileName: "egal.md") == file)
+        var expected = file
+        expected.hasFrontMatter = true
+        #expect(PromptFileCodec.decode(encoded, fileName: "egal.md") == expected)
     }
 
     @Test func usesFileNameWithoutFrontMatter() {

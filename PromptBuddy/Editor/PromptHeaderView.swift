@@ -27,7 +27,9 @@ import SwiftUI
 /// On iPhone, at the accessibility text sizes and for source code the tags go below the format picker, since both
 /// don't fit side by side.
 struct PromptHeaderView: View {
+    @Environment(LibraryModel.self) private var library
     @Bindable var prompt: Prompt
+    @State private var suggestions = MetadataSuggestionModel()
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     #if os(iOS)
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -39,15 +41,41 @@ struct PromptHeaderView: View {
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
 
         VStack(alignment: .leading) {
-            TextField("Titel", text: $prompt.title, prompt: Text("Ohne Titel"))
-                .textFieldStyle(.plain)
-                .font(.title2.bold())
+            HStack(alignment: .firstTextBaseline) {
+                TextField("Titel", text: $prompt.title, prompt: Text("Ohne Titel"))
+                    .textFieldStyle(.plain)
+                    .font(.title2.bold())
+
+                if library.assistant.isAvailable {
+                    Button("Titel und Tags vorschlagen", systemImage: "sparkles") {
+                        Task {
+                            await suggestions.suggest(
+                                for: prompt.content,
+                                existingTags: library.tagStore.allTags().map(\.name),
+                                assistant: library.assistant
+                            )
+                        }
+                    }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.borderless)
+                    .disabled(prompt.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        || suggestions.state == .loading)
+                    .help("Titel und Tags auf dem Gerät vorschlagen lassen")
+                }
+            }
+
+            if suggestions.state != .hidden {
+                MetadataSuggestionBar(model: suggestions, prompt: prompt)
+            }
 
             formatAndTags {
                 PromptFormatPicker(prompt: prompt)
 
                 TagEditorView(prompt: prompt)
             }
+        }
+        .onChange(of: prompt.persistentModelID) {
+            suggestions.dismiss()
         }
     }
 

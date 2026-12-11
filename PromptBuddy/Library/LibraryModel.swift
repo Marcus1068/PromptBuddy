@@ -74,6 +74,8 @@ final class LibraryModel {
     var historyPrompt: Prompt?
     /// The prompt the writing help suggests a better wording for.
     var improvementPrompt: Prompt?
+    /// How many imported prompts still wait for a suggested title and tags, or `nil` when none do.
+    var pendingMetadataSuggestions: Int?
 
     // MARK: Writing help
 
