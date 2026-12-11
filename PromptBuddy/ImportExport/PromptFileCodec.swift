@@ -72,12 +72,12 @@ nonisolated enum PromptFileCodec {
         let lines = normalized.split(separator: "\n", omittingEmptySubsequences: false)
         guard lines.first == Substring(delimiter),
               let closingIndex = lines.dropFirst().firstIndex(of: Substring(delimiter)) else {
-            return file
+            return withDetectedLanguage(file)
         }
 
         let header = lines[1..<closingIndex]
         let entries = header.compactMap(parseEntry)
-        guard !entries.isEmpty else { return file }
+        guard !entries.isEmpty else { return withDetectedLanguage(file) }
 
         for (key, value) in entries {
             switch key {
@@ -95,6 +95,15 @@ nonisolated enum PromptFileCodec {
         }
         file.content = lines[(closingIndex + 1)...].joined(separator: "\n")
         return file
+    }
+
+    /// A text file without front matter that reads like source code gets that language, for example a `.txt`
+    /// with a Python script. Markdown files stay Markdown.
+    private static func withDetectedLanguage(_ file: PromptFile) -> PromptFile {
+        guard file.format == .plainText, let language = CodeLanguageDetector.detect(file.content) else { return file }
+        var detected = file
+        detected.format = language
+        return detected
     }
 
     /// A safe file name for a prompt, including the extension for its format.

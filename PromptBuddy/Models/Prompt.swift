@@ -95,7 +95,7 @@ extension Prompt {
     var displayTitle: String {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty { return trimmed }
-        return PromptTitleSuggester.title(for: content) ?? String(localized: "Neuer Prompt")
+        return PromptTitleSuggester.title(for: content, format: format) ?? String(localized: "Neuer Prompt")
     }
 
     /// A single-line preview of the content for list rows. Markdown formatting is left out.

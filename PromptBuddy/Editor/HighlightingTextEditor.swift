@@ -86,6 +86,13 @@ struct HighlightingTextEditor: View {
     private func applyEditorChanges() {
         let plainText = String(text.characters)
         if plainText != prompt.content {
+            if let language = CodeLanguageDetector.formatAfterPaste(
+                previous: prompt.content,
+                new: plainText,
+                current: prompt.format
+            ) {
+                prompt.format = language
+            }
             prompt.content = plainText
             prompt.touch()
         }

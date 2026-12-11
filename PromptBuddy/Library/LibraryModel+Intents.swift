@@ -85,10 +85,11 @@ extension LibraryModel {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
         let givenTitle = title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let format = PromptTitleSuggester.format(for: trimmed)
         let prompt = Prompt(
-            title: givenTitle.isEmpty ? (PromptTitleSuggester.title(for: trimmed) ?? "") : givenTitle,
+            title: givenTitle.isEmpty ? (PromptTitleSuggester.title(for: trimmed, format: format) ?? "") : givenTitle,
             content: trimmed,
-            format: PromptTitleSuggester.format(for: trimmed)
+            format: format
         )
         modelContext.insert(prompt)
         save()

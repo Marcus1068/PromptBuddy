@@ -22,9 +22,24 @@
 import Foundation
 
 /// Suggests a title and format for text that was pasted or imported without metadata.
+/// For source code the title is the first type, function or file-like name, not the first line.
 nonisolated enum PromptTitleSuggester {
     /// Maximum length of a suggested title.
     static let maximumLength = 60
+
+    /// For source code the name of the first declared type, function or table, such as `Greeting` for
+    /// `struct Greeting: View`. Otherwise, and when code declares nothing, the first line as `title(for:)` finds it.
+    static func title(for content: String, format: PromptFormat) -> String? {
+        if format.isCode, let match = content.firstMatch(of: declarationPattern) {
+            return String(match.output.name)
+        }
+        return title(for: content)
+    }
+
+    private static var declarationPattern: Regex<(Substring, name: Substring)> {
+        // swiftlint:disable:next line_length
+        #/(?i:\b(?:struct|class|enum|protocol|actor|extension|func|def|function|interface|type|create table|create view))\s+(?<name>[A-Za-z_][\w.]*)/#
+    }
 
     /// The first non-empty line, without Markdown heading or list markers, shortened to `maximumLength`.
     static func title(for content: String) -> String? {
@@ -43,8 +58,14 @@ nonisolated enum PromptTitleSuggester {
         return nil
     }
 
-    /// Guesses whether pasted text is Markdown, based on block-level syntax.
+    /// Guesses the format of pasted text: a code language if it reads like source code, otherwise Markdown or
+    /// plain text.
     static func format(for content: String) -> PromptFormat {
+        CodeLanguageDetector.format(for: content)
+    }
+
+    /// Guesses whether prose is Markdown, based on block-level syntax.
+    static func proseFormat(for content: String) -> PromptFormat {
         let hasMarkdown = MarkdownTokenizer.tokens(in: content, format: .markdown).contains { token in
             switch token.kind {
             case .heading, .codeFence, .listMarker, .blockquote, .bold, .link: true

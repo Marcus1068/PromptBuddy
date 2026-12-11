@@ -144,10 +144,11 @@ final class LibraryModel {
     func createPrompt(fromPastedText text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
+        let format = PromptTitleSuggester.format(for: trimmed)
         createPrompt(
-            title: PromptTitleSuggester.title(for: trimmed) ?? "",
+            title: PromptTitleSuggester.title(for: trimmed, format: format) ?? "",
             content: trimmed,
-            format: PromptTitleSuggester.format(for: trimmed)
+            format: format
         )
     }
 
