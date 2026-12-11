@@ -11,7 +11,8 @@ Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26 u
 ## Auf einen Blick
 
 - **Sammeln:** Prompts aus der Zwischenablage, aus Dateien, per Drag & Drop, aus Kurzbefehlen oder über das Teilen-Menü anlegen.
-- **Ordnen:** Favoriten, farbige Tags, Abläufe und eine Suche mit gelb markierten Fundstellen.
+- **Ordnen:** Favoriten, farbige Tags, intelligente Ordner, Abläufe und eine Suche mit gelb markierten Fundstellen.
+- **Schreibhilfe:** Apple Intelligence schlägt auf dem Gerät eine klarere Fassung eines Prompts vor, dazu Titel und Tags.
 - **Code:** Code-Schnipsel in zehn Sprachen neben den Prompts verwalten, mit Syntaxhervorhebung und Zeilennummern.
 - **Wiederverwenden:** Kopieren aus der App, aus der Mac-Menüleiste, aus Widgets, aus dem Kontrollzentrum, mit Siri oder aus Spotlight.
 - **Ausfüllen:** Platzhalter werden vor dem Kopieren abgefragt, mit Live-Vorschau und zuletzt benutzten Werten.
@@ -27,17 +28,33 @@ Gebaut mit SwiftUI, SwiftData und CloudKit im Liquid-Glass-Design von macOS 26 u
 
 ### Bibliothek und Editor
 
-- **Drei Spalten:** links die Seitenleiste mit *Alle Prompts*, *Favoriten*, *Zuletzt verwendet*, *Ohne Tags*, *Papierkorb*, den Abläufen und den Tags, in der Mitte die Prompt-Liste, rechts der Editor.
+- **Drei Spalten:** links die Seitenleiste mit *Alle Prompts*, *Favoriten*, *Zuletzt verwendet*, *Ohne Tags*, *Papierkorb*, den intelligenten Ordnern, den Abläufen und den Tags, in der Mitte die Prompt-Liste, rechts der Editor.
 - **Listenzeilen** zeigen Titel, eine Vorschau des Textes ohne Markdown-Zeichen, bis zu drei Tags und das Änderungsdatum.
 - **Markdown und Text:** Jeder Prompt ist entweder Markdown oder reiner Text. Markdown wird beim Tippen eingefärbt (Überschriften, Hervorhebungen, Code, Listen, Zitate, Links, Platzhalter). Die Vorschau zeigt den Prompt formatiert.
 - **Source Code:** Mit *Code* und einer Sprache lassen sich Schnipsel neben den Prompts ablegen: Swift, Python, JavaScript, TypeScript, JSON, YAML, Shell, HTML, CSS oder SQL. Schlüsselwörter, Typen, Strings, Kommentare, Zahlen, Schlüssel und Tags werden in den Farben des Themes eingefärbt, immer in Festbreitenschrift und ohne Autokorrektur. Die Vorschau zeigt den Code mit Zeilennummern, die Statusleiste die Zeile der Einfügemarke statt der Wortzahl. Code wird immer genau so kopiert, wie er dasteht: `{{…}}` ist dort kein Platzhalter, und Snippets werden nicht eingesetzt.
+- **Spracherkennung:** Wird Code in einen leeren Eintrag eingefügt, setzt die App die Sprache, etwa Swift oder Python. Das gilt auch für neue Prompts aus der Zwischenablage oder aus Kurzbefehlen und für importierte `.txt`-Dateien. Text mit einem Markdown-Codeblock bleibt Markdown.
 - **Als Codeblock kopieren** (⌥⇧⌘C, auch im Kontextmenü) setzt einen Eintrag in einen Markdown-Codeblock mit seiner Sprache, fertig zum Einfügen in einen KI-Chat.
-- **Titelvorschlag:** Bleibt der Titel leer, nimmt die App die erste Zeile des Textes ohne Markdown-Zeichen.
+- **Titelvorschlag:** Bleibt der Titel leer, nimmt die App die erste Zeile des Textes ohne Markdown-Zeichen. Bei Code nimmt sie die erste Deklaration, etwa `struct GreetingView`.
 - **Statusleiste** unter dem Editor mit Wörtern, Zeichen, geschätzten Token und Änderungsdatum. Das Ausfüll-Fenster zeigt die Schätzung für den fertigen Text. Jedes KI-Modell zählt Token etwas anders, die Zahl ist also ein Anhaltspunkt für lange Prompts, keine genaue Zählung.
 - **Informationen** (⌥⌘I): Erstellt, Geändert, wie oft und wann zuletzt verwendet, welche Platzhalter der Prompt hat und in welchen Abläufen er an welcher Stelle steht. Auf dem Mac und iPad als Spalte neben dem Editor, auf dem iPhone als Blatt.
 - **Auswahl merken:** Der zuletzt gewählte Prompt ist nach einem Neustart und beim Wechsel in der Seitenleiste wieder ausgewählt.
 - **Papierkorb:** Gelöschte Prompts landen ohne Rückfrage im *Papierkorb* und verschwinden aus Listen, Abläufen, Widgets, Spotlight und Kurzbefehlen. Nach 30 Tagen löscht die App sie endgültig. Bis dahin holt *Wiederherstellen* sie zurück, auch an ihre alte Stelle in den Abläufen. *Endgültig löschen …* und *Papierkorb leeren …* fragen vorher nach.
 - **Versionsverlauf** (⌥⌘Y): Bevor du einen Prompt bearbeitest, merkt sich die App Titel, Format und Text, bis zu 25 Versionen je Prompt. Der Verlauf zeigt zu jeder Version, welche Zeilen sich seitdem geändert haben, oder die ganze Version. *Wiederherstellen* übernimmt sie; der Stand davor bleibt im Verlauf. Die Versionen synchronisieren über iCloud mit.
+
+### Schreibhilfe mit Apple Intelligence
+
+Auf Geräten mit eingeschalteter Apple Intelligence hilft das Sprachmodell auf dem Gerät beim Schreiben. Nichts verlässt das Gerät; ohne Apple Intelligence erscheinen die Knöpfe nicht.
+
+- **Verbessern** (Zauberstab in der Werkzeugleiste des Editors, auch *Prompt verbessern …* im Menü) schlägt eine klarere, besser gegliederte Fassung eines Markdown- oder Text-Prompts vor. Ein Vergleich zeigt die Zeilen des Originals rot und die des Vorschlags grün, dazu kurze Hinweise, was sich geändert hat. Fehlt im Vorschlag ein Platzhalter oder Snippet, nennt eine Warnung ihn. *Übernehmen* setzt den Vorschlag ein, das Original bleibt im Versionsverlauf. *Neuer Vorschlag* fragt noch einmal.
+- **Titel und Tags vorschlagen** (Funkeln neben dem Titel) bietet einen Titel und bis zu drei Tags als Knöpfe an. Ein Tippen übernimmt einen Vorschlag, *Alle übernehmen* alle. Vorhandene Tags werden in ihrer Schreibweise wiederverwendet.
+- **Beim Import:** Mit *Einstellungen → Editor → Titel und Tags beim Import vorschlagen* bekommen importierte Dateien ohne Kopfbereich einen vorgeschlagenen Titel und Tags. Standardmäßig aus.
+
+### Intelligente Ordner
+
+- Ein intelligenter Ordner ist eine gespeicherte Suche in der Seitenleiste, etwa „Tag Swift und in den letzten 30 Tagen benutzt“ oder „alle Code-Einträge“. Das **+** neben *Intelligente Ordner* legt einen an, sein Kontextmenü bearbeitet oder löscht ihn.
+- **Bedingungen:** hat ein Tag, Format (beliebiger Code, Markdown, Text oder eine Sprache), ist Favorit, in den letzten Tagen benutzt, seit Tagen nicht benutzt, mindestens so oft benutzt, in den letzten Tagen geändert oder erstellt, enthält einen Text. Ein Ordner passt, wenn alle Bedingungen oder eine davon erfüllt sind. Der Editor zeigt beim Bearbeiten, wie viele Prompts passen.
+- Die Zahl in der Seitenleiste ist immer aktuell. Wird ein Tag umbenannt, passen sich die Ordner an, die es verwenden.
+- Intelligente Ordner werden über den iCloud-Schlüssel-Wert-Speicher abgeglichen. Sie sind nicht Teil eines Backups.
 
 ### Suchen, Filtern, Sortieren
 
@@ -135,7 +152,7 @@ Das Kontextmenü eines Ablaufs in der Seitenleiste bietet *Ablauf exportieren �
 
 - **Farbthemen:** Sieben Themen stehen zur Wahl: System, Polarlicht, Ozean, Abendrot, Wald, Lavendel und Graphit. Ein Thema färbt Akzente, Fensterhintergrund, Listenzeilen und die Markdown-Hervorhebung.
 - Hell, Dunkel oder wie das System, und die Stärke des farbigen Hintergrunds lassen sich getrennt einstellen.
-- **Editor:** Markdown-Hervorhebung ein- und ausschalten, Festbreitenschrift für Markdown, Erkennung von `<Name>`-Platzhaltern.
+- **Editor:** Markdown-Hervorhebung ein- und ausschalten, Festbreitenschrift für Markdown, Erkennung von `<Name>`-Platzhaltern, Titel und Tags beim Import vorschlagen.
 
 ### Sprachen und iCloud
 

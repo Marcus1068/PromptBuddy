@@ -11,7 +11,8 @@ Built with SwiftUI, SwiftData and CloudKit in the Liquid Glass design of macOS 2
 ## At a Glance
 
 - **Collect:** Create prompts from the clipboard, from files, by drag and drop, from Shortcuts or through the share sheet.
-- **Organize:** Favorites, colored tags, sequences and a search that marks matches in yellow.
+- **Organize:** Favorites, colored tags, smart folders, sequences and a search that marks matches in yellow.
+- **Writing help:** Apple Intelligence on your device suggests a clearer version of a prompt, a title and tags.
 - **Code:** Keep code snippets in ten languages next to your prompts, with syntax highlighting and line numbers.
 - **Reuse:** Copy from the app, the Mac menu bar, widgets, Control Center, Siri or Spotlight.
 - **Fill in:** Placeholders are asked for before copying, with a live preview and recently used values.
@@ -27,17 +28,33 @@ Built with SwiftUI, SwiftData and CloudKit in the Liquid Glass design of macOS 2
 
 ### Library and Editor
 
-- **Three columns:** the sidebar on the left with *All Prompts*, *Favorites*, *Recently Used*, *Untagged*, *Trash*, the sequences and the tags; the prompt list in the middle; the editor on the right.
+- **Three columns:** the sidebar on the left with *All Prompts*, *Favorites*, *Recently Used*, *Untagged*, *Trash*, the smart folders, the sequences and the tags; the prompt list in the middle; the editor on the right.
 - **List rows** show the title, a preview of the text without Markdown characters, up to three tags and the date of the last change.
 - **Markdown and plain text:** Each prompt is either Markdown or plain text. Markdown is highlighted as you type (headings, emphasis, code, lists, quotes, links, placeholders). The preview shows the prompt formatted.
 - **Source code:** Choose *Code* and a language to keep snippets next to your prompts: Swift, Python, JavaScript, TypeScript, JSON, YAML, Shell, HTML, CSS or SQL. Keywords, types, strings, comments, numbers, keys and tags are colored in the theme's colors, always in a monospaced font and without autocorrection. The preview shows the code with line numbers, and the status bar shows the cursor's line instead of the word count. Code is always copied exactly as written: `{{…}}` is no placeholder there, and snippets aren't inserted.
+- **Language detection:** Pasting code into an empty entry sets its language, for example Swift or Python. The same goes for new prompts from the clipboard or Shortcuts and for imported `.txt` files. Text with a Markdown code block stays Markdown.
 - **Copy as Code Block** (⌥⇧⌘C, also in the context menu) wraps an entry in a Markdown code block tagged with its language, ready to paste into a chat with an AI.
-- **Suggested title:** If the title is left empty, the app uses the first line of the text without Markdown characters.
+- **Suggested title:** If the title is left empty, the app uses the first line of the text without Markdown characters. For code it takes the first declaration, such as `struct GreetingView`.
 - **Status bar** below the editor with words, characters, an estimated token count and the date of the last change. The fill-in window shows the estimate for the finished text. Every AI model counts tokens a little differently, so it is a guide for long prompts, not an exact count.
 - **Info** (⌥⌘I): created, modified, how often and when last used, which placeholders the prompt has, and in which sequences it appears at which step. A column next to the editor on Mac and iPad, a sheet on iPhone.
 - **Remembered selection:** The last selected prompt is selected again after a relaunch and when switching sections in the sidebar.
 - **Trash:** Deleted prompts go to the *Trash* without a question and disappear from lists, sequences, widgets, Spotlight and Shortcuts. After 30 days the app deletes them for good. Until then *Restore* brings them back, including their old place in sequences. *Delete Permanently…* and *Empty Trash…* ask first.
 - **Version history** (⌥⌘Y): Before you edit a prompt, the app keeps its title, format and text, up to 25 versions per prompt. For each version the history shows which lines have changed since, or the whole version. *Restore* takes it back; the state before stays in the history. Versions sync through iCloud.
+
+### Writing Help with Apple Intelligence
+
+On devices with Apple Intelligence turned on, the language model on the device helps with writing. Nothing leaves the device, and without Apple Intelligence the buttons don't appear.
+
+- **Improve** (wand in the editor toolbar, also *Improve Prompt…* in the menu) suggests a clearer, better structured version of a Markdown or text prompt. A comparison shows the lines of the original in red and those of the suggestion in green, with short notes on what changed. If the suggestion lost a placeholder or snippet, a warning names it. *Apply* takes it over; the original stays in the version history. *New Suggestion* asks again.
+- **Suggest Title and Tags** (sparkles next to the title) offers a title and up to three tags as buttons. A tap takes over one suggestion, *Apply All* takes all of them. Existing tags are reused in their spelling.
+- **On import:** With *Settings → Editor → Suggest titles and tags on import*, imported files without a header get a suggested title and tags. Off by default.
+
+### Smart Folders
+
+- A smart folder is a saved search in the sidebar, such as “tag Swift and used in the last 30 days” or “all code entries”. The **+** next to *Smart Folders* creates one; its context menu edits or deletes it.
+- **Conditions:** has a tag, format (any code, Markdown, text or one language), is a favorite, used in the last days, not used for days, used at least a number of times, modified or created in the last days, contains a text. A folder matches when all conditions or any of them are met. The editor shows how many prompts match while you edit.
+- The count in the sidebar is always current. Renaming a tag updates the folders that use it.
+- Smart folders sync through iCloud key-value storage. They aren't part of a backup.
 
 ### Search, Filter, Sort
 
@@ -135,7 +152,7 @@ The context menu of a sequence in the sidebar offers *Export Sequence…* and *S
 
 - **Themes:** Seven themes to choose from: System, Aurora, Ocean, Sunset, Forest, Lavender and Graphite. A theme colors the accents, window background, list rows and Markdown highlighting.
 - Light, Dark or matching the system, and the strength of the colored background, can be set separately.
-- **Editor:** Turn Markdown highlighting on and off, use a monospaced font for Markdown, recognize `<Name>` placeholders.
+- **Editor:** Turn Markdown highlighting on and off, use a monospaced font for Markdown, recognize `<Name>` placeholders, suggest titles and tags on import.
 
 ### Languages and iCloud
 
