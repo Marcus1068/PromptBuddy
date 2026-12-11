@@ -3841,12 +3841,252 @@
         }
       }
     },
+    "%lld Mal" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Mal"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Mal"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld time"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Prompts passen." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Prompt passt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Prompts passen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld prompt matches."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld prompts match."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Tage" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tage"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Alle Vorschläge übernommen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All suggestions applied."
+          }
+        }
+      }
+    },
+    "Alle übernehmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply All"
+          }
+        }
+      }
+    },
+    "Als Titel übernehmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use as title"
+          }
+        }
+      }
+    },
+    "Apple Intelligence" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        }
+      }
+    },
     "Apple Intelligence ist auf diesem Gerät nicht verfügbar oder ausgeschaltet." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence is unavailable or turned off on this device."
+          }
+        }
+      }
+    },
+    "Bearbeiten …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit…"
+          }
+        }
+      }
+    },
+    "Bedingung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condition"
+          }
+        }
+      }
+    },
+    "Bedingung entfernen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Condition"
+          }
+        }
+      }
+    },
+    "Bedingung hinzufügen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Condition"
+          }
+        }
+      }
+    },
+    "Bedingungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions"
+          }
+        }
+      }
+    },
+    "Beliebiger Code" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Any code"
+          }
+        }
+      }
+    },
+    "Benutzt in den letzten Tagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used in the last days"
+          }
+        }
+      }
+    },
+    "Benötigt Apple Intelligence. Sie ist auf diesem Gerät nicht verfügbar oder aus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requires Apple Intelligence, which is unavailable or turned off on this device."
           }
         }
       }
@@ -3911,12 +4151,102 @@
         }
       }
     },
+    "Enthält den Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contains text"
+          }
+        }
+      }
+    },
+    "Erstellt in den letzten Tagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Created in the last days"
+          }
+        }
+      }
+    },
+    "Format ist" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format is"
+          }
+        }
+      }
+    },
+    "Für importierte Dateien ohne Kopfbereich. Das Sprachmodell läuft auf deinem Gerät." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For imported files without a header. The language model runs on your device."
+          }
+        }
+      }
+    },
+    "Geändert in den letzten Tagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modified in the last days"
+          }
+        }
+      }
+    },
+    "Hat das Tag" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has tag"
+          }
+        }
+      }
+    },
     "Im Vorschlag fehlt: %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Missing from the suggestion: %@"
+          }
+        }
+      }
+    },
+    "Intelligente Ordner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smart Folders"
+          }
+        }
+      }
+    },
+    "Intelligenter Ordner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smart Folder"
+          }
+        }
+      }
+    },
+    "Ist Favorit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is favorite"
           }
         }
       }
@@ -3941,12 +4271,82 @@
         }
       }
     },
+    "Mindestens so oft benutzt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used at least"
+          }
+        }
+      }
+    },
+    "Neuen intelligenten Ordner anlegen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a new smart folder"
+          }
+        }
+      }
+    },
     "Neuer Vorschlag" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "New Suggestion"
+          }
+        }
+      }
+    },
+    "Neuer intelligenter Ordner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Smart Folder"
+          }
+        }
+      }
+    },
+    "Nicht benutzt seit Tagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not used for days"
+          }
+        }
+      }
+    },
+    "Noch keine intelligenten Ordner. Sie sammeln Prompts nach Regeln, etwa alle Code-Einträge." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No smart folders yet. They collect prompts by rules, such as all code entries."
+          }
+        }
+      }
+    },
+    "Ordner löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Folder"
+          }
+        }
+      }
+    },
+    "Passend, wenn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matches when"
           }
         }
       }
@@ -3981,82 +4381,22 @@
         }
       }
     },
-    "Verbessern" : {
+    "Sichern" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Improve"
+            "value" : "Save"
           }
         }
       }
     },
-    "Übernehmen" : {
+    "Symbol" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apply"
-          }
-        }
-      }
-    },
-    "Alle Vorschläge übernommen." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All suggestions applied."
-          }
-        }
-      }
-    },
-    "Alle übernehmen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apply All"
-          }
-        }
-      }
-    },
-    "Als Titel übernehmen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use as title"
-          }
-        }
-      }
-    },
-    "Apple Intelligence" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Intelligence"
-          }
-        }
-      }
-    },
-    "Benötigt Apple Intelligence. Sie ist auf diesem Gerät nicht verfügbar oder aus." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Requires Apple Intelligence, which is unavailable or turned off on this device."
-          }
-        }
-      }
-    },
-    "Für importierte Dateien ohne Kopfbereich. Das Sprachmodell läuft auf deinem Gerät." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For imported files without a header. The language model runs on your device."
+            "value" : "Symbol"
           }
         }
       }
@@ -4067,6 +4407,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add tag"
+          }
+        }
+      }
+    },
+    "Tag wählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose tag"
           }
         }
       }
@@ -4151,6 +4501,16 @@
         }
       }
     },
+    "Verbessern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Improve"
+          }
+        }
+      }
+    },
     "Vorschläge entstehen auf deinem Gerät …" : {
       "localizations" : {
         "en" : {
@@ -4167,6 +4527,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Close Suggestions"
+          }
+        }
+      }
+    },
+    "Zum Beispiel: Swift, kürzlich benutzt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example: Swift, recently used"
+          }
+        }
+      }
+    },
+    "alle Bedingungen erfüllt sind" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "all conditions are met"
+          }
+        }
+      }
+    },
+    "eine Bedingung erfüllt ist" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "any condition is met"
+          }
+        }
+      }
+    },
+    "Übernehmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply"
           }
         }
       }

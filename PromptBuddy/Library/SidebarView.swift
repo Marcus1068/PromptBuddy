@@ -64,6 +64,8 @@ struct SidebarView: View {
                     }
             }
 
+            SmartFolderSidebarSection(prompts: prompts)
+
             Section("Abläufe") {
                 if sequences.isEmpty {
                     Text("Noch keine Abläufe. Mit „Neuer Ablauf“ legst du Prompts fest, die du nacheinander kopierst.")

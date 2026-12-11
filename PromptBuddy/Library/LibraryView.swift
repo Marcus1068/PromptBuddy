@@ -101,6 +101,9 @@ struct LibraryView: View {
         .sheet(item: $library.historyPrompt) { prompt in
             RevisionHistorySheet(prompt: prompt)
         }
+        .sheet(item: $library.smartFolderDraft) { folder in
+            SmartFolderEditorSheet(folder: folder)
+        }
         .sheet(item: $library.improvementPrompt) { prompt in
             PromptImprovementSheet(prompt: prompt, assistant: library.assistant)
         }

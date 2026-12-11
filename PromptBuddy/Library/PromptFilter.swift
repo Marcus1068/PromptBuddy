@@ -25,17 +25,20 @@ import SwiftData
 /// Filters and sorts prompts for the list and the menu bar.
 enum PromptFilter {
     /// Prompts that belong to `scope`, contain `searchText` and have every tag in `requiredTags`.
+    /// A smart folder scope looks its rules up in `smartFolders`.
     static func filter(
         _ prompts: [Prompt],
         scope: SidebarItem?,
         searchText: String,
-        requiredTags: [PromptTag] = []
+        requiredTags: [PromptTag] = [],
+        smartFolders: [SmartFolder] = [],
+        now: Date = .now
     ) -> [Prompt] {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         let requiredIDs = Set(requiredTags.map(\.persistentModelID))
 
         return prompts.filter { prompt in
-            guard matches(prompt, scope: scope) else { return false }
+            guard matches(prompt, scope: scope, smartFolders: smartFolders, now: now) else { return false }
             if !query.isEmpty, !matchesSearch(prompt, query: query) { return false }
             if !requiredIDs.isEmpty {
                 let tagIDs = Set((prompt.tags ?? []).map(\.persistentModelID))
@@ -46,7 +49,13 @@ enum PromptFilter {
     }
 
     /// Whether a prompt belongs to a sidebar section. Prompts in the trash belong only to the trash.
-    static func matches(_ prompt: Prompt, scope: SidebarItem?) -> Bool {
+    /// A smart folder that no longer exists, for example one deleted on another device, matches nothing.
+    static func matches(
+        _ prompt: Prompt,
+        scope: SidebarItem?,
+        smartFolders: [SmartFolder] = [],
+        now: Date = .now
+    ) -> Bool {
         if scope == .trash { return prompt.isTrashed }
         guard !prompt.isTrashed else { return false }
         return switch scope {
@@ -62,6 +71,8 @@ enum PromptFilter {
             prompt.isTrashed
         case .tag(let id):
             (prompt.tags ?? []).contains { $0.persistentModelID == id }
+        case .smartFolder(let id):
+            smartFolders.first { $0.id == id }?.matches(prompt, now: now) ?? false
         }
     }
 

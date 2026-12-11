@@ -23,17 +23,23 @@ import SwiftUI
 
 /// A sidebar label whose icon uses the theme's tint instead of the system accent color.
 struct SidebarLabel: View {
-    let title: LocalizedStringKey
+    let title: Text
     let systemImage: String
 
     init(_ title: LocalizedStringKey, systemImage: String) {
-        self.title = title
+        self.title = Text(title)
+        self.systemImage = systemImage
+    }
+
+    /// A label with a name the person chose, shown as written.
+    init(verbatim title: String, systemImage: String) {
+        self.title = Text(verbatim: title)
         self.systemImage = systemImage
     }
 
     var body: some View {
         Label {
-            Text(title)
+            title
         } icon: {
             Image(systemName: systemImage)
                 .foregroundStyle(.tint)

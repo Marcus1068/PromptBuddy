@@ -39,7 +39,11 @@ struct PromptBuddyApp: App {
         let defaults = ScreenshotMode.isActive ? ScreenshotMode.makeDefaults() : .standard
         _themeStore = State(initialValue: ThemeStore(defaults: defaults))
         _menuBarSettings = State(initialValue: MenuBarSettings(defaults: defaults))
-        let library = LibraryModel(modelContext: container.mainContext, defaults: defaults)
+        let library = LibraryModel(
+            modelContext: container.mainContext,
+            defaults: defaults,
+            cloudStore: ScreenshotMode.isActive ? nil : .default
+        )
         library.assignMissingIdentifiers()
         // Shortcuts, Siri and Spotlight can launch the app without any window; register before anything else.
         AppDependencyManager.shared.add(dependency: library)

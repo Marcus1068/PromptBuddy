@@ -30,4 +30,5 @@ enum SidebarItem: Hashable {
     case trash
     case tag(PersistentIdentifier)
     case sequence(PersistentIdentifier)
+    case smartFolder(SmartFolder.ID)
 }

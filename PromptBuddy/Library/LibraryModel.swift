@@ -29,6 +29,8 @@ import SwiftData
 final class LibraryModel {
     @ObservationIgnored let modelContext: ModelContext
     @ObservationIgnored let defaults: UserDefaults
+    /// The saved searches in the sidebar.
+    @ObservationIgnored let smartFolders: SmartFolderStore
     /// The prompt open in the editor and its state when it opened, for the version history.
     @ObservationIgnored var revisionSession: RevisionSession?
     @ObservationIgnored private let logger = Logger(subsystem: "de.marcus-deuss.PromptBuddy", category: "Library")
@@ -74,6 +76,8 @@ final class LibraryModel {
     var historyPrompt: Prompt?
     /// The prompt the writing help suggests a better wording for.
     var improvementPrompt: Prompt?
+    /// The smart folder being created or edited.
+    var smartFolderDraft: SmartFolder?
     /// How many imported prompts still wait for a suggested title and tags, or `nil` when none do.
     var pendingMetadataSuggestions: Int?
 
@@ -83,9 +87,11 @@ final class LibraryModel {
     @ObservationIgnored var assistant: any PromptAssisting = OnDevicePromptAssistant()
     var alertMessage: String?
 
-    init(modelContext: ModelContext, defaults: UserDefaults = .standard) {
+    /// - Parameter cloudStore: Where smart folders sync through iCloud; `nil` keeps them on this device.
+    init(modelContext: ModelContext, defaults: UserDefaults = .standard, cloudStore: NSUbiquitousKeyValueStore? = nil) {
         self.modelContext = modelContext
         self.defaults = defaults
+        self.smartFolders = SmartFolderStore(defaults: defaults, cloudStore: cloudStore)
         self.sortOrder = defaults.string(forKey: Keys.sortOrder).flatMap(PromptSortOrder.init(rawValue:)) ?? .updated
         self.sortAscending = defaults.object(forKey: Keys.sortAscending) as? Bool ?? false
     }
@@ -111,7 +117,8 @@ final class LibraryModel {
             prompts,
             scope: sidebarSelection,
             searchText: searchText,
-            requiredTags: searchTokens
+            requiredTags: searchTokens,
+            smartFolders: smartFolders.folders
         )
         return PromptFilter.sorted(filtered, by: sortOrder, ascending: sortAscending)
     }
@@ -136,7 +143,7 @@ final class LibraryModel {
                 selectedStep = append(prompt, to: sequence)
                 return prompt
             }
-        case .recentlyUsed, .trash:
+        case .recentlyUsed, .trash, .smartFolder:
             sidebarSelection = .all
         case .all, .untagged, nil:
             break
@@ -220,8 +227,10 @@ final class LibraryModel {
 
     func rename(_ tag: PromptTag, to name: String) {
         let wasSelected = sidebarSelection == .tag(tag.persistentModelID)
+        let oldName = tag.name
         let result = tagStore.rename(tag, to: name)
         save()
+        smartFolders.renameTag(from: oldName, to: result.name)
         if wasSelected, result != tag {
             sidebarSelection = .tag(result.persistentModelID)
         }

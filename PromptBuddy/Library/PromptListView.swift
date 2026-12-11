@@ -144,6 +144,8 @@ struct PromptListView: View {
             String(localized: "Papierkorb")
         case .tag(let id):
             tags.first { $0.persistentModelID == id }?.name ?? String(localized: "Tag")
+        case .smartFolder(let id):
+            library.smartFolders.folder(with: id)?.displayName ?? String(localized: "Intelligenter Ordner")
         }
     }
 }
