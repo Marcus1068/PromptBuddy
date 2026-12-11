@@ -135,6 +135,14 @@ struct PromptCommands: Commands {
             .keyboardShortcut("y", modifiers: [.command, .option])
             .disabled(prompt == nil || prompt?.isTrashed == true)
 
+            if library.assistant.isAvailable {
+                Button("Prompt verbessern …") {
+                    library.improvementPrompt = prompt
+                }
+                .disabled(prompt == nil || prompt?.isTrashed == true || prompt?.format.isCode == true
+                    || prompt?.content.isEmpty == true)
+            }
+
             Divider()
 
             if prompt?.isTrashed == true {

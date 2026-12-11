@@ -80,6 +80,14 @@ struct PromptEditorView: View {
                 }
                 .platformHelp(mac: "Frühere Versionen ansehen und wiederherstellen (⌥⌘Y)", iOS: "Frühere Versionen")
 
+                if library.assistant.isAvailable && !prompt.format.isCode {
+                    Button("Verbessern", systemImage: "wand.and.sparkles") {
+                        library.improvementPrompt = prompt
+                    }
+                    .disabled(prompt.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .help("Klarere Fassung auf dem Gerät vorschlagen lassen")
+                }
+
                 Toggle("Vorschau", systemImage: "eye", isOn: $isPreviewing)
                     .disabled(prompt.format == .plainText)
                     .help(prompt.format.isCode ? Text("Code mit Zeilennummern ansehen") : Text("Markdown-Vorschau"))

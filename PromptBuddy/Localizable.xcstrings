@@ -3840,6 +3840,166 @@
           }
         }
       }
+    },
+    "Apple Intelligence ist auf diesem Gerät nicht verfügbar oder ausgeschaltet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence is unavailable or turned off on this device."
+          }
+        }
+      }
+    },
+    "Das Sprachmodell hat diesen Text abgelehnt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The language model declined this text."
+          }
+        }
+      }
+    },
+    "Das Sprachmodell hat nichts zu verbessern gefunden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The language model found nothing to improve."
+          }
+        }
+      }
+    },
+    "Das Sprachmodell konnte gerade keinen Vorschlag machen. Versuche es noch einmal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The language model couldn’t make a suggestion right now. Please try again."
+          }
+        }
+      }
+    },
+    "Das Sprachmodell unterstützt die Sprache dieses Textes nicht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The language model doesn’t support the language of this text."
+          }
+        }
+      }
+    },
+    "Der Text ist zu lang für das Sprachmodell auf dem Gerät." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The text is too long for the on-device language model."
+          }
+        }
+      }
+    },
+    "Der Vorschlag entsteht auf deinem Gerät …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creating the suggestion on your device…"
+          }
+        }
+      }
+    },
+    "Im Vorschlag fehlt: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing from the suggestion: %@"
+          }
+        }
+      }
+    },
+    "Kein Vorschlag" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Suggestion"
+          }
+        }
+      }
+    },
+    "Klarere Fassung auf dem Gerät vorschlagen lassen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggest a clearer version on your device"
+          }
+        }
+      }
+    },
+    "Neuer Vorschlag" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Suggestion"
+          }
+        }
+      }
+    },
+    "Prompt verbessern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Improve Prompt"
+          }
+        }
+      }
+    },
+    "Prompt verbessern …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Improve Prompt…"
+          }
+        }
+      }
+    },
+    "Rot steht nur im Original, grün nur im Vorschlag." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red is only in the original, green only in the suggestion."
+          }
+        }
+      }
+    },
+    "Verbessern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Improve"
+          }
+        }
+      }
+    },
+    "Übernehmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

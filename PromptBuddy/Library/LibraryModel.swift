@@ -72,6 +72,13 @@ final class LibraryModel {
     var isConfirmingEmptyTrash = false
     /// The prompt whose version history is shown.
     var historyPrompt: Prompt?
+    /// The prompt the writing help suggests a better wording for.
+    var improvementPrompt: Prompt?
+
+    // MARK: Writing help
+
+    /// The on-device language model for improving prompts and suggesting titles and tags. Tests put in a stand-in.
+    @ObservationIgnored var assistant: any PromptAssisting = OnDevicePromptAssistant()
     var alertMessage: String?
 
     init(modelContext: ModelContext, defaults: UserDefaults = .standard) {

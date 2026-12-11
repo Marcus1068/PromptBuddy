@@ -101,6 +101,9 @@ struct LibraryView: View {
         .sheet(item: $library.historyPrompt) { prompt in
             RevisionHistorySheet(prompt: prompt)
         }
+        .sheet(item: $library.improvementPrompt) { prompt in
+            PromptImprovementSheet(prompt: prompt, assistant: library.assistant)
+        }
         .confirmationDialog(
             "Prompt endgültig löschen?",
             isPresented: isConfirmingDeletion,
